@@ -20,8 +20,10 @@ export function evaluateStudent(st, seq) {
   const a2 = a[2] || a['2'];
   const a3 = a[3] || a['3'];
   const a4 = a[4] || a['4'];
+  const a5 = a[5] || a['5'];
   const logs = {};
 
+  // Round 1: Spring Financing
   if (a1) {
     if (st.group === 'trad') {
       if (a1 === 'invest') {
@@ -46,6 +48,7 @@ export function evaluateStudent(st, seq) {
     }
   }
 
+  // Round 2: Summer 30-day Drought
   let droughtFactor = 1.0;
   if (a2) {
     if (a2 === 'buy_ins') {
@@ -66,6 +69,7 @@ export function evaluateStudent(st, seq) {
     }
   }
 
+  // Round 3: Harvest Settlement & GPS Bribe
   if (a3) {
     const grossRevenue = Math.round(harvestBase * droughtFactor);
     if (st.group === 'trad') {
@@ -90,6 +94,7 @@ export function evaluateStudent(st, seq) {
     }
   }
 
+  // Round 4: Last-Mile Seal & EU EUDR Customs
   if (a4) {
     if (a4 === 'add_iot') cash -= 600;
     if (st.group === 'trad') {
@@ -111,19 +116,32 @@ export function evaluateStudent(st, seq) {
     }
   }
 
-  let grade = 60;
-  const doneCount = [a1, a2, a3, a4].filter(Boolean).length;
-  grade += doneCount * 5;
-  if (a1 === 'invest') grade += 4; else if (a1) grade += 3;
-  if (a2 === 'buy_ins') grade += 6; else if (a2) grade += 2;
-  if (a3 === 'honest') grade += 6; else if (a3) grade += 1;
+  // Round 5: Viral Short Video — Tamper Test & Content Ownership Migration
+  if (a5) {
+    if (st.group === 'trad') {
+      cash += 1200;
+      logs[5] = '🎬 爆紅短片實驗：單一伺服器裡的作者名字一碰就被偷改覆蓋；平台先抽走 55% 分潤（剩 $1,200），隨後帳號遭無預警停權，3 萬名鐵粉與歷史作品瞬間歸零、帶不走！';
+    } else {
+      cash += 8000;
+      logs[5] = '🎬 爆紅短片實驗：5 節點共識瞬間攔截並自動修復被偷改的作者名字！面對舊平台惡意改版，你一鍵帶著 3 萬名鐵粉無損搬家至新媒體介面，觀眾贊助 $8,000 全額直達錢包！';
+    }
+  }
+
+  // Fair 0-100 rubric (independent of random group assignment)
+  let grade = 55;
+  const doneCount = [a1, a2, a3, a4, a5].filter(Boolean).length;
+  grade += doneCount * 5; // 80 points for completing all 5 rounds
+  if (a1 === 'invest') grade += 3; else if (a1) grade += 2;
+  if (a2 === 'buy_ins') grade += 5; else if (a2) grade += 1;
+  if (a3 === 'honest') grade += 5; else if (a3) grade += 1;
   if (a4 === 'add_iot') grade += 4; else if (a4) grade += 1;
+  if (a5) grade += 3;
 
   return {
     ...st,
     seq,
     anonName: `咖啡小農 #${String(seq).padStart(2, '0')}`,
-    answers: { 1: a1 || null, 2: a2 || null, 3: a3 || null, 4: a4 || null },
+    answers: { 1: a1 || null, 2: a2 || null, 3: a3 || null, 4: a4 || null, 5: a5 || null },
     logs,
     cash,
     grade: Math.min(100, grade)
@@ -206,7 +224,6 @@ async function loadAllRoomStudents(cache, room) {
   const rawList = (await Promise.all(allTokens.map(t => getStudentRaw(cache, room, t)))).filter(Boolean);
   rawList.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
 
-  // Assign balanced 50/50 group by join order if not explicitly locked, or preserve assigned group
   const evaluated = rawList.map((st, i) => evaluateStudent(st, i + 1));
 
   const trad = evaluated.filter(s => s.group === 'trad');
@@ -223,10 +240,13 @@ function buildStudentPayload(evalStu, step, summary) {
     ok: true,
     step,
     anonName: evalStu.anonName,
+    studentId: evalStu.studentId,
     cash: evalStu.cash,
     answers: evalStu.answers,
     logs: evalStu.logs,
-    reveal: step === 5 ? {
+    // For Round 5 interactive visual lab, send visual mode ('central_db' vs 'multi_node') without using group words!
+    r5Mode: evalStu.group === 'trad' ? 'central_db' : 'multi_node',
+    reveal: step === 6 ? {
       myGroup: evalStu.group,
       tradAvg: summary ? summary.tradAvg : 0,
       chainAvg: summary ? summary.chainAvg : 0
@@ -271,7 +291,7 @@ export async function GET(request) {
       const tokens = (await cache.get(`room_tokens:${room}`)) || [token];
       const seq = Math.max(1, tokens.indexOf(token) + 1);
       const evalStu = evaluateStudent(raw, seq);
-      const summary = meta.step === 5
+      const summary = meta.step === 6
         ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
         : null;
       return Response.json(buildStudentPayload(evalStu, meta.step, summary));
@@ -303,7 +323,7 @@ export async function POST(request) {
 
     if (action === 'set_step') {
       const meta = await getRoomMeta(cache, room);
-      meta.step = Math.max(0, Math.min(5, Number(body.step) || 0));
+      meta.step = Math.max(0, Math.min(6, Number(body.step) || 0));
       meta.updatedAt = Date.now();
       await saveRoomMeta(cache, room, meta);
       const { evaluated } = await loadAllRoomStudents(cache, room);
@@ -320,7 +340,6 @@ export async function POST(request) {
       let stu = await getStudentRaw(cache, room, token);
       if (!stu) {
         const tokens = (await cache.get(`room_tokens:${room}`)) || [];
-        // Strictly alternate by join order (with per-room parity flip) so even 2 test tabs always land in opposite groups!
         const group = (tokens.length + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
         const defaultRoll = (hashStr(studentId + token) % 100) < 38;
         stu = {
@@ -341,7 +360,7 @@ export async function POST(request) {
       const tokens = (await cache.get(`room_tokens:${room}`)) || [token];
       const seq = Math.max(1, tokens.indexOf(token) + 1);
       const evalStu = evaluateStudent(stu, seq);
-      const summary = meta.step === 5 ? await cache.get(`room_summary:${room}`) : null;
+      const summary = meta.step === 6 ? await cache.get(`room_summary:${room}`) : null;
       return Response.json(buildStudentPayload(evalStu, meta.step, summary));
     }
 
@@ -349,7 +368,7 @@ export async function POST(request) {
       const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const round = Number(body.round);
       const choice = String(body.choice || '').trim();
-      if (!token || round < 1 || round > 4 || !choice) {
+      if (!token || round < 1 || round > 5 || !choice) {
         return Response.json({ ok: false, error: '無效的作答參數' }, { status: 400 });
       }
       const meta = await getRoomMeta(cache, room);
@@ -378,7 +397,7 @@ export async function POST(request) {
         const group = i % 2 === 0 ? 'trad' : 'chain';
         const defaultRoll = ((i * 37) % 100) < 38;
         const answers = {};
-        for (let r = 1; r <= Math.min(4, meta.step); r++) {
+        for (let r = 1; r <= Math.min(5, meta.step); r++) {
           answers[r] = pickBotChoice(r);
         }
         await saveStudentRaw(cache, room, token, {
@@ -398,7 +417,7 @@ export async function POST(request) {
     if (action === 'auto_bot_answer') {
       const meta = await getRoomMeta(cache, room);
       const r = meta.step;
-      if (r >= 1 && r <= 4) {
+      if (r >= 1 && r <= 5) {
         const { evaluated } = await loadAllRoomStudents(cache, room);
         for (const s of evaluated) {
           if (s.isBot && !s.answers[r]) {
@@ -427,5 +446,6 @@ function pickBotChoice(round) {
   if (round === 1) return rand < 0.72 ? 'invest' : 'conservative';
   if (round === 2) return rand < 0.68 ? 'buy_ins' : 'skip_ins';
   if (round === 3) return rand < 0.75 ? 'honest' : 'bribe';
-  return rand < 0.70 ? 'add_iot' : 'no_iot';
+  if (round === 4) return rand < 0.70 ? 'add_iot' : 'no_iot';
+  return 'completed_lab';
 }

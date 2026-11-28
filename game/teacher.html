@@ -29,14 +29,8 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); min-height: 100vh; }
 
 .topbar {
-    background: var(--leaf);
-    color: #fff;
-    padding: 16px 32px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
+    background: var(--leaf); color: #fff; padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
 .brand { display: flex; align-items: center; gap: 14px; }
@@ -45,17 +39,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 
 .btn {
-    border: none;
-    border-radius: 999px;
-    padding: 10px 20px;
-    font-family: var(--font-sans);
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
+    border: none; border-radius: 999px; padding: 10px 20px; font-family: var(--font-sans);
+    font-size: 15px; font-weight: 700; cursor: pointer; transition: transform 0.15s ease, opacity 0.15s ease;
+    display: inline-flex; align-items: center; gap: 8px;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
@@ -66,11 +52,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
 .btn-danger { background: #FEE2E2; color: var(--danger); }
 
-.container { max-width: 1440px; margin: 0 auto; padding: 28px 32px 60px 32px; }
+.container { max-width: 1460px; margin: 0 auto; padding: 26px 32px 64px 32px; }
 
-.stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 26px; }
+.stepper { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-bottom: 24px; }
 .step-pill {
-    background: #EAE5DA; color: var(--muted); padding: 12px 14px; border-radius: 14px;
+    background: #EAE5DA; color: var(--muted); padding: 11px 10px; border-radius: 14px;
     font-size: 14px; font-weight: 700; text-align: center; border: 2px solid transparent;
 }
 .step-pill.active { background: var(--card); color: var(--leaf); border-color: var(--leaf); box-shadow: 0 6px 18px rgba(31,81,50,0.12); }
@@ -91,8 +77,8 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
     display: flex; justify-content: space-between; align-items: center; gap: 28px;
 }
 .round-tag { display: inline-block; background: rgba(240,180,90,0.22); color: #F0B45A; font-family: var(--font-mono); font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
-.round-banner h2 { margin: 0 0 10px 0; font-size: 36px; font-weight: 900; }
-.round-banner p { margin: 0; font-size: 20px; color: rgba(255,255,255,0.88); line-height: 1.5; max-width: 900px; }
+.round-banner h2 { margin: 0 0 10px 0; font-size: 34px; font-weight: 900; }
+.round-banner p { margin: 0; font-size: 19px; color: rgba(255,255,255,0.88); line-height: 1.5; max-width: 920px; }
 .progress-ring-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 20px 28px; text-align: center; min-width: 210px; }
 .progress-big { font-family: var(--font-mono); font-size: 46px; font-weight: 700; color: #F0B45A; }
 
@@ -100,28 +86,97 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 .reveal-hero h2 { margin: 0 0 8px 0; font-size: 38px; font-weight: 900; }
 .reveal-hero .quote { color: #F0B45A; font-size: 24px; font-weight: 700; }
 .vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 24px; }
-.group-panel { border-radius: 24px; padding: 30px; border: 2px solid var(--line); }
+.group-panel { border-radius: 24px; padding: 28px; border: 2px solid var(--line); }
 .panel-trad { background: var(--trad-bg); border-color: rgba(124, 77, 43, 0.35); }
 .panel-chain { background: var(--leaf-light); border-color: rgba(31, 81, 50, 0.4); }
-.group-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid rgba(0,0,0,0.08); }
-.group-title { font-size: 28px; font-weight: 900; }
+.group-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px solid rgba(0,0,0,0.08); }
+.group-title { font-size: 26px; font-weight: 900; }
 .panel-trad .group-title { color: var(--trad); }
 .panel-chain .group-title { color: var(--leaf); }
 .farmer-chip { background: #fff; border: 1.5px solid var(--line); padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; }
 
-.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-.mini-stat { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }
+.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+.mini-stat { background: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }
 .mini-stat .label { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
-.mini-stat .val { font-family: var(--font-mono); font-size: 36px; font-weight: 700; }
+.mini-stat .val { font-family: var(--font-mono); font-size: 34px; font-weight: 700; }
 .val.neg { color: var(--danger); }
 .val.pos { color: var(--leaf); }
 
-.pain-log { background: rgba(255,255,255,0.75); border-radius: 14px; padding: 16px 20px; font-size: 16px; line-height: 1.65; }
+.pain-log { background: rgba(255,255,255,0.75); border-radius: 14px; padding: 16px 20px; font-size: 15px; line-height: 1.65; margin: 0; }
 .pain-log li { margin-bottom: 6px; font-weight: 500; }
 
-.gigo-callout { background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 20px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
-.gigo-callout h3 { margin: 0 0 6px 0; font-size: 22px; color: #92400E; }
-.gigo-callout p { margin: 0; font-size: 17px; color: #78350F; }
+/* =====================================================
+   PROJECTOR SIDE-BY-SIDE VISUAL SIMULATOR (STEP 6)
+   ===================================================== */
+.sim-section {
+    background: #141A15;
+    color: #F6F2EA;
+    border-radius: 26px;
+    padding: 30px 32px;
+    margin-bottom: 24px;
+}
+.sim-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+}
+.sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+}
+.sim-col {
+    background: #1E2620;
+    border: 1.5px solid rgba(255,255,255,0.14);
+    border-radius: 20px;
+    padding: 22px;
+}
+.sim-server-card {
+    background: #2A322C;
+    border: 2px solid #60A5FA;
+    border-radius: 16px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    margin: 14px 0;
+}
+.sim-server-card.tampered { background: #451A1A; border-color: #F87171; }
+.sim-nodes-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin: 14px 0;
+}
+.sim-node {
+    background: #1B3B28;
+    border: 2px solid #34D399;
+    border-radius: 12px;
+    padding: 12px 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+.sim-node.hacked { background: #5C1919; border-color: #F87171; }
+.sim-node.healing { box-shadow: 0 0 18px #34D399; border-color: #F0B45A; }
+.sim-media-bar {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(255,255,255,0.16);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.gigo-callout { background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 20px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.gigo-callout h3 { margin: 0 0 6px 0; font-size: 21px; color: #92400E; }
+.gigo-callout p { margin: 0; font-size: 16px; color: #78350F; }
 
 .control-footer { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .hidden { display: none !important; }
@@ -132,7 +187,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 <header class="topbar">
     <div class="brand">
         <span class="brand-badge">TEACHER CONSOLE</span>
-        <h1>一杯咖啡的跨國生存戰｜產銷儀表板</h1>
+        <h1>一杯咖啡的跨國生存戰｜產銷與創作儀表板</h1>
     </div>
     <div class="top-actions">
         <button class="btn btn-white" id="btnAddBots">🧪 加入 20 位模擬學生</button>
@@ -148,10 +203,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
         <div class="step-pill" data-step="2">2. 夏季大旱</div>
         <div class="step-pill" data-step="3">3. 秋收交貨</div>
         <div class="step-pill" data-step="4">4. 歐盟海關</div>
-        <div class="step-pill" data-step="5">5. 最終結算</div>
+        <div class="step-pill" data-step="5">5. 爆紅短片</div>
+        <div class="step-pill" data-step="6">6. 最終結算</div>
     </div>
 
-    <!-- STAGE 0: CLEAN DASHBOARD LOBBY (ZERO GROUP SPOILERS) -->
+    <!-- STAGE 0: CLEAN DASHBOARD LOBBY -->
     <section id="viewLobby" class="lobby-grid">
         <div class="card qr-card">
             <div class="room-label">ROOM CODE 房間代碼</div>
@@ -163,7 +219,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
 
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-                <h2 style="margin:0 0 8px 0; font-size:32px;">☕ 跨國咖啡產銷任務｜連線儀表板</h2>
+                <h2 style="margin:0 0 8px 0; font-size:32px;">☕ 跨國咖啡產銷與創作任務｜連線儀表板</h2>
                 <p style="margin:0 0 32px 0; color:var(--muted); font-size:18px;">請掃描左側 QR Code，輸入房號與學號即可領取創業本金入場</p>
 
                 <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-bottom:24px;">
@@ -178,9 +234,9 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
                         <div style="font-size:15px; color:var(--muted); margin-top:10px;">獨立經營自負盈虧</div>
                     </div>
                     <div style="background:var(--paper); border-radius:22px; padding:34px 24px; text-align:center; border:1.5px solid var(--line);">
-                        <div style="font-size:17px; font-weight:700; color:var(--muted); margin-bottom:10px;">產銷挑戰總長</div>
-                        <div style="font-family:var(--font-mono); font-size:54px; font-weight:700; color:var(--amber); line-height:1.25;">4 回合</div>
-                        <div style="font-size:15px; color:var(--muted); margin-top:10px;">春耕・夏旱・秋收・出口</div>
+                        <div style="font-size:17px; font-weight:700; color:var(--muted); margin-bottom:10px;">任務挑戰總長</div>
+                        <div style="font-family:var(--font-mono); font-size:54px; font-weight:700; color:var(--amber); line-height:1.25;">5 回合</div>
+                        <div style="font-size:15px; color:var(--muted); margin-top:10px;">春耕・夏旱・秋收・海關・短片</div>
                     </div>
                 </div>
             </div>
@@ -192,16 +248,16 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
         </div>
     </section>
 
-    <!-- STAGES 1-4: ACTIVE ROUND DASHBOARD -->
+    <!-- STAGES 1-5: ACTIVE ROUND DASHBOARD -->
     <section id="viewRound" class="hidden">
         <div class="round-banner">
             <div>
-                <span class="round-tag" id="rTag">ROUND 01 / 04</span>
+                <span class="round-tag" id="rTag">ROUND 01 / 05</span>
                 <h2 id="rTitle">春耕籌資</h2>
                 <p id="rDesc">回合說明</p>
             </div>
             <div class="progress-ring-box">
-                <div style="font-size:14px; opacity:0.85; margin-bottom:4px;">已完成決策人數</div>
+                <div style="font-size:14px; opacity:0.85; margin-bottom:4px;">已完成人數</div>
                 <div class="progress-big" id="rAnsweredCount">0 / 0</div>
             </div>
         </div>
@@ -209,11 +265,11 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
         <div class="card">
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px;">
                 <div style="background:var(--paper); border-radius:18px; padding:24px; text-align:center;">
-                    <div style="font-size:15px; font-weight:700; color:var(--muted); margin-bottom:6px;">登入小農人數</div>
+                    <div style="font-size:15px; font-weight:700; color:var(--muted); margin-bottom:6px;">登入總人數</div>
                     <div id="rTotalCount" style="font-family:var(--font-mono); font-size:44px; font-weight:700; color:var(--ink);">0</div>
                 </div>
                 <div style="background:var(--leaf-light); border-radius:18px; padding:24px; text-align:center;">
-                    <div style="font-size:15px; font-weight:700; color:var(--leaf); margin-bottom:6px;">本關作答完成率</div>
+                    <div style="font-size:15px; font-weight:700; color:var(--leaf); margin-bottom:6px;">本關完成率</div>
                     <div id="rCompletionPct" style="font-family:var(--font-mono); font-size:44px; font-weight:700; color:var(--leaf);">0%</div>
                 </div>
                 <div style="background:var(--amber-light); border-radius:18px; padding:24px; text-align:center;">
@@ -229,35 +285,31 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
             <div class="control-footer" style="border-top:1px solid var(--line); padding-top:22px;">
                 <div style="display:flex; gap:10px;">
                     <button class="btn btn-outline" id="btnPrevStep">← 返回上一階段</button>
-                    <button class="btn btn-outline" id="btnAutoBotAnswer">⚡ 模擬學生作答</button>
+                    <button class="btn btn-outline" id="btnAutoBotAnswer">⚡ 模擬學生完成本關</button>
                 </div>
                 <button class="btn btn-amber" id="btnNextStep">進入下一回合 →</button>
             </div>
         </div>
     </section>
 
-    <!-- STAGE 5: GRAND REVEAL -->
+    <!-- STAGE 6: GRAND REVEAL + LIVE PROJECTOR VISUAL SIMULATOR -->
     <section id="viewReveal" class="hidden">
         <div class="reveal-hero">
             <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.15em; color:#F0B45A; margin-bottom:6px;">EXPERIMENT REVEALED ・ 實驗真相揭曉</div>
             <h2>全班剛才其實活在「兩個平行世界」！</h2>
-            <div class="quote">同樣努力種咖啡，為什麼結局天差地別？——「AI 改變生產效率，區塊鏈改變生產關係」</div>
+            <div class="quote">從農業產銷到媒體創作——「AI 改變生產效率，區塊鏈改變生產關係」</div>
         </div>
 
         <div class="vs-grid">
             <div class="group-panel panel-trad">
                 <div class="group-header">
-                    <div class="group-title">🟫 傳統農業體系組（無區塊鏈）</div>
+                    <div class="group-title">🟫 傳統中心化體系組（無區塊鏈）</div>
                     <span class="farmer-chip" id="tradCountBadge">0 人</span>
                 </div>
                 <div class="stat-cards">
                     <div class="mini-stat">
                         <div class="label">全組平均最終資產</div>
                         <div class="val neg" id="tradAvgCash">$0</div>
-                    </div>
-                    <div class="mini-stat">
-                        <div class="label">虧損比例（低於本金）</div>
-                        <div class="val neg" id="tradLossRate">0%</div>
                     </div>
                     <div class="mini-stat">
                         <div class="label">遭遇盤商倒閉跳票人數</div>
@@ -267,17 +319,20 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
                         <div class="label">誠實拒賄卻遭海關連坐處罰</div>
                         <div class="val neg" id="tradInnocentPunished">0 人</div>
                     </div>
+                    <div class="mini-stat">
+                        <div class="label">第 5 關平台停權後可帶走粉絲</div>
+                        <div class="val neg">0 人 (歸零)</div>
+                    </div>
                 </div>
                 <ul class="pain-log">
-                    <li><strong>春耕借貸</strong>：無信用紀錄遭銀行拒貸，被迫扛 40% 盤商高利貸或減產</li>
-                    <li><strong>夏季旱災</strong>：傳統保險需人工下田勘災等 90 天，遠水救不了近火</li>
-                    <li><strong>秋收與海關</strong>：60 天期票面臨跳票風險；中間商偷改 Excel 混豆，害誠實小農一起被退運罰款</li>
+                    <li><strong>農業端</strong>：無信用紀錄扛 40% 高利貸、傳統勘災等 90 天、60 天期票跳票、他人偷改 Excel 害全櫃連坐受罰</li>
+                    <li><strong>媒體端（第 5 關）</strong>：單一伺服器裡的作者名字一碰就被覆蓋；平台抽成 55% 後停權，3 萬名鐵粉瞬間歸零帶不走</li>
                 </ul>
             </div>
 
             <div class="group-panel panel-chain">
                 <div class="group-header">
-                    <div class="group-title">🟩 區塊鏈農業體系組（有區塊鏈）</div>
+                    <div class="group-title">🟩 區塊鏈體系組（擁有數據與內容所有權）</div>
                     <span class="farmer-chip" id="chainCountBadge">0 人</span>
                 </div>
                 <div class="stat-cards">
@@ -286,33 +341,79 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
                         <div class="val pos" id="chainAvgCash">$0</div>
                     </div>
                     <div class="mini-stat">
-                        <div class="label">獲利豐收比例（高於本金）</div>
-                        <div class="val pos" id="chainWinRate">0%</div>
-                    </div>
-                    <div class="mini-stat">
                         <div class="label">衛星觸發 3 秒自動理賠人數</div>
                         <div class="val pos" id="chainInsPayoutCount">0 人</div>
                     </div>
                     <div class="mini-stat">
-                        <div class="label">鏈上額度成功攔截洗產地</div>
-                        <div class="val pos" id="chainBlockedBribe">100% 鎖死</div>
+                        <div class="label">鏈上額度攔截洗產地</div>
+                        <div class="val pos">100% 鎖死</div>
+                    </div>
+                    <div class="mini-stat">
+                        <div class="label">第 5 關跨平台一鍵帶走粉絲</div>
+                        <div class="val pos">30,000 (100%)</div>
                     </div>
                 </div>
                 <ul class="pain-log">
-                    <li><strong>春耕借貸</strong>：憑鏈上交貨信用紀錄媒合跨國資金（EthicHub），享 8% 低利</li>
-                    <li><strong>夏季旱災</strong>：Chainlink 衛星預言機偵測無雨，智能合約 3 秒自動理賠保住果樹</li>
-                    <li><strong>秋收與海關</strong>：過磅瞬間貨權移轉即付款（零跳票）；2 噸數位額度鎖死「一屋十賣」</li>
+                    <li><strong>農業端</strong>：鏈上信用享 8% 低利、衛星預言機 3 秒理賠、過磅瞬間付款、2 噸數位額度鎖死洗產地</li>
+                    <li><strong>媒體端（第 5 關）</strong>：5 節點共識瞬間修復被偷改的作者名；作品與 3 萬粉絲鎖在個人錢包，換平台 100% 無損帶走！</li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- LIVE CLASSROOM PROJECTOR INTERACTIVE DEMO -->
+        <div class="sim-section">
+            <div class="sim-head">
+                <div>
+                    <div style="color:#F0B45A; font-family:var(--font-mono); font-size:13px; font-weight:700;">LIVE VISUAL DEMO ・ 課堂大螢幕現場互動演示</div>
+                    <h3 style="margin:4px 0 0 0; font-size:24px;">親眼看懂第 5 關：為什麼區塊鏈改不掉作者名字，還能誕生「帶得走粉絲的新媒體」？</h3>
+                </div>
+                <button class="btn btn-gold" id="btnResetSim">🔄 重置演示動畫</button>
+            </div>
+
+            <div class="sim-grid">
+                <!-- Left: Centralized Platform -->
+                <div class="sim-col">
+                    <div style="font-size:18px; font-weight:900; color:#FCA5A5;">🟫 沒上鏈：中心化平台資料庫（租客模式）</div>
+                    <p style="color:#A3ABA5; font-size:14px; margin:4px 0 10px 0;">點擊下方伺服器測試偷改作者，或測試平台停權：</p>
+                    <div class="sim-server-card" id="tSimServer">
+                        <div style="font-size:28px;">🏢 平台唯一中央資料庫（點我偷改作者！）</div>
+                        <div id="tSimServerText" style="font-family:var(--font-mono); font-size:15px; margin-top:8px; color:#93C5FD;">
+                            原創作者：小農創作者 ｜ 分潤：平台抽 55%
+                        </div>
+                    </div>
+                    <div class="sim-media-bar">
+                        <div id="tSimFanStatus" style="font-family:var(--font-mono); font-size:16px; color:#FDE68A;">👥 平台內粉絲：30,000 人</div>
+                        <button class="btn btn-danger" id="btnSimBan">✂️ 模擬平台停權</button>
+                    </div>
+                </div>
+
+                <!-- Right: Blockchain Multi-Node -->
+                <div class="sim-col">
+                    <div style="font-size:18px; font-weight:900; color:#6EE7B7;">🟩 資料上鏈：多節點共識 ＋ 新媒體所有權（屋主模式）</div>
+                    <p style="color:#A3ABA5; font-size:14px; margin:4px 0 10px 0;">點擊下方任一顆節點試著偷改作者名字：</p>
+                    <div class="sim-nodes-row" id="tSimNodes">
+                        <div class="sim-node" data-n="1"><div style="font-size:12px; color:#A7F3D0;">節點 #1</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
+                        <div class="sim-node" data-n="2"><div style="font-size:12px; color:#A7F3D0;">節點 #2</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
+                        <div class="sim-node" data-n="3"><div style="font-size:12px; color:#A7F3D0;">節點 #3</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
+                        <div class="sim-node" data-n="4"><div style="font-size:12px; color:#A7F3D0;">節點 #4</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
+                        <div class="sim-node" data-n="5"><div style="font-size:12px; color:#A7F3D0;">節點 #5</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
+                    </div>
+                    <div id="tSimChainMsg" style="font-size:14px; color:#6EE7B7; min-height:22px; font-weight:700;">✓ 5 顆節點數位指紋一致 (#8F4E)</div>
+                    <div class="sim-media-bar">
+                        <div id="tSimChainFanStatus" style="font-family:var(--font-mono); font-size:16px; color:#6EE7B7;">🔑 錢包自帶鐵粉：30,000 人</div>
+                        <button class="btn btn-gold" id="btnSimMigrate">🔄 一鍵帶走粉絲換新平台</button>
+                    </div>
+                </div>
             </div>
         </div>
 
         <div class="gigo-callout">
             <div>
-                <h3>🔍 關鍵彩蛋驗證：用了區塊鏈就絕對不會假嗎？（第 4 關「半夜偷換麻布袋」統計）</h3>
+                <h3>🔍 第 4 關彩蛋驗證：用了區塊鏈就絕對不會假嗎？（「半夜偷換麻布袋」統計）</h3>
                 <p id="gigoSummaryText">統計載入中...</p>
             </div>
-            <div style="display:flex; gap:10px;">
-                <button class="btn btn-outline" id="btnBackToR4">← 返回第 4 關</button>
+            <div style="display:flex; gap:10px; flex-shrink:0;">
+                <button class="btn btn-outline" id="btnBackToR5">← 返回第 5 關</button>
                 <button class="btn btn-primary" id="btnExportCsvBottom">📥 下載全班評分表 (CSV)</button>
             </div>
         </div>
@@ -324,24 +425,29 @@ const ROOM_KEY = 'agri_coffee_teacher_room_v2';
 
 const ROUND_META = {
     1: {
-        tag: 'ROUND 01 / 04 ・ 春耕籌資',
+        tag: 'ROUND 01 / 05 ・ 春耕籌資',
         title: '春耕到了：需要 $5,000 購買優質咖啡苗與有機肥',
         desc: '投入 $5,000 買好苗與肥料可讓秋收產量翻倍，但你是沒有薪資單與房產抵押的偏鄉小農。請在手機上查看農貸審核結果並做出選擇'
     },
     2: {
-        tag: 'ROUND 02 / 04 ・ 氣候風險與大旱',
+        tag: 'ROUND 02 / 05 ・ 氣候風險與大旱',
         title: '夏季極端氣候預警：要不要花 $1,000 買旱災保險？',
         desc: '氣象預報今年可能大旱！一旦發生乾旱急需 $4,000 買水車灌溉。請先決定是否投保，送出後將立即揭曉夏季天氣事件'
     },
     3: {
-        tag: 'ROUND 03 / 04 ・ 秋收交貨與私訊誘惑',
+        tag: 'ROUND 03 / 05 ・ 秋收交貨與私訊誘惑',
         title: '秋收 2 噸咖啡豆！神秘出口商私訊開價 $3,000 借你的 GPS 座標',
         desc: '出口商想把你的合法農地 GPS 座標複製貼到另外 10 噸非法砍雨林的便宜豆上，分你 $3,000 紅包。你答應還是拒絕？'
     },
     4: {
-        tag: 'ROUND 04 / 04 ・ 最後一哩路與歐盟 EUDR 海關',
+        tag: 'ROUND 04 / 05 ・ 最後一哩路與歐盟 EUDR 海關',
         title: '裝櫃出口歐盟前夕：要不要花 $600 加裝防拆封條與連線秤重？',
-        desc: '傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」。做出最後選擇，看看你的咖啡櫃能不能通過歐盟 EUDR 海關審查'
+        desc: '傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」。做出選擇，看看你的咖啡櫃能不能通過歐盟 EUDR 海關審查'
+    },
+    5: {
+        tag: 'ROUND 05 / 05 ・ 跨界媒體實驗（互動視覺關）',
+        title: '🎬 把種咖啡的故事拍成爆紅短片！誰才真正擁有你的內容與 3 萬鐵粉？',
+        desc: '請同學在手機上親手操作兩個視覺實驗：① 點擊資料節點試著「偷改原創作者名字」、② 面對平台演算法改版與停權風暴！'
     }
 };
 
@@ -352,6 +458,7 @@ class TeacherConsole {
         this.step = 0;
         this.students = [];
         this.initUI();
+        this.initProjectorSimulator();
         this.bootRoom();
     }
 
@@ -401,7 +508,7 @@ class TeacherConsole {
     }
 
     async setStep(newStep) {
-        const clamped = Math.max(0, Math.min(5, newStep));
+        const clamped = Math.max(0, Math.min(6, newStep));
         try {
             const res = await fetch('/api/game', {
                 method: 'POST',
@@ -412,7 +519,7 @@ class TeacherConsole {
             if (data && data.ok) {
                 this.step = data.step;
                 this.students = data.students || [];
-                if (this.step >= 1 && this.step <= 4 && this.students.some(s => s.isBot && !s.answers[this.step])) {
+                if (this.step >= 1 && this.step <= 5 && this.students.some(s => s.isBot && !s.answers[this.step])) {
                     await this.autoAnswerBots();
                 }
                 this.render();
@@ -452,16 +559,75 @@ class TeacherConsole {
         }
     }
 
+    initProjectorSimulator() {
+        const srv = document.getElementById('tSimServer');
+        const srvTxt = document.getElementById('tSimServerText');
+        const fanTrad = document.getElementById('tSimFanStatus');
+        const chainMsg = document.getElementById('tSimChainMsg');
+        const fanChain = document.getElementById('tSimChainFanStatus');
+
+        srv.addEventListener('click', () => {
+            srv.classList.add('tampered');
+            srvTxt.innerHTML = '😱 竄改成功！原創作者已被改成：<strong>盜片行銷號_99</strong>（單一資料庫無從比對）';
+            srvTxt.style.color = '#FCA5A5';
+        });
+
+        document.getElementById('btnSimBan').addEventListener('click', () => {
+            fanTrad.innerHTML = '✂️ 帳號停權斷線！可帶走粉絲：<strong>0 人（全部歸零）</strong>';
+            fanTrad.style.color = '#FCA5A5';
+        });
+
+        let busy = false;
+        document.querySelectorAll('#tSimNodes .sim-node').forEach(node => {
+            node.addEventListener('click', () => {
+                if (busy) return;
+                busy = true;
+                node.classList.add('hacked');
+                node.querySelector('.sn-a').textContent = '駭客!';
+                node.querySelector('.sn-h').textContent = '#DEAD';
+                chainMsg.textContent = `🚨 節點 #${node.dataset.n} 遭竄改！指紋突變為 #DEAD，與其他 4 顆節點不符！`;
+                chainMsg.style.color = '#FCA5A5';
+
+                setTimeout(() => {
+                    document.querySelectorAll('#tSimNodes .sim-node').forEach(n => n.classList.add('healing'));
+                    node.classList.remove('hacked');
+                    node.querySelector('.sn-a').textContent = '小農';
+                    node.querySelector('.sn-h').textContent = '#8F4E';
+                    chainMsg.textContent = '🛡️ 4 票對 1 票共識攔截！自動覆蓋修復回原創作者「小農 (#8F4E)」！';
+                    chainMsg.style.color = '#6EE7B7';
+                    setTimeout(() => {
+                        document.querySelectorAll('#tSimNodes .sim-node').forEach(n => n.classList.remove('healing'));
+                        busy = false;
+                    }, 700);
+                }, 900);
+            });
+        });
+
+        document.getElementById('btnSimMigrate').addEventListener('click', () => {
+            fanChain.innerHTML = '✨ 已切換至新媒體平台 B：<strong>30,000 鐵粉 100% 無損帶走＋$8,000 直達錢包！</strong>';
+            fanChain.style.color = '#F0B45A';
+        });
+
+        document.getElementById('btnResetSim').addEventListener('click', () => {
+            srv.classList.remove('tampered');
+            srvTxt.innerHTML = '原創作者：小農創作者 ｜ 分潤：平台抽 55%';
+            srvTxt.style.color = '#93C5FD';
+            fanTrad.innerHTML = '👥 平台內粉絲：30,000 人';
+            fanTrad.style.color = '#FDE68A';
+            chainMsg.textContent = '✓ 5 顆節點數位指紋一致 (#8F4E)';
+            chainMsg.style.color = '#6EE7B7';
+            fanChain.innerHTML = '🔑 錢包自帶鐵粉：30,000 人';
+            fanChain.style.color = '#6EE7B7';
+        });
+    }
+
     computeGroupStats() {
         const trad = this.students.filter(s => s.group === 'trad');
         const chain = this.students.filter(s => s.group === 'chain');
         const avg = arr => arr.length ? Math.round(arr.reduce((sum, x) => sum + x.cash, 0) / arr.length) : 0;
 
-        const tradLoss = trad.filter(s => s.cash < 10000).length;
         const tradDefault = trad.filter(s => s.answers && s.answers[3] && s.defaultRoll).length;
         const tradInnocent = trad.filter(s => s.answers && s.answers[3] === 'honest' && s.answers[4]).length;
-
-        const chainWin = chain.filter(s => s.cash > 10000).length;
         const chainIns = chain.filter(s => s.answers && s.answers[2] === 'buy_ins').length;
         const chainIotYes = chain.filter(s => s.answers && s.answers[4] === 'add_iot');
         const chainIotNo = chain.filter(s => s.answers && s.answers[4] === 'no_iot');
@@ -471,10 +637,8 @@ class TeacherConsole {
             chainCount: chain.length,
             tradAvg: avg(trad),
             chainAvg: avg(chain),
-            tradLossRate: trad.length ? Math.round((tradLoss / trad.length) * 100) : 0,
             tradDefault,
             tradInnocent,
-            chainWinRate: chain.length ? Math.round((chainWin / chain.length) * 100) : 0,
             chainIns,
             chainIotYesCount: chainIotYes.length,
             chainIotNoCount: chainIotNo.length,
@@ -484,33 +648,32 @@ class TeacherConsole {
     }
 
     exportCsv() {
-        if (!this.students.length) {
-            alert('目前尚無學生紀錄可匯出！');
-            return;
-        }
+        if (!this.students.length) { alert('目前尚無學生紀錄可匯出！'); return; }
         const mapR1 = v => v === 'invest' ? '借款買優質種苗' : v === 'conservative' ? '不借錢減產保守種' : '未作答';
         const mapR2 = v => v === 'buy_ins' ? '投保旱災險($1000)' : v === 'skip_ins' ? '未投保' : '未作答';
         const mapR3 = v => v === 'honest' ? '誠實拒絕出借座標' : v === 'bribe' ? '收紅包出借座標' : '未作答';
         const mapR4 = v => v === 'add_iot' ? '加裝連線秤重與封條' : v === 'no_iot' ? '未加裝封條' : '未作答';
+        const mapR5 = v => v ? '完成短片防竄改與所有權實驗' : '未完成';
 
         const headers = [
             '匿名代號', '學號', '類型', '系統隨機分組',
-            '完成關卡數', '第1關_春耕籌資', '第2關_旱災保險', '第3關_洗產地誘惑', '第4關_防拆封條',
+            '完成關卡數', '第1關_春耕籌資', '第2關_旱災保險', '第3關_洗產地誘惑', '第4關_防拆封條', '第5關_媒體內容所有權',
             '盤商跳票事件', '遊戲最終資產($)', '建議平時評分(0-100)'
         ];
         const rows = this.students.map(s => {
             const ans = s.answers || {};
-            const doneCount = [1,2,3,4].filter(r => Boolean(ans[r])).length;
+            const doneCount = [1,2,3,4,5].filter(r => Boolean(ans[r])).length;
             return [
                 s.anonName,
                 s.studentId || '(未填)',
                 s.isBot ? '模擬測試' : '真實學生',
-                s.group === 'trad' ? '傳統農業組(無區塊鏈)' : '區塊鏈農業組',
+                s.group === 'trad' ? '傳統體系組(無區塊鏈)' : '區塊鏈體系組',
                 doneCount,
                 mapR1(ans[1]),
                 mapR2(ans[2]),
                 mapR3(ans[3]),
                 mapR4(ans[4]),
+                mapR5(ans[5]),
                 (s.group === 'trad' && ans[3] && s.defaultRoll) ? '遭遇跳票' : '無',
                 s.cash,
                 s.grade
@@ -523,7 +686,7 @@ class TeacherConsole {
         const now = new Date();
         const ts = `${now.getFullYear()}${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}`;
         a.href = URL.createObjectURL(blob);
-        a.download = `區塊鏈農業遊戲_全班評分紀錄_${ts}.csv`;
+        a.download = `區塊鏈農業與媒體遊戲_全班評分紀錄_${ts}.csv`;
         a.click();
     }
 
@@ -546,7 +709,7 @@ class TeacherConsole {
 
         document.getElementById('btnPrevStep').addEventListener('click', () => this.setStep(this.step - 1));
         document.getElementById('btnNextStep').addEventListener('click', () => this.setStep(this.step + 1));
-        document.getElementById('btnBackToR4')?.addEventListener('click', () => this.setStep(4));
+        document.getElementById('btnBackToR5')?.addEventListener('click', () => this.setStep(5));
 
         document.getElementById('btnReset').addEventListener('click', () => {
             if (!confirm('確定要開新局並產生全新 4 碼房號嗎？（建議先匯出 CSV 備份）')) return;
@@ -564,8 +727,8 @@ class TeacherConsole {
         });
 
         document.getElementById('viewLobby').classList.toggle('hidden', step !== 0);
-        document.getElementById('viewRound').classList.toggle('hidden', !(step >= 1 && step <= 4));
-        document.getElementById('viewReveal').classList.toggle('hidden', step !== 5);
+        document.getElementById('viewRound').classList.toggle('hidden', !(step >= 1 && step <= 5));
+        document.getElementById('viewReveal').classList.toggle('hidden', step !== 6);
 
         const total = this.students.length;
 
@@ -574,7 +737,7 @@ class TeacherConsole {
             document.getElementById('lobbyHintText').textContent = total > 0
                 ? `已有 ${total} 位小農完成登入，隨時可開始第 1 回合`
                 : '等待同學掃碼登入中...';
-        } else if (step >= 1 && step <= 4) {
+        } else if (step >= 1 && step <= 5) {
             const meta = ROUND_META[step];
             document.getElementById('rTag').textContent = meta.tag;
             document.getElementById('rTitle').textContent = meta.title;
@@ -592,23 +755,21 @@ class TeacherConsole {
             document.getElementById('roundAliveSummary').textContent = `$${avgCash.toLocaleString()}`;
 
             const nextBtn = document.getElementById('btnNextStep');
-            nextBtn.textContent = step === 4 ? '查看全班最終結算 →' : `進入第 ${step + 1} 回合 →`;
-        } else if (step === 5) {
+            nextBtn.textContent = step === 5 ? '查看全班最終結算 →' : `進入第 ${step + 1} 回合 →`;
+        } else if (step === 6) {
             const st = this.computeGroupStats();
             document.getElementById('tradCountBadge').textContent = `${st.tradCount} 人`;
             document.getElementById('chainCountBadge').textContent = `${st.chainCount} 人`;
 
             document.getElementById('tradAvgCash').textContent = `$${st.tradAvg.toLocaleString()}`;
-            document.getElementById('tradLossRate').textContent = `${st.tradLossRate}%`;
             document.getElementById('tradDefaultCount').textContent = `${st.tradDefault} 人`;
             document.getElementById('tradInnocentPunished').textContent = `${st.tradInnocent} 人`;
 
             document.getElementById('chainAvgCash').textContent = `$${st.chainAvg.toLocaleString()}`;
-            document.getElementById('chainWinRate').textContent = `${st.chainWinRate}%`;
             document.getElementById('chainInsPayoutCount').textContent = `${st.chainIns} 人`;
 
             document.getElementById('gigoSummaryText').textContent =
-                `在區塊鏈組中，加裝「連線秤重＋防拆封條」的 ${st.chainIotYesCount} 位同學平均資產達 $${st.chainIotYesAvg.toLocaleString()}；未加裝的 ${st.chainIotNoCount} 位同學遭半夜偷換麻布袋（平均 $${st.chainIotNoAvg.toLocaleString()}）——完美驗證「區塊鏈仍需搭配 IoT 與衛星防線」！`;
+                `在區塊鏈組中，加裝「連線秤重＋防拆封條」的 ${st.chainIotYesCount} 位同學平均資產達 $${st.chainIotYesAvg.toLocaleString()}；未加裝的 ${st.chainIotNoCount} 位同學遭半夜偷換麻布袋（平均 $${st.chainIotNoAvg.toLocaleString()}）——證明區塊鏈仍需搭配 IoT 防線！`;
         }
     }
 }

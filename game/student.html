@@ -18,33 +18,18 @@
     --amber: #C66A15;
     --amber-light: #FBF0E4;
     --trad: #7C4D2B;
+    --danger: #DC2626;
     --line: rgba(23, 26, 22, 0.12);
     --font-sans: 'Noto Sans TC', sans-serif;
     --font-mono: 'DM Mono', monospace;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    min-height: 100vh;
-}
-.phone-wrap {
-    max-width: 520px;
-    margin: 0 auto;
-    padding: 16px 16px 48px 16px;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); min-height: 100vh; }
+.phone-wrap { max-width: 540px; margin: 0 auto; padding: 16px 16px 56px 16px; }
 
 .wallet-bar {
-    background: var(--leaf);
-    color: #fff;
-    border-radius: 20px;
-    padding: 16px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
+    background: var(--leaf); color: #fff; border-radius: 20px; padding: 16px 20px;
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;
     box-shadow: 0 8px 24px rgba(31,81,50,0.18);
 }
 .farmer-id { font-size: 18px; font-weight: 900; }
@@ -53,111 +38,232 @@ body {
 .cash-label { font-size: 11px; opacity: 0.85; }
 .cash-val { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: #F0B45A; }
 
-.card {
-    background: var(--card);
-    border-radius: 22px;
-    border: 1px solid var(--line);
-    padding: 24px 20px;
-    box-shadow: 0 10px 28px rgba(23,26,22,0.06);
-    margin-bottom: 16px;
-}
-.tag {
-    display: inline-block;
-    background: var(--leaf-light);
-    color: var(--leaf);
-    font-family: var(--font-mono);
-    font-size: 13px;
-    font-weight: 700;
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-}
+.card { background: var(--card); border-radius: 22px; border: 1px solid var(--line); padding: 24px 20px; box-shadow: 0 10px 28px rgba(23,26,22,0.06); margin-bottom: 16px; }
+.tag { display: inline-block; background: var(--leaf-light); color: var(--leaf); font-family: var(--font-mono); font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
 h1, h2 { margin: 0 0 12px 0; font-weight: 900; line-height: 1.3; }
 h1 { font-size: 26px; }
-h2 { font-size: 23px; }
+h2 { font-size: 22px; }
 p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
 
 .field { margin-bottom: 16px; }
 .field label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
-.field input {
-    width: 100%;
-    padding: 14px 16px;
-    border-radius: 14px;
-    border: 1.5px solid rgba(23,26,22,0.22);
-    font-size: 17px;
-    font-family: var(--font-sans);
-    background: #FAF8F4;
-}
+.field input { width: 100%; padding: 14px 16px; border-radius: 14px; border: 1.5px solid rgba(23,26,22,0.22); font-size: 17px; font-family: var(--font-sans); background: #FAF8F4; }
 .field input:focus { outline: none; border-color: var(--leaf); background: #fff; }
 
 .choice-btn {
-    width: 100%;
-    text-align: left;
-    background: #FAF8F4;
-    border: 2px solid rgba(23,26,22,0.16);
-    border-radius: 18px;
-    padding: 18px 18px;
-    margin-bottom: 12px;
-    font-family: var(--font-sans);
-    font-size: 17px;
-    font-weight: 700;
-    line-height: 1.45;
-    color: var(--ink);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    display: block;
+    width: 100%; text-align: left; background: #FAF8F4; border: 2px solid rgba(23,26,22,0.16);
+    border-radius: 18px; padding: 18px; margin-bottom: 12px; font-family: var(--font-sans);
+    font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); cursor: pointer;
+    transition: all 0.15s ease; display: block;
 }
 .choice-btn:hover, .choice-btn:active { border-color: var(--leaf); background: var(--leaf-light); }
 .choice-btn:disabled { opacity: 0.5; cursor: wait; }
-.primary-btn {
-    width: 100%;
-    background: var(--leaf);
-    color: #fff;
-    border: none;
-    border-radius: 999px;
-    padding: 16px;
-    font-size: 18px;
-    font-weight: 900;
-    cursor: pointer;
-}
-.primary-btn:disabled { opacity: 0.6; cursor: wait; }
+.primary-btn { width: 100%; background: var(--leaf); color: #fff; border: none; border-radius: 999px; padding: 16px; font-size: 18px; font-weight: 900; cursor: pointer; }
+.primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.amber-btn { width: 100%; background: var(--amber); color: #fff; border: none; border-radius: 999px; padding: 15px; font-size: 17px; font-weight: 900; cursor: pointer; margin-top: 10px; }
 
-.notice-box {
-    background: var(--amber-light);
-    border-left: 4px solid var(--amber);
-    padding: 14px 16px;
-    border-radius: 10px;
-    font-size: 15px;
-    font-weight: 700;
-    color: #7C420B;
-    margin-bottom: 18px;
-    line-height: 1.5;
+.notice-box { background: var(--amber-light); border-left: 4px solid var(--amber); padding: 14px 16px; border-radius: 10px; font-size: 15px; font-weight: 700; color: #7C420B; margin-bottom: 18px; line-height: 1.5; }
+.outcome-box { background: var(--leaf-light); border: 1.5px solid var(--leaf); border-radius: 16px; padding: 18px; font-size: 16px; font-weight: 700; line-height: 1.6; color: var(--ink); margin-top: 12px; }
+.wait-pill { margin-top: 16px; text-align: center; font-size: 15px; font-weight: 700; color: var(--muted); padding: 12px; background: var(--paper); border-radius: 12px; }
+
+/* =====================================================
+   ROUND 5 INTERACTIVE VISUAL LAB STYLES
+   ===================================================== */
+.lab-box {
+    background: #141A15;
+    color: #F6F2EA;
+    border-radius: 20px;
+    padding: 20px 16px;
+    margin-bottom: 16px;
+    border: 2px solid rgba(255,255,255,0.1);
 }
-.outcome-box {
-    background: var(--leaf-light);
-    border: 1.5px solid var(--leaf);
+.lab-step-badge {
+    display: inline-block;
+    background: rgba(240, 180, 90, 0.2);
+    color: #F0B45A;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+}
+.lab-title { font-size: 18px; font-weight: 900; color: #fff; margin: 0 0 8px 0; }
+.lab-prompt {
+    background: rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-weight: 700;
+    color: #FDE68A;
+    margin-bottom: 14px;
+    text-align: center;
+}
+
+/* Central DB Box (Mode: central_db) */
+.central-server {
+    background: #232924;
+    border: 2px solid #60A5FA;
     border-radius: 16px;
     padding: 18px;
-    font-size: 16px;
-    font-weight: 700;
-    line-height: 1.6;
-    color: var(--ink);
-    margin-top: 12px;
-}
-.wait-pill {
-    margin-top: 16px;
     text-align: center;
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-    padding: 12px;
-    background: var(--paper);
-    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    position: relative;
 }
+.central-server:active { transform: scale(0.97); }
+.central-server.tampered {
+    border-color: #EF4444;
+    background: #3B1818;
+    animation: shake 0.4s ease;
+}
+.record-row {
+    background: rgba(0,0,0,0.35);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.6;
+}
+
+/* Block Chain + 5 Nodes (Mode: multi_node) */
+.blocks-chain {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+.mini-block {
+    background: rgba(31, 81, 50, 0.55);
+    border: 1.5px solid #34D399;
+    border-radius: 12px;
+    padding: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    flex: 1;
+    line-height: 1.45;
+}
+.mini-block.cracked {
+    background: #451A1A;
+    border-color: #EF4444;
+    animation: shake 0.35s ease;
+}
+.chain-link-icon { font-size: 20px; }
+
+.nodes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+.node-card {
+    background: #1B3B28;
+    border: 2px solid #34D399;
+    border-radius: 14px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+.node-card:active { transform: scale(0.95); }
+.node-card.hacked {
+    background: #5C1919;
+    border-color: #F87171;
+    animation: shake 0.35s ease;
+}
+.node-card.healing {
+    box-shadow: 0 0 18px #34D399;
+    border-color: #F0B45A;
+}
+.node-name { font-size: 12px; font-weight: 900; color: #A7F3D0; }
+.node-author { font-size: 12px; font-weight: 700; color: #fff; margin: 4px 0; }
+.node-hash { font-family: var(--font-mono); font-size: 11px; color: #6EE7B7; }
+.node-card.hacked .node-name, .node-card.hacked .node-hash { color: #FCA5A5; }
+
+.lab-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.lab-feedback.bad { background: rgba(220, 38, 38, 0.22); border: 1px solid #F87171; color: #FECACA; }
+.lab-feedback.good { background: rgba(16, 185, 129, 0.2); border: 1px solid #34D399; color: #D1FAE5; }
+
+/* Stage B: Platform & Fans Ownership Graph */
+.net-stage {
+    background: #1E241F;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+}
+.net-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0;
+}
+.net-entity {
+    flex: 1;
+    background: #2B332C;
+    border: 2px solid rgba(255,255,255,0.2);
+    border-radius: 14px;
+    padding: 12px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.45s ease;
+}
+.net-entity.owner-glow {
+    background: #1B432C;
+    border-color: #F0B45A;
+    box-shadow: 0 0 20px rgba(240, 180, 90, 0.3);
+}
+.net-entity.dead {
+    opacity: 0.32;
+    filter: grayscale(1);
+    border-style: dashed;
+}
+.net-bridge {
+    font-family: var(--font-mono);
+    font-size: 18px;
+    font-weight: 900;
+    color: #34D399;
+    transition: all 0.3s ease;
+}
+.net-bridge.cut { color: #EF4444; }
+.fan-counter-pill {
+    display: inline-block;
+    background: rgba(240,180,90,0.18);
+    border: 1.5px solid #F0B45A;
+    color: #F0B45A;
+    font-family: var(--font-mono);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    margin: 8px 0;
+}
+.fan-counter-pill.zero {
+    background: rgba(239,68,68,0.2);
+    border-color: #EF4444;
+    color: #FCA5A5;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+}
+
 .reveal-banner { border-radius: 20px; padding: 22px 20px; color: #fff; margin-bottom: 16px; }
 .reveal-banner.trad { background: linear-gradient(135deg, #7C4D2B, #54321A); }
 .reveal-banner.chain { background: linear-gradient(135deg, #1F5132, #12331E); }
-
 .history-list { list-style: none; padding: 0; margin: 0; }
 .history-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
 .history-list li:last-child { border-bottom: none; }
@@ -182,7 +288,7 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
     <section id="screenJoin" class="card">
         <span class="tag">COFFEE SURVIVAL MISSION</span>
         <h1>🌱 一杯咖啡的跨國生存戰</h1>
-        <p>你將扮演一位擁有 <strong>$10,000</strong> 起始本金的咖啡小農，經歷春耕、氣候考驗、秋收交貨與歐盟海關審查</p>
+        <p>你將扮演一位擁有 <strong>$10,000</strong> 起始本金的咖啡創作者小農，經歷春耕、氣候考驗、秋收交貨、歐盟海關與爆紅短片挑戰</p>
 
         <div class="field">
             <label for="inpRoom">4 位數房間代碼</label>
@@ -205,22 +311,25 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
         <div class="wait-pill">🟢 已連線至雲端教室，等待任務派發中...</div>
     </section>
 
-    <!-- ACTIVE ROUND (1..4) -->
+    <!-- ACTIVE ROUND (1..5) -->
     <section id="screenRound" class="card hidden">
-        <span class="tag" id="stuRoundTag">ROUND 01 / 04</span>
+        <span class="tag" id="stuRoundTag">ROUND 01 / 05</span>
         <h2 id="stuRoundTitle">回合標題</h2>
         <p id="stuRoundDesc">回合說明</p>
 
         <div id="stuSpecialNotice" class="notice-box hidden"></div>
         <div id="stuChoicesWrap"></div>
 
+        <!-- ROUND 5 INTERACTIVE VISUAL LAB -->
+        <div id="stuR5LabWrap" class="hidden"></div>
+
         <div id="stuOutcomeWrap" class="hidden">
             <div class="outcome-box" id="stuOutcomeText"></div>
-            <div class="wait-pill">⏳ 本關決策已記錄，請等待老師進入下一關...</div>
+            <div class="wait-pill">⏳ 本關已完成，請等待老師切換下一階段...</div>
         </div>
     </section>
 
-    <!-- GRAND REVEAL (STEP 5) -->
+    <!-- GRAND REVEAL (STEP 6) -->
     <section id="screenReveal" class="hidden">
         <div id="revealBanner" class="reveal-banner">
             <div style="font-family:var(--font-mono); font-size:13px; opacity:0.85; margin-bottom:4px;">SYSTEM REVEALED ・ 系統揭曉</div>
@@ -229,7 +338,7 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
         </div>
 
         <div class="card">
-            <h2>📊 你的最終生存成績單</h2>
+            <h2>📊 你的最終成績單</h2>
             <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:16px 0; text-align:center;">
                 <div style="background:var(--paper); padding:12px 8px; border-radius:14px;">
                     <div style="font-size:12px; color:var(--muted);">你的最終資產</div>
@@ -245,15 +354,14 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
                 </div>
             </div>
 
-            <h3 style="font-size:17px; margin:18px 0 8px 0;">📜 你的四季產銷大事記</h3>
+            <h3 style="font-size:17px; margin:18px 0 8px 0;">📜 你的五關完整紀錄</h3>
             <ul class="history-list" id="revHistoryList"></ul>
         </div>
     </section>
 </div>
 
 <script>
-// Use sessionStorage so every tab (normal, Incognito, Brave, Safari) has its own independent identity!
-const STU_SESSION_KEY = 'agri_coffee_stu_session_v2';
+const STU_SESSION_KEY = 'agri_coffee_stu_session_v3';
 
 class StudentClient {
     constructor() {
@@ -261,22 +369,17 @@ class StudentClient {
         const roomFromUrl = params.get('room') || '';
 
         this.saved = this.loadSession();
-        if (roomFromUrl) {
-            document.getElementById('inpRoom').value = roomFromUrl;
-        } else if (this.saved.room) {
-            document.getElementById('inpRoom').value = this.saved.room;
-        }
-        if (this.saved.sid) {
-            document.getElementById('inpSid').value = this.saved.sid;
-        }
+        if (roomFromUrl) document.getElementById('inpRoom').value = roomFromUrl;
+        else if (this.saved.room) document.getElementById('inpRoom').value = this.saved.room;
+        if (this.saved.sid) document.getElementById('inpSid').value = this.saved.sid;
 
         this.token = this.saved.token || ('stu_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
         this.pollTimer = null;
         this.lastRenderedKey = '';
+        this.r5Built = false;
 
         document.getElementById('btnJoin').addEventListener('click', () => this.joinRoom());
 
-        // Auto-rejoin on tab refresh if same room
         if (this.saved.joined && this.saved.room && this.saved.sid && (!roomFromUrl || roomFromUrl === this.saved.room)) {
             this.joinRoom();
         }
@@ -287,9 +390,7 @@ class StudentClient {
     }
 
     saveSession(room, sid) {
-        try {
-            sessionStorage.setItem(STU_SESSION_KEY, JSON.stringify({ token: this.token, room, sid, joined: true }));
-        } catch (_) {}
+        try { sessionStorage.setItem(STU_SESSION_KEY, JSON.stringify({ token: this.token, room, sid, joined: true })); } catch (_) {}
     }
 
     async joinRoom() {
@@ -298,14 +399,8 @@ class StudentClient {
         const statusEl = document.getElementById('joinStatus');
         const btn = document.getElementById('btnJoin');
 
-        if (!/^\d{4}$/.test(room)) {
-            statusEl.textContent = '⚠️ 請輸入正確的 4 位數房間代碼';
-            return;
-        }
-        if (!sid) {
-            statusEl.textContent = '⚠️ 請輸入學號';
-            return;
-        }
+        if (!/^\d{4}$/.test(room)) { statusEl.textContent = '⚠️ 請輸入正確的 4 位數房間代碼'; return; }
+        if (!sid) { statusEl.textContent = '⚠️ 請輸入學號'; return; }
 
         this.room = room;
         this.sid = sid;
@@ -327,7 +422,7 @@ class StudentClient {
             this.saveSession(room, sid);
             this.applyServerState(data);
             this.startPolling();
-        } catch (err) {
+        } catch (_) {
             statusEl.textContent = '⚠️ 網路連線失敗，請重試';
             btn.disabled = false;
         }
@@ -346,7 +441,7 @@ class StudentClient {
 
     async sendAnswer(round, choice, btnEl) {
         document.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
-        if (btnEl) btnEl.textContent = '⏳ 送出決策中...';
+        if (btnEl) btnEl.textContent = '⏳ 記錄中...';
         try {
             const res = await fetch('/api/game', {
                 method: 'POST',
@@ -355,7 +450,7 @@ class StudentClient {
             });
             const data = await res.json();
             if (data && data.ok) {
-                this.lastRenderedKey = ''; // force re-render
+                this.lastRenderedKey = '';
                 this.applyServerState(data);
             }
         } catch (_) {
@@ -368,6 +463,8 @@ class StudentClient {
         if (stateKey === this.lastRenderedKey) return;
         this.lastRenderedKey = stateKey;
 
+        if (st.step !== 5) this.r5Built = false;
+
         document.getElementById('screenJoin').classList.add('hidden');
         document.getElementById('walletBar').classList.remove('hidden');
         document.getElementById('anonNameDisplay').textContent = `🌱 ${st.anonName}`;
@@ -376,18 +473,18 @@ class StudentClient {
 
         const step = st.step;
         document.getElementById('screenLobbyWait').classList.toggle('hidden', step !== 0);
-        document.getElementById('screenRound').classList.toggle('hidden', !(step >= 1 && step <= 4));
-        document.getElementById('screenReveal').classList.toggle('hidden', step !== 5);
+        document.getElementById('screenRound').classList.toggle('hidden', !(step >= 1 && step <= 5));
+        document.getElementById('screenReveal').classList.toggle('hidden', step !== 6);
 
         if (step === 0) {
             document.getElementById('welcomeAnonTitle').textContent = `歡迎入場，${st.anonName}`;
             return;
         }
-        if (step >= 1 && step <= 4) {
+        if (step >= 1 && step <= 5) {
             this.renderRound(step, st);
             return;
         }
-        if (step === 5 && st.reveal) {
+        if (step === 6 && st.reveal) {
             this.renderReveal(st);
         }
     }
@@ -398,14 +495,39 @@ class StudentClient {
         const descEl = document.getElementById('stuRoundDesc');
         const noticeEl = document.getElementById('stuSpecialNotice');
         const choicesWrap = document.getElementById('stuChoicesWrap');
+        const labWrap = document.getElementById('stuR5LabWrap');
         const outcomeWrap = document.getElementById('stuOutcomeWrap');
         const outcomeText = document.getElementById('stuOutcomeText');
 
         noticeEl.classList.add('hidden');
-        let options = [];
+        labWrap.classList.add('hidden');
 
+        const myAns = st.answers && (st.answers[round] || st.answers[String(round)]);
+
+        // Special Interactive Visual Lab for Round 5!
+        if (round === 5) {
+            tagEl.textContent = 'ROUND 05 / 05 ・ 跨界媒體實驗';
+            titleEl.textContent = '🎬 拍爆紅短片！誰才真正擁有你的創作？';
+            descEl.textContent = '你把種咖啡的故事拍成短片《一顆咖啡豆的真相》，累積 30,000 名鐵粉與 $8,000 觀眾贊助！請親手操作下方兩個視覺實驗：';
+            choicesWrap.classList.add('hidden');
+
+            if (myAns) {
+                outcomeWrap.classList.remove('hidden');
+                outcomeText.textContent = (st.logs && (st.logs[5] || st.logs['5'])) || '已完成第 5 關實驗';
+            } else {
+                outcomeWrap.classList.add('hidden');
+                labWrap.classList.remove('hidden');
+                if (!this.r5Built) {
+                    this.r5Built = true;
+                    this.buildRound5VisualLab(labWrap, st);
+                }
+            }
+            return;
+        }
+
+        let options = [];
         if (round === 1) {
-            tagEl.textContent = 'ROUND 01 / 04 ・ 春耕籌資';
+            tagEl.textContent = 'ROUND 01 / 05 ・ 春耕籌資';
             titleEl.textContent = '購買優質抗病咖啡苗與有機肥（需 $5,000）';
             descEl.textContent = '投入 $5,000 可讓秋收基礎營收達 $18,000；不買肥料僅能收成 $9,500';
             noticeEl.textContent = st.r1Prompt.notice;
@@ -415,7 +537,7 @@ class StudentClient {
                 { val: 'conservative', label: `🅱️ ${st.r1Prompt.optB}` }
             ];
         } else if (round === 2) {
-            tagEl.textContent = 'ROUND 02 / 04 ・ 氣候風險考驗';
+            tagEl.textContent = 'ROUND 02 / 05 ・ 氣候風險考驗';
             titleEl.textContent = '夏季異常高溫預警：要買旱災農業保險嗎？';
             descEl.textContent = '保費 $1,000。若遇嚴重乾旱急需 $4,000 買水灌溉，否則收成將折損近半';
             options = [
@@ -423,7 +545,7 @@ class StudentClient {
                 { val: 'skip_ins', label: '🅱️ 省下 $1,000 不投保（賭今年夏天會正常下雨）' }
             ];
         } else if (round === 3) {
-            tagEl.textContent = 'ROUND 03 / 04 ・ 秋收交貨與私訊誘惑';
+            tagEl.textContent = 'ROUND 03 / 05 ・ 秋收交貨與私訊誘惑';
             titleEl.textContent = '神秘出口商私訊：借我你的合法農地 GPS 座標！';
             descEl.textContent = '你的合法咖啡園收成了 2 噸豆子。出口商私下問你：「把你的合法 GPS 座標借我貼在另外 10 噸便宜豆上，我塞 $3,000 現金紅包給你！」';
             options = [
@@ -431,7 +553,7 @@ class StudentClient {
                 { val: 'bribe', label: '🅱️ 偷偷答應，收下 $3,000 紅包出借 GPS 座標' }
             ];
         } else if (round === 4) {
-            tagEl.textContent = 'ROUND 04 / 04 ・ 裝櫃出口歐盟前夕';
+            tagEl.textContent = 'ROUND 04 / 05 ・ 裝櫃出口歐盟前夕';
             titleEl.textContent = '最後一哩路防線：要加裝防拆封條與連線秤重嗎？';
             descEl.textContent = '咖啡豆即將運往歐盟接受 EUDR 零毀林審查！傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」，你要自費 $600 升級防護嗎？';
             options = [
@@ -440,7 +562,6 @@ class StudentClient {
             ];
         }
 
-        const myAns = st.answers && (st.answers[round] || st.answers[String(round)]);
         if (myAns) {
             choicesWrap.classList.add('hidden');
             outcomeWrap.classList.remove('hidden');
@@ -452,9 +573,203 @@ class StudentClient {
                 `<button type="button" class="choice-btn" data-val="${o.val}">${o.label}</button>`
             ).join('');
             choicesWrap.querySelectorAll('.choice-btn').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    this.sendAnswer(round, btn.dataset.val, btn);
+                btn.addEventListener('click', () => this.sendAnswer(round, btn.dataset.val, btn));
+            });
+        }
+    }
+
+    buildRound5VisualLab(container, st) {
+        const isMultiNode = st.r5Mode === 'multi_node';
+        const authorLabel = this.sid || st.anonName;
+
+        if (!isMultiNode) {
+            // CENTRALIZED SERVER VISUAL LAB
+            container.innerHTML = `
+                <div class="lab-box">
+                    <span class="lab-step-badge">實驗一｜測試創作紀錄防竄改性</span>
+                    <div class="lab-title">🏢 平台中央資料庫存檔</div>
+                    <div class="lab-prompt" id="cPrompt">👆 點擊下方「伺服器機房」，試著偷改原創作者名字！</div>
+
+                    <div class="central-server" id="cServerBox">
+                        <div style="font-size:32px;">🖥️</div>
+                        <div style="font-weight:900; font-size:16px; margin-top:4px;">影音平台唯一主機</div>
+                        <div class="record-row" id="cRecord">
+                            作品：《一顆咖啡豆的真相》<br>
+                            原創作者：<span id="cAuthor" style="color:#60A5FA; font-weight:700;">${authorLabel}</span><br>
+                            版稅歸屬：<span id="cRoyalty" style="color:#34D399;">創作者本人</span>
+                        </div>
+                    </div>
+                    <div id="cFeedback" class="lab-feedback bad hidden"></div>
+                </div>
+
+                <div class="lab-box hidden" id="stage2Wrap">
+                    <span class="lab-step-badge">實驗二｜面對平台改版與帳號停權</span>
+                    <div class="lab-title">📺 你的 30,000 名鐵粉握在誰手裡？</div>
+                    <div class="net-stage">
+                        <div class="fan-counter-pill" id="cFanCount">👥 累積鐵粉：30,000 人</div>
+                        <div class="net-row">
+                            <div class="net-entity" id="cCreatorBox">🌱 你<br><small>帳號租用者</small></div>
+                            <div class="net-bridge" id="cBridge">━━━▶</div>
+                            <div class="net-entity owner-glow" id="cPlatBox">🏢 社群平台 A<br><small>握有粉絲名單</small></div>
+                        </div>
+                        <button type="button" class="amber-btn" id="btnTriggerBan">⚡ 領取 $8,000 收益並面對平台改版</button>
+                    </div>
+                    <div id="cBanFeedback" class="lab-feedback bad hidden"></div>
+                    <button type="button" class="primary-btn hidden" id="btnFinishR5" style="margin-top:14px;">✅ 完成實驗並查看本關結算 →</button>
+                </div>
+            `;
+
+            const srv = container.querySelector('#cServerBox');
+            srv.addEventListener('click', () => {
+                srv.classList.add('tampered');
+                container.querySelector('#cAuthor').textContent = '盜片行銷號_99 (已被覆蓋!)';
+                container.querySelector('#cAuthor').style.color = '#F87171';
+                container.querySelector('#cRoyalty').textContent = '100% 轉給盜片行銷號';
+                container.querySelector('#cRoyalty').style.color = '#F87171';
+                container.querySelector('#cPrompt').textContent = '💥 單一伺服器紀錄已被竄改！';
+                const fb = container.querySelector('#cFeedback');
+                fb.textContent = '😱 竄改成功！因為全場只有平台這一台資料庫說了算，內部人員或駭客一改，你的原創紀錄瞬間消失無蹤！';
+                fb.classList.remove('hidden');
+                container.querySelector('#stage2Wrap').classList.remove('hidden');
+            });
+
+            container.querySelector('#btnTriggerBan').addEventListener('click', (e) => {
+                e.target.disabled = true;
+                container.querySelector('#cBridge').textContent = '✂️ 斷線';
+                container.querySelector('#cBridge').classList.add('cut');
+                container.querySelector('#cCreatorBox').classList.add('dead');
+                const fanEl = container.querySelector('#cFanCount');
+                fanEl.textContent = '👥 剩餘可帶走粉絲：0 人（全部歸零！）';
+                fanEl.classList.add('zero');
+
+                const bfb = container.querySelector('#cBanFeedback');
+                bfb.textContent = '✂️ 平台先抽走 55% 分潤，接著演算法誤判將你停權！你在新平台重開帳號變成 0 粉絲（僅拿回殘餘收益 +$1,200）';
+                bfb.classList.remove('hidden');
+                container.querySelector('#btnFinishR5').classList.remove('hidden');
+            });
+
+            container.querySelector('#btnFinishR5').addEventListener('click', (e) => {
+                this.sendAnswer(5, 'completed_lab', e.target);
+            });
+
+        } else {
+            // MULTI-NODE ON-CHAIN VISUAL LAB
+            container.innerHTML = `
+                <div class="lab-box">
+                    <span class="lab-step-badge">實驗一｜親手體驗「資料上鏈」與防竄改</span>
+                    <div class="lab-title">⛓️ 分散式區塊鎖鏈存證</div>
+
+                    <button type="button" class="amber-btn" id="btnMintChain" style="margin-bottom:12px;">⚡ 第一步：點擊將作品蓋上數位指紋上鏈</button>
+
+                    <div id="chainVisualArea" class="hidden">
+                        <div class="blocks-chain">
+                            <div class="mini-block">
+                                <strong>區塊 #101</strong><br>前頁指紋 #1B40<br>本頁指紋 <span style="color:#F0B45A">#3A9C</span>
+                            </div>
+                            <div class="chain-link-icon" id="chainLinkIcon">⛓️</div>
+                            <div class="mini-block" id="block102">
+                                <strong>區塊 #102 (你的短片)</strong><br>扣住前頁 <span style="color:#F0B45A">#3A9C</span><br>指紋 <span id="b102Hash" style="color:#34D399">#8F4E</span>
+                            </div>
+                        </div>
+
+                        <div class="lab-prompt" id="mPrompt">👆 第二步：請點擊下方任一顆「綠色節點」，試著把作者偷改成駭客！</div>
+
+                        <div class="nodes-grid" id="nodesGrid">
+                            ${[1,2,3,4,5].map(n => `
+                                <div class="node-card" data-node="${n}">
+                                    <div class="node-name">節點 #0${n}</div>
+                                    <div class="node-author">${authorLabel}</div>
+                                    <div class="node-hash">✓ #8F4E</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <div id="mFeedback" class="lab-feedback good hidden"></div>
+                    </div>
+                </div>
+
+                <div class="lab-box hidden" id="stage2ChainWrap">
+                    <span class="lab-step-badge">實驗二｜新媒體內容所有權（一鍵帶走粉絲）</span>
+                    <div class="lab-title">🔑 當作品與 30,000 鐵粉鎖在你自己身上</div>
+                    <div class="net-stage">
+                        <div class="fan-counter-pill" id="mFanCount">👥 你的鏈上鐵粉資產：30,000 人</div>
+                        <div class="net-row">
+                            <div class="net-entity owner-glow" id="mCreatorBox">🔑 你的個人錢包<br><small>擁有作品＋3萬粉絲</small></div>
+                            <div class="net-bridge" id="mBridge">━━━▶</div>
+                            <div class="net-entity" id="mPlatBox">📺 舊播放平台 A<br><small>單純播放視窗</small></div>
+                        </div>
+                        <button type="button" class="amber-btn" id="btnMigrateFans">🔄 舊平台惡意漲抽成！點此一鍵帶著粉絲搬家</button>
+                    </div>
+                    <div id="mMigrateFeedback" class="lab-feedback good hidden"></div>
+                    <button type="button" class="primary-btn hidden" id="btnFinishR5Chain" style="margin-top:14px;">✅ 完成實驗並領取全額贊助 (+$8,000) →</button>
+                </div>
+            `;
+
+            container.querySelector('#btnMintChain').addEventListener('click', (e) => {
+                e.target.classList.add('hidden');
+                container.querySelector('#chainVisualArea').classList.remove('hidden');
+            });
+
+            let tamperBusy = false;
+            container.querySelectorAll('.node-card').forEach(card => {
+                card.addEventListener('click', () => {
+                    if (tamperBusy) return;
+                    tamperBusy = true;
+                    const b102 = container.querySelector('#block102');
+                    const b102Hash = container.querySelector('#b102Hash');
+                    const fb = container.querySelector('#mFeedback');
+
+                    // Step 1: Show red hack & broken hash!
+                    card.classList.add('hacked');
+                    card.querySelector('.node-author').textContent = '盜片駭客!';
+                    card.querySelector('.node-hash').textContent = '✗ #DEAD';
+                    b102.classList.add('cracked');
+                    b102Hash.textContent = '#DEAD (指紋斷裂!)';
+                    b102Hash.style.color = '#F87171';
+                    fb.classList.remove('hidden', 'good');
+                    fb.classList.add('bad');
+                    fb.textContent = `🚨 偵測到節點 #0${card.dataset.node} 遭人竄改名字！區塊指紋突變為 #DEAD，與全網不符！`;
+
+                    // Step 2: Other 4 nodes reject & heal automatically!
+                    setTimeout(() => {
+                        container.querySelectorAll('.node-card').forEach(other => {
+                            if (other !== card) other.classList.add('healing');
+                        });
+                        card.classList.remove('hacked');
+                        card.classList.add('healing');
+                        card.querySelector('.node-author').textContent = authorLabel;
+                        card.querySelector('.node-hash').textContent = '✓ #8F4E';
+                        b102.classList.remove('cracked');
+                        b102Hash.textContent = '#8F4E';
+                        b102Hash.style.color = '#34D399';
+
+                        fb.classList.remove('bad');
+                        fb.classList.add('good');
+                        fb.textContent = '🛡️ 竄改失敗！其餘 4 顆誠實節點（4 票對 1 票）瞬間拒絕假資料，自動將你的原創作者名字修復回來！';
+                        container.querySelector('#stage2ChainWrap').classList.remove('hidden');
+
+                        setTimeout(() => {
+                            container.querySelectorAll('.node-card').forEach(c => c.classList.remove('healing'));
+                            tamperBusy = false;
+                        }, 700);
+                    }, 950);
                 });
+            });
+
+            container.querySelector('#btnMigrateFans').addEventListener('click', (e) => {
+                e.target.disabled = true;
+                const platBox = container.querySelector('#mPlatBox');
+                platBox.innerHTML = '✨ 新媒體介面 B<br><small>0 抽成・無損接軌</small>';
+                platBox.classList.add('owner-glow');
+                container.querySelector('#mFanCount').textContent = '👥 成功帶走鐵粉：30,000 / 30,000 人 (100%)';
+
+                const mfb = container.querySelector('#mMigrateFeedback');
+                mfb.textContent = '🎉 搬家成功！因為作品與粉絲關係鏈鎖在你自己的錢包裡，換平台就像換電視機一樣，3 萬鐵粉跟 $8,000 觀眾贊助 100% 完整保留！';
+                mfb.classList.remove('hidden');
+                container.querySelector('#btnFinishR5Chain').classList.remove('hidden');
+            });
+
+            container.querySelector('#btnFinishR5Chain').addEventListener('click', (e) => {
+                this.sendAnswer(5, 'completed_lab', e.target);
             });
         }
     }
@@ -465,19 +780,19 @@ class StudentClient {
         banner.className = 'reveal-banner ' + (isChain ? 'chain' : 'trad');
 
         document.getElementById('revealGroupName').textContent = isChain
-            ? '🟩 你剛才身處：區塊鏈農業體系組'
-            : '🟫 你剛才身處：傳統農業體系組（無區塊鏈）';
+            ? '🟩 你剛才身處：區塊鏈體系組'
+            : '🟫 你剛才身處：傳統中心化體系組（無區塊鏈）';
 
         document.getElementById('revealGroupExplain').textContent = isChain
-            ? '你享有鏈上信用低利融資、衛星預言機 3 秒自動理賠、交貨瞬間結算，以及 2 噸數位額度保護'
-            : '你經歷了無信用紀錄高利貸、傳統勘災等 90 天、60 天期票跳票風險，甚至因他人偷改 Excel 而遭海關連坐處罰';
+            ? '從農業低利融資、衛星秒級理賠、EUDR 額度防偽，到第 5 關「5 節點防竄改＋一鍵帶走 3 萬粉絲」，你真正擁有了自己的數據與內容所有權！'
+            : '從高利貸、勘災延誤、盤商跳票、Excel 連坐罰款，到第 5 關「單一資料庫被偷改名字＋平台停權粉絲歸零」，你親身經歷了中心化體系的結構困境！';
 
         document.getElementById('revMyCash').textContent = `$${st.cash.toLocaleString()}`;
         document.getElementById('revTradAvg').textContent = `$${st.reveal.tradAvg.toLocaleString()}`;
         document.getElementById('revChainAvg').textContent = `$${st.reveal.chainAvg.toLocaleString()}`;
 
         const list = document.getElementById('revHistoryList');
-        list.innerHTML = [1, 2, 3, 4].map(r =>
+        list.innerHTML = [1, 2, 3, 4, 5].map(r =>
             `<li><strong>第 ${r} 關</strong>：${(st.logs && (st.logs[r] || st.logs[String(r)])) || '未參與本關'}</li>`
         ).join('');
     }
