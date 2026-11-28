@@ -190,6 +190,7 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
         <h1>一杯咖啡的跨國生存戰｜產銷與創作儀表板</h1>
     </div>
     <div class="top-actions">
+        <a class="btn btn-gold" href="/game/simulator.html" target="_blank" rel="noopener" style="text-decoration:none;">🔬 全螢幕視覺模擬器</a>
         <button class="btn btn-white" id="btnAddBots">🧪 加入 20 位模擬學生</button>
         <button class="btn btn-gold" id="btnExportCsv">📥 匯出全班評分表 (CSV)</button>
         <button class="btn btn-danger" id="btnReset">🔄 開新局重置</button>
@@ -360,51 +361,16 @@ body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(
             </div>
         </div>
 
-        <!-- LIVE CLASSROOM PROJECTOR INTERACTIVE DEMO -->
-        <div class="sim-section">
-            <div class="sim-head">
+        <!-- LIVE CLASSROOM PROJECTOR INTERACTIVE DEMO (EMBEDDED FULL SIMULATOR) -->
+        <div class="sim-section" style="padding:20px 24px;">
+            <div class="sim-head" style="margin-bottom:14px;">
                 <div>
-                    <div style="color:#F0B45A; font-family:var(--font-mono); font-size:13px; font-weight:700;">LIVE VISUAL DEMO ・ 課堂大螢幕現場互動演示</div>
-                    <h3 style="margin:4px 0 0 0; font-size:24px;">親眼看懂第 5 關：為什麼區塊鏈改不掉作者名字，還能誕生「帶得走粉絲的新媒體」？</h3>
+                    <div style="color:#F0B45A; font-family:var(--font-mono); font-size:13px; font-weight:700;">LIVE VISUAL DEMO ・ 課堂大螢幕同步視覺模擬器</div>
+                    <h3 style="margin:4px 0 0 0; font-size:22px;">親眼看懂第 5 關：送出瞬間全網 8 節點同步記帳、骨牌斷裂共識修復、帶著粉絲換新媒體櫥窗</h3>
                 </div>
-                <button class="btn btn-gold" id="btnResetSim">🔄 重置演示動畫</button>
+                <a class="btn btn-gold" href="/game/simulator.html" target="_blank" rel="noopener" style="text-decoration:none;">↗ 獨立全螢幕開啟模擬器</a>
             </div>
-
-            <div class="sim-grid">
-                <!-- Left: Centralized Platform -->
-                <div class="sim-col">
-                    <div style="font-size:18px; font-weight:900; color:#FCA5A5;">🟫 沒上鏈：中心化平台資料庫（租客模式）</div>
-                    <p style="color:#A3ABA5; font-size:14px; margin:4px 0 10px 0;">點擊下方伺服器測試偷改作者，或測試平台停權：</p>
-                    <div class="sim-server-card" id="tSimServer">
-                        <div style="font-size:28px;">🏢 平台唯一中央資料庫（點我偷改作者！）</div>
-                        <div id="tSimServerText" style="font-family:var(--font-mono); font-size:15px; margin-top:8px; color:#93C5FD;">
-                            原創作者：小農創作者 ｜ 分潤：平台抽 55%
-                        </div>
-                    </div>
-                    <div class="sim-media-bar">
-                        <div id="tSimFanStatus" style="font-family:var(--font-mono); font-size:16px; color:#FDE68A;">👥 平台內粉絲：30,000 人</div>
-                        <button class="btn btn-danger" id="btnSimBan">✂️ 模擬平台停權</button>
-                    </div>
-                </div>
-
-                <!-- Right: Blockchain Multi-Node -->
-                <div class="sim-col">
-                    <div style="font-size:18px; font-weight:900; color:#6EE7B7;">🟩 資料上鏈：多節點共識 ＋ 新媒體所有權（屋主模式）</div>
-                    <p style="color:#A3ABA5; font-size:14px; margin:4px 0 10px 0;">點擊下方任一顆節點試著偷改作者名字：</p>
-                    <div class="sim-nodes-row" id="tSimNodes">
-                        <div class="sim-node" data-n="1"><div style="font-size:12px; color:#A7F3D0;">節點 #1</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
-                        <div class="sim-node" data-n="2"><div style="font-size:12px; color:#A7F3D0;">節點 #2</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
-                        <div class="sim-node" data-n="3"><div style="font-size:12px; color:#A7F3D0;">節點 #3</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
-                        <div class="sim-node" data-n="4"><div style="font-size:12px; color:#A7F3D0;">節點 #4</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
-                        <div class="sim-node" data-n="5"><div style="font-size:12px; color:#A7F3D0;">節點 #5</div><div class="sn-a" style="font-weight:900; margin:4px 0;">小農</div><div class="sn-h" style="font-family:var(--font-mono); font-size:11px; color:#6EE7B7;">#8F4E</div></div>
-                    </div>
-                    <div id="tSimChainMsg" style="font-size:14px; color:#6EE7B7; min-height:22px; font-weight:700;">✓ 5 顆節點數位指紋一致 (#8F4E)</div>
-                    <div class="sim-media-bar">
-                        <div id="tSimChainFanStatus" style="font-family:var(--font-mono); font-size:16px; color:#6EE7B7;">🔑 錢包自帶鐵粉：30,000 人</div>
-                        <button class="btn btn-gold" id="btnSimMigrate">🔄 一鍵帶走粉絲換新平台</button>
-                    </div>
-                </div>
-            </div>
+            <iframe src="/game/simulator.html" style="width:100%; height:720px; border:none; border-radius:18px; background:#0D120F;" title="區塊鏈與新媒體視覺模擬器"></iframe>
         </div>
 
         <div class="gigo-callout">
@@ -560,65 +526,7 @@ class TeacherConsole {
     }
 
     initProjectorSimulator() {
-        const srv = document.getElementById('tSimServer');
-        const srvTxt = document.getElementById('tSimServerText');
-        const fanTrad = document.getElementById('tSimFanStatus');
-        const chainMsg = document.getElementById('tSimChainMsg');
-        const fanChain = document.getElementById('tSimChainFanStatus');
-
-        srv.addEventListener('click', () => {
-            srv.classList.add('tampered');
-            srvTxt.innerHTML = '😱 竄改成功！原創作者已被改成：<strong>盜片行銷號_99</strong>（單一資料庫無從比對）';
-            srvTxt.style.color = '#FCA5A5';
-        });
-
-        document.getElementById('btnSimBan').addEventListener('click', () => {
-            fanTrad.innerHTML = '✂️ 帳號停權斷線！可帶走粉絲：<strong>0 人（全部歸零）</strong>';
-            fanTrad.style.color = '#FCA5A5';
-        });
-
-        let busy = false;
-        document.querySelectorAll('#tSimNodes .sim-node').forEach(node => {
-            node.addEventListener('click', () => {
-                if (busy) return;
-                busy = true;
-                node.classList.add('hacked');
-                node.querySelector('.sn-a').textContent = '駭客!';
-                node.querySelector('.sn-h').textContent = '#DEAD';
-                chainMsg.textContent = `🚨 節點 #${node.dataset.n} 遭竄改！指紋突變為 #DEAD，與其他 4 顆節點不符！`;
-                chainMsg.style.color = '#FCA5A5';
-
-                setTimeout(() => {
-                    document.querySelectorAll('#tSimNodes .sim-node').forEach(n => n.classList.add('healing'));
-                    node.classList.remove('hacked');
-                    node.querySelector('.sn-a').textContent = '小農';
-                    node.querySelector('.sn-h').textContent = '#8F4E';
-                    chainMsg.textContent = '🛡️ 4 票對 1 票共識攔截！自動覆蓋修復回原創作者「小農 (#8F4E)」！';
-                    chainMsg.style.color = '#6EE7B7';
-                    setTimeout(() => {
-                        document.querySelectorAll('#tSimNodes .sim-node').forEach(n => n.classList.remove('healing'));
-                        busy = false;
-                    }, 700);
-                }, 900);
-            });
-        });
-
-        document.getElementById('btnSimMigrate').addEventListener('click', () => {
-            fanChain.innerHTML = '✨ 已切換至新媒體平台 B：<strong>30,000 鐵粉 100% 無損帶走＋$8,000 直達錢包！</strong>';
-            fanChain.style.color = '#F0B45A';
-        });
-
-        document.getElementById('btnResetSim').addEventListener('click', () => {
-            srv.classList.remove('tampered');
-            srvTxt.innerHTML = '原創作者：小農創作者 ｜ 分潤：平台抽 55%';
-            srvTxt.style.color = '#93C5FD';
-            fanTrad.innerHTML = '👥 平台內粉絲：30,000 人';
-            fanTrad.style.color = '#FDE68A';
-            chainMsg.textContent = '✓ 5 顆節點數位指紋一致 (#8F4E)';
-            chainMsg.style.color = '#6EE7B7';
-            fanChain.innerHTML = '🔑 錢包自帶鐵粉：30,000 人';
-            fanChain.style.color = '#6EE7B7';
-        });
+        // Handled by embedded /game/simulator.html iframe
     }
 
     computeGroupStats() {

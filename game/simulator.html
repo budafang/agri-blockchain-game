@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>區塊鏈 × 新媒體所有權｜左右同步視覺模擬器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0D120F;
+    --panel: #151D18;
+    --panel-trad: #1C1714;
+    --panel-chain: #122018;
+    --ink: #F4F1EA;
+    --muted: #9BA59E;
+    --gold: #F0B45A;
+    --emerald: #34D399;
+    --blue: #60A5FA;
+    --crimson: #F87171;
+    --amber: #F59E0B;
+    --font-sans: 'Noto Sans TC', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Control Bar */
+.sim-header {
+    background: #131B16;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+.title-group h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+}
+.title-group span {
+    font-size: 13px;
+    color: var(--gold);
+    font-family: var(--font-mono);
+}
+.exp-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.exp-btn {
+    background: #202B24;
+    color: var(--ink);
+    border: 1.5px solid rgba(255,255,255,0.16);
+    border-radius: 999px;
+    padding: 10px 18px;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.exp-btn:hover { border-color: var(--gold); transform: translateY(-1px); }
+.exp-btn.active {
+    background: var(--gold);
+    color: #111;
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(240,180,90,0.35);
+}
+.exp-btn.reset-btn {
+    background: transparent;
+    border-color: rgba(255,255,255,0.25);
+    color: var(--muted);
+}
+
+/* Tamper Input Bar */
+.tamper-bar {
+    background: rgba(248, 113, 113, 0.12);
+    border-bottom: 1px solid rgba(248, 113, 113, 0.3);
+    padding: 10px 28px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 15px;
+}
+.tamper-bar.show { display: flex; }
+.tamper-bar input {
+    background: #0D120F;
+    border: 1.5px solid var(--crimson);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    width: 190px;
+}
+.tamper-fire-btn {
+    background: #DC2626;
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+/* Split Arena */
+.arena {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    padding: 20px 28px 24px 28px;
+    max-width: 1800px;
+    width: 100%;
+    margin: 0 auto;
+}
+.side {
+    border-radius: 24px;
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1.5px solid rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+}
+.side-trad { background: var(--panel-trad); border-color: rgba(245, 158, 11, 0.25); }
+.side-chain { background: var(--panel-chain); border-color: rgba(52, 211, 153, 0.3); }
+
+.side-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+}
+.side-title { font-size: 22px; font-weight: 900; margin: 0 0 4px 0; }
+.side-trad .side-title { color: #FBBF24; }
+.side-chain .side-title { color: var(--emerald); }
+.side-sub { font-size: 14px; color: var(--muted); margin: 0; }
+
+.counter-pill {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    white-space: nowrap;
+}
+
+/* SVG Stage */
+.svg-wrap {
+    position: relative;
+    width: 100%;
+    height: 390px;
+    background: rgba(0,0,0,0.28);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.07);
+    overflow: hidden;
+}
+.svg-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Puzzle Blockchain Strip (Bottom of SVG) */
+.puzzle-strip {
+    margin-top: 14px;
+    background: rgba(0,0,0,0.32);
+    border-radius: 16px;
+    padding: 14px 16px;
+    min-height: 108px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.strip-label {
+    font-size: 12px;
+    font-family: var(--font-mono);
+    color: var(--muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+}
+.blocks-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+}
+.p-block {
+    position: relative;
+    background: #1B3326;
+    border: 2px solid var(--emerald);
+    border-radius: 12px;
+    padding: 8px 12px;
+    min-width: 155px;
+    font-size: 12px;
+    line-height: 1.45;
+    opacity: 0;
+    transform: translateX(24px);
+    transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.p-block.show { opacity: 1; transform: translateX(0); }
+.p-block.mine {
+    background: #234733;
+    border-color: var(--gold);
+    box-shadow: 0 0 18px rgba(240,180,90,0.28);
+}
+.p-block.broken {
+    background: #471B1B !important;
+    border-color: var(--crimson) !important;
+    transform: translateY(4px) rotate(1.5deg);
+}
+.hash-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-weight: 700;
+    font-size: 11px;
+}
+.lock-joint {
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 900;
+    color: var(--emerald);
+    transition: all 0.3s ease;
+}
+.lock-joint.broken { color: var(--crimson); transform: scale(1.25); }
+
+/* Status Banner at Bottom of Each Side */
+.status-bar {
+    margin-top: 12px;
+    padding: 13px 16px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.45;
+    background: rgba(255,255,255,0.06);
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+}
+.status-bar.warn { background: rgba(239, 68, 68, 0.2); border: 1px solid var(--crimson); color: #FECACA; }
+.status-bar.ok { background: rgba(16, 185, 129, 0.18); border: 1px solid var(--emerald); color: #D1FAE5; }
+
+.node-group { cursor: pointer; transition: transform 0.2s ease; }
+.node-group:hover { filter: brightness(1.2); }
+
+@media (max-width: 1100px) {
+    .arena { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header class="sim-header">
+    <div class="title-group">
+        <span>BLOCKCHAIN PRINCIPLES × NEW MEDIA OWNERSHIP</span>
+        <h1>🔬 區塊鏈原理與新媒體所有權｜左右同步視覺模擬器</h1>
+    </div>
+    <div class="exp-controls">
+        <button class="exp-btn" id="btnExp1">① 發布原創影片（看全網廣播記帳）</button>
+        <button class="exp-btn" id="btnExp2">② 動手偷改作者（看骨牌斷裂與共識）</button>
+        <button class="exp-btn" id="btnExp3">③ 觀眾投幣 $100（看自動分流水管）</button>
+        <button class="exp-btn" id="btnExp4">④ 平台停權倒閉（看帶走粉絲換櫥窗）</button>
+        <button class="exp-btn reset-btn" id="btnReset">🔄 重置</button>
+    </div>
+</header>
+
+<div class="tamper-bar" id="tamperBar">
+    <span>🕵️ 竄改測試：試著把原創作者「陳小農」偷改成：</span>
+    <input type="text" id="inpFakeAuthor" value="盜片行銷號_99" maxlength="14">
+    <button class="tamper-fire-btn" id="btnFireTamper">⚡ 同步對兩邊發動竄改！（也可直接點右側任一節點）</button>
+</div>
+
+<main class="arena">
+    <!-- LEFT: WEB2 CENTRALIZED PLATFORM -->
+    <section class="side side-trad">
+        <div class="side-head">
+            <div>
+                <h2 class="side-title">🟫 沒上鏈：傳統中心化媒體平台</h2>
+                <p class="side-sub">寄物櫃租客模式：單一公司機房保管一切，鑰匙在平台手裡</p>
+            </div>
+            <div class="counter-pill" id="tradLedgerCount">帳本備份數：0</div>
+        </div>
+
+        <div class="svg-wrap">
+            <svg id="svgTrad" viewBox="0 0 680 390"></svg>
+        </div>
+
+        <div class="puzzle-strip">
+            <div class="strip-label">
+                <span>🗄️ 資料儲存結構：平台私有資料庫（Excel / SQL 單一表格）</span>
+                <span id="tradOwnerTag">控制權：平台管理員</span>
+            </div>
+            <div id="tradDbRow" style="font-family:var(--font-mono); font-size:14px; color:#CBD5E1; padding:10px 14px; background:rgba(255,255,255,0.05); border-radius:10px;">
+                尚未發布作品（請點擊上方「① 發布原創影片」）
+            </div>
+        </div>
+
+        <div class="status-bar" id="tradStatus">等待實驗開始...</div>
+    </section>
+
+    <!-- RIGHT: WEB3 BLOCKCHAIN NETWORK -->
+    <section class="side side-chain">
+        <div class="side-head">
+            <div>
+                <h2 class="side-title">🟩 資料上鏈：區塊鏈新媒體網路</h2>
+                <p class="side-sub">公開底片＋個人金鑰模式：送出瞬間全網 8 節點同步記帳、卡榫互鎖</p>
+            </div>
+            <div class="counter-pill" id="chainLedgerCount" style="color:#6EE7B7;">同步記帳節點：0 / 8</div>
+        </div>
+
+        <div class="svg-wrap">
+            <svg id="svgChain" viewBox="0 0 680 390"></svg>
+        </div>
+
+        <div class="puzzle-strip">
+            <div class="strip-label">
+                <span>⛓️ 區塊＋鏈（指紋卡榫結構）：每一塊新磚都嵌住上一塊的指紋，越疊越深</span>
+                <span id="chainHeightTag" style="color:var(--gold);">區塊高度：#101</span>
+            </div>
+            <div class="blocks-row" id="chainBlocksRow">
+                <div class="p-block show">
+                    <strong>區塊 #101</strong><br>
+                    前指紋 <span class="hash-tag" style="background:#374151;">#09A1</span><br>
+                    本塊指紋 <span class="hash-tag" style="background:#D97706; color:#000;">#3A9C</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="status-bar" id="chainStatus">等待實驗開始...</div>
+    </section>
+</main>
+
+<script>
+const NODES = [
+    { id: 1, name: '台北節點', x: 135, y: 72 },
+    { id: 2, name: '東京節點', x: 340, y: 48 },
+    { id: 3, name: '倫敦節點', x: 545, y: 72 },
+    { id: 4, name: '柏林節點', x: 590, y: 195 },
+    { id: 5, name: '大學圖書館', x: 535, y: 318 },
+    { id: 6, name: '獨立媒體盟', x: 340, y: 340 },
+    { id: 7, name: '觀眾公證群', x: 145, y: 318 },
+    { id: 8, name: '你的金鑰錢包', x: 90, y: 195 }
+];
+
+const CENTER = { x: 340, y: 195 };
+
+class DualBlockchainSimulator {
+    constructor() {
+        this.svgTrad = document.getElementById('svgTrad');
+        this.svgChain = document.getElementById('svgChain');
+        this.published = false;
+        this.timers = [];
+        this.author = '陳小農';
+        this.bindControls();
+        this.resetAll();
+    }
+
+    clearTimers() {
+        this.timers.forEach(t => clearTimeout(t));
+        this.timers = [];
+    }
+
+    later(fn, ms) {
+        const id = setTimeout(fn, ms);
+        this.timers.push(id);
+        return id;
+    }
+
+    setActiveBtn(id) {
+        document.querySelectorAll('.exp-btn').forEach(b => b.classList.remove('active'));
+        if (id) document.getElementById(id)?.classList.add('active');
+    }
+
+    bindControls() {
+        document.getElementById('btnExp1').addEventListener('click', () => this.runExp1Publish());
+        document.getElementById('btnExp2').addEventListener('click', () => {
+            this.setActiveBtn('btnExp2');
+            document.getElementById('tamperBar').classList.add('show');
+            if (!this.published) this.runExp1Publish(() => this.triggerTamper(2));
+            else this.triggerTamper(2);
+        });
+        document.getElementById('btnFireTamper').addEventListener('click', () => this.triggerTamper(2));
+        document.getElementById('btnExp3').addEventListener('click', () => this.runExp3Revenue());
+        document.getElementById('btnExp4').addEventListener('click', () => this.runExp4Migration());
+        document.getElementById('btnReset').addEventListener('click', () => this.resetAll());
+    }
+
+    resetAll() {
+        this.clearTimers();
+        this.published = false;
+        this.setActiveBtn(null);
+        document.getElementById('tamperBar').classList.remove('show');
+        document.getElementById('tradLedgerCount').textContent = '帳本備份數：0';
+        document.getElementById('chainLedgerCount').textContent = '同步記帳節點：0 / 8';
+        document.getElementById('chainHeightTag').textContent = '區塊高度：#101';
+        document.getElementById('tradDbRow').innerHTML = '尚未發布作品（請點擊上方「① 發布原創影片」）';
+        this.setStatus('trad', '點擊上方「① 發布原創影片」，觀察傳統單一機房與區塊鏈全網節點的差異', '');
+        this.setStatus('chain', '點擊上方「① 發布原創影片」，觀察作品送出瞬間如何廣播至 8 個節點同步記帳', '');
+        this.resetBlocksStrip();
+        this.drawInitialTradSvg();
+        this.drawInitialChainSvg();
+    }
+
+    setStatus(side, text, cls) {
+        const el = document.getElementById(side === 'trad' ? 'tradStatus' : 'chainStatus');
+        el.className = 'status-bar' + (cls ? ' ' + cls : '');
+        el.innerHTML = text;
+    }
+
+    resetBlocksStrip() {
+        document.getElementById('chainBlocksRow').innerHTML = `
+            <div class="p-block show" id="blk101">
+                <strong>區塊 #101</strong><br>
+                前指紋 <span class="hash-tag" style="background:#374151; color:#fff;">#09A1</span><br>
+                凸榫 <span class="hash-tag" style="background:#F59E0B; color:#000;">#3A9C</span>
+            </div>
+        `;
+    }
+
+    drawInitialTradSvg() {
+        // 1 big central building, creator at bottom, 6 bystander empty circles
+        const bystanders = [
+            { x: 110, y: 80, label: '觀眾 A' }, { x: 570, y: 80, label: '觀眾 B' },
+            { x: 95, y: 220, label: '其他媒體' }, { x: 585, y: 220, label: '創作者自己' }
+        ];
+        this.svgTrad.innerHTML = `
+            <line id="tradLine" x1="340" y1="335" x2="340" y2="195" stroke="rgba(255,255,255,0.18)" stroke-width="3" stroke-dasharray="6 6"/>
+            ${bystanders.map(b => `
+                <g opacity="0.38">
+                    <circle cx="${b.x}" cy="${b.y}" r="26" fill="#1F2421" stroke="#555" stroke-width="1.5"/>
+                    <text x="${b.x}" y="${b.y + 4}" text-anchor="middle" fill="#9CA3AF" font-size="11">${b.label}</text>
+                    <text x="${b.x}" y="${b.y + 42}" text-anchor="middle" fill="#6B7280" font-size="11">無帳本</text>
+                </g>
+            `).join('')}
+
+            <!-- Giant Central Platform Monolith -->
+            <g id="tradServerGroup" style="cursor:pointer;">
+                <rect id="tradServerRect" x="215" y="75" width="250" height="135" rx="18" fill="#27201C" stroke="#F59E0B" stroke-width="2.5"/>
+                <text x="340" y="112" text-anchor="middle" fill="#FBBF24" font-size="16" font-weight="900">🏢 影音平台中央機房</text>
+                <text id="tradSrvSub1" x="340" y="142" text-anchor="middle" fill="#D1D5DB" font-size="13">（全場唯一資料庫・黑箱管理）</text>
+                <text id="tradSrvSub2" x="340" y="172" text-anchor="middle" fill="#9CA3AF" font-size="12" font-family="DM Mono">等待影片上傳...</text>
+                <text id="tradShutter" x="340" y="198" text-anchor="middle" fill="#F87171" font-size="13" font-weight="900"></text>
+            </g>
+
+            <!-- Creator at Bottom -->
+            <g id="tradCreator">
+                <rect x="255" y="315" width="170" height="52" rx="26" fill="#2E3830" stroke="#9CA3AF" stroke-width="2"/>
+                <text x="340" y="346" text-anchor="middle" fill="#FFF" font-size="14" font-weight="700">🎬 原創作者：陳小農</text>
+            </g>
+            <g id="tradParticles"></g>
+        `;
+        this.svgTrad.querySelector('#tradServerGroup').addEventListener('click', () => {
+            if (this.published) this.triggerTamper(2);
+        });
+    }
+
+    drawInitialChainSvg() {
+        // Mesh lines between neighbors + spokes from center
+        let meshLines = '';
+        for (let i = 0; i < NODES.length; i++) {
+            const a = NODES[i];
+            const b = NODES[(i + 1) % NODES.length];
+            meshLines += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="rgba(52,211,153,0.16)" stroke-width="1.5"/>`;
+            meshLines += `<line id="spoke_${a.id}" x1="${CENTER.x}" y1="${CENTER.y}" x2="${a.x}" y2="${a.y}" stroke="rgba(255,255,255,0.1)" stroke-width="1.5" stroke-dasharray="4 5"/>`;
+        }
+
+        const nodesHtml = NODES.map(n => `
+            <g class="node-group" id="cnode_${n.id}" data-id="${n.id}">
+                <circle class="n-ring" cx="${n.x}" cy="${n.y}" r="33" fill="#17281E" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
+                <text x="${n.x}" y="${n.y - 6}" text-anchor="middle" fill="#E5E7EB" font-size="11" font-weight="700">${n.name}</text>
+                <text class="n-state" x="${n.x}" y="${n.y + 12}" text-anchor="middle" fill="#9CA3AF" font-size="11" font-family="DM Mono">待命</text>
+            </g>
+        `).join('');
+
+        this.svgChain.innerHTML = `
+            ${meshLines}
+            <g id="consensusBeams"></g>
+            <g id="chainParticles"></g>
+            ${nodesHtml}
+            <!-- Center Broadcast Hub / Media Storefront Window -->
+            <g id="chainCenterHub">
+                <rect id="hubRect" x="245" y="156" width="190" height="78" rx="18" fill="#1E3F2B" stroke="#F0B45A" stroke-width="2.5"/>
+                <text id="hubTitle" x="340" y="188" text-anchor="middle" fill="#F0B45A" font-size="14" font-weight="900">🎬 原創影片準備送出</text>
+                <text id="hubSub" x="340" y="212" text-anchor="middle" fill="#D1FAE5" font-size="12" font-family="DM Mono">點擊上方 ① 開始廣播</text>
+            </g>
+        `;
+
+        this.svgChain.querySelectorAll('.node-group').forEach(g => {
+            g.addEventListener('click', () => {
+                const nid = Number(g.dataset.id);
+                if (this.published) {
+                    document.getElementById('tamperBar').classList.add('show');
+                    this.triggerTamper(nid);
+                }
+            });
+        });
+    }
+
+    animateSvgParticle(container, x1, y1, x2, y2, color, durationMs, onArrive) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', '7');
+        c.setAttribute('fill', color);
+        c.setAttribute('cx', x1);
+        c.setAttribute('cy', y1);
+        container.appendChild(c);
+
+        const start = performance.now();
+        const step = (now) => {
+            const t = Math.min(1, (now - start) / durationMs);
+            const ease = 1 - Math.pow(1 - t, 3);
+            c.setAttribute('cx', x1 + (x2 - x1) * ease);
+            c.setAttribute('cy', y1 + (y2 - y1) * ease);
+            if (t < 1) {
+                requestAnimationFrame(step);
+            } else {
+                c.remove();
+                if (onArrive) onArrive();
+            }
+        };
+        requestAnimationFrame(step);
+    }
+
+    /* ===========================================================
+       EXPERIMENT 1: PUBLISH & 8-NODE BROADCAST + PUZZLE BLOCKS
+       =========================================================== */
+    runExp1Publish(onDone) {
+        this.resetAll();
+        this.setActiveBtn('btnExp1');
+
+        // LEFT: Single line upload into black-box server
+        this.setStatus('trad', '📤 影片上傳中：單線傳送至平台公司機房...', '');
+        const tradP = this.svgTrad.querySelector('#tradParticles');
+        this.animateSvgParticle(tradP, 340, 315, 340, 200, '#60A5FA', 850, () => {
+            document.getElementById('tradLedgerCount').textContent = '帳本備份數：僅 1 份（平台私有）';
+            this.svgTrad.querySelector('#tradSrvSub1').textContent = '作者：陳小農 ｜ 鐵粉：30,000';
+            this.svgTrad.querySelector('#tradSrvSub2').textContent = '🔑 控制權：平台公司內部管理員';
+            document.getElementById('tradDbRow').innerHTML =
+                `[私有資料表 ID=902] 作品：《咖啡真相》 ｜ 作者：<span style="color:#60A5FA; font-weight:700;">陳小農</span> ｜ 粉絲名單：鎖定於平台機房`;
+            this.setStatus('trad', '⚠️ 寫入完成：全世界只有這家公司的伺服器有紀錄，其他人完全看不到也無法備份', '');
+        });
+
+        // RIGHT: Step 1 (0-550ms) Compute Hash Fingerprint -> Step 2 (550ms+) Radial 8-Node Broadcast!
+        const hubTitle = this.svgChain.querySelector('#hubTitle');
+        const hubSub = this.svgChain.querySelector('#hubSub');
+        hubTitle.textContent = '⚙️ 正在壓製內容指紋...';
+        hubSub.textContent = 'SHA-256 ➔ #8F4E';
+        this.setStatus('chain', '🔐 第一步：將影片內容＋作者簽名壓出獨一無二的數位指紋 #8F4E...', '');
+
+        this.later(() => {
+            hubTitle.textContent = '📡 全網放射廣播記帳中！';
+            hubSub.textContent = '區塊 #102 (指紋 #8F4E)';
+            this.setStatus('chain', '📡 第二步：訊號同時飛向全球 8 個獨立節點，各自寫入公開帳本！', '');
+
+            const chainP = this.svgChain.querySelector('#chainParticles');
+            let arrivedCount = 0;
+
+            NODES.forEach((n, idx) => {
+                this.later(() => {
+                    const spoke = this.svgChain.querySelector(`#spoke_${n.id}`);
+                    spoke.setAttribute('stroke', '#34D399');
+                    spoke.removeAttribute('stroke-dasharray');
+
+                    this.animateSvgParticle(chainP, CENTER.x, CENTER.y, n.x, n.y, '#F0B45A', 750, () => {
+                        arrivedCount++;
+                        const g = this.svgChain.querySelector(`#cnode_${n.id}`);
+                        g.querySelector('.n-ring').setAttribute('fill', '#19452D');
+                        g.querySelector('.n-ring').setAttribute('stroke', '#34D399');
+                        g.querySelector('.n-ring').setAttribute('stroke-width', '3');
+                        const stTxt = g.querySelector('.n-state');
+                        stTxt.textContent = '✓ 陳小農 #8F4E';
+                        stTxt.setAttribute('fill', '#6EE7B7');
+                        document.getElementById('chainLedgerCount').textContent = `同步記帳節點：${arrivedCount} / 8`;
+
+                        if (arrivedCount === NODES.length) {
+                            this.published = true;
+                            hubTitle.textContent = '✅ 全網 8/8 公證完成';
+                            hubSub.textContent = '點任一節點可測試偷改！';
+                            this.appendPuzzleBlocksSequence(onDone);
+                        }
+                    });
+                }, idx * 110); // slight stagger so eye clearly sees wave of nodes lighting up!
+            });
+        }, 550);
+    }
+
+    appendPuzzleBlocksSequence(onDone) {
+        const row = document.getElementById('chainBlocksRow');
+        // Add Block #102 (Your Video!) interlocking #3A9C
+        const b102 = document.createElement('div');
+        b102.innerHTML = `<span class="lock-joint" id="joint102">◀扣#3A9C▶</span>`;
+        row.appendChild(b102.firstElementChild);
+
+        const blk102 = document.createElement('div');
+        blk102.className = 'p-block mine';
+        blk102.id = 'blk102';
+        blk102.innerHTML = `
+            <strong>區塊 #102（你的影片）</strong><br>
+            作者：<span id="blk102Author" style="color:#F0B45A; font-weight:700;">陳小農</span><br>
+            凸榫 <span id="blk102Hash" class="hash-tag" style="background:#34D399; color:#000;">#8F4E</span>
+        `;
+        row.appendChild(blk102);
+        requestAnimationFrame(() => blk102.classList.add('show'));
+        document.getElementById('chainHeightTag').textContent = '區塊高度：#102';
+        this.setStatus('chain', '⛓️ 第三步：區塊 #102 緊緊扣住上一塊的 #3A9C！觀察後續新區塊繼續往上疊加...', 'ok');
+
+        // 1.1s later: Block #103 locks onto YOUR #8F4E!
+        this.later(() => {
+            const j103 = document.createElement('span');
+            j103.className = 'lock-joint';
+            j103.id = 'joint103';
+            j103.textContent = '◀扣#8F4E▶';
+            row.appendChild(j103);
+
+            const blk103 = document.createElement('div');
+            blk103.className = 'p-block';
+            blk103.id = 'blk103';
+            blk103.innerHTML = `
+                <strong>區塊 #103（他人報導）</strong><br>
+                嵌住你的 <span class="hash-tag" style="background:#34D399; color:#000;">#8F4E</span><br>
+                凸榫 <span class="hash-tag" style="background:#60A5FA; color:#000;">#C219</span>
+            `;
+            row.appendChild(blk103);
+            requestAnimationFrame(() => blk103.classList.add('show'));
+            document.getElementById('chainHeightTag').textContent = '區塊高度：#103（你的紀錄已被封存保護）';
+
+            if (onDone) this.later(onDone, 500);
+        }, 1100);
+    }
+
+    /* ===========================================================
+       EXPERIMENT 2: TAMPER AUTHOR NAME -> DOMINO BREAK & 7v1 HEAL
+       =========================================================== */
+    triggerTamper(targetNodeId = 3) {
+        const fakeName = (document.getElementById('inpFakeAuthor').value || '盜片行銷號').trim();
+
+        // LEFT: Instant silent overwrite!
+        const srvRect = this.svgTrad.querySelector('#tradServerRect');
+        srvRect.setAttribute('fill', '#451A1A');
+        srvRect.setAttribute('stroke', '#EF4444');
+        this.svgTrad.querySelector('#tradSrvSub1').textContent = `作者：${fakeName}（已被偷改！）`;
+        this.svgTrad.querySelector('#tradSrvSub1').setAttribute('fill', '#FCA5A5');
+        this.svgTrad.querySelector('#tradSrvSub2').textContent = '⚠️ 無其他節點可比對，竄改永久生效';
+        document.getElementById('tradDbRow').innerHTML =
+            `[私有資料表 ID=902] 作品：《咖啡真相》 ｜ 作者：<span style="color:#F87171; font-weight:900;">${fakeName} (覆蓋成功!)</span> ｜ 版稅全數被轉走`;
+        this.setStatus('trad', `😱 竄改成功！單一機房裡「陳小農」已被改成「${fakeName}」，全場沒有第二本帳本能替你作證！`, 'warn');
+
+        // RIGHT: Target 1 node -> Domino crack on #102 & #103 -> 7 green laser beams heal it!
+        const targetNode = NODES.find(n => n.id === targetNodeId) || NODES[2];
+        const g = this.svgChain.querySelector(`#cnode_${targetNode.id}`);
+        g.querySelector('.n-ring').setAttribute('fill', '#5C1919');
+        g.querySelector('.n-ring').setAttribute('stroke', '#F87171');
+        g.querySelector('.n-state').textContent = `✗ ${fakeName.slice(0,4)} #DEAD`;
+        g.querySelector('.n-state').setAttribute('fill', '#FCA5A5');
+
+        // Domino break on puzzle strip!
+        const blk102 = document.getElementById('blk102');
+        const blk103 = document.getElementById('blk103');
+        const joint103 = document.getElementById('joint103');
+        if (blk102) {
+            blk102.classList.add('broken');
+            document.getElementById('blk102Author').textContent = fakeName;
+            document.getElementById('blk102Hash').textContent = '#DEAD 斷裂!';
+            document.getElementById('blk102Hash').style.background = '#EF4444';
+        }
+        if (joint103) { joint103.classList.add('broken'); joint103.textContent = '⚡卡榫崩開⚡'; }
+        if (blk103) blk103.classList.add('broken');
+
+        this.setStatus('chain', `🚨 警報！「${targetNode.name}」試圖偷改作者為「${fakeName}」，導致指紋變成 #DEAD，後續區塊卡榫骨牌斷裂！`, 'warn');
+
+        // After 1.25s: 7 honest nodes fire emerald consensus beams to targetNode!
+        this.later(() => {
+            const beamGroup = this.svgChain.querySelector('#consensusBeams');
+            beamGroup.innerHTML = '';
+            NODES.filter(n => n.id !== targetNode.id).forEach(other => {
+                const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                line.setAttribute('x1', other.x);
+                line.setAttribute('y1', other.y);
+                line.setAttribute('x2', targetNode.x);
+                line.setAttribute('y2', targetNode.y);
+                line.setAttribute('stroke', '#34D399');
+                line.setAttribute('stroke-width', '3');
+                beamGroup.appendChild(line);
+                this.animateSvgParticle(beamGroup, other.x, other.y, targetNode.x, targetNode.y, '#34D399', 650);
+            });
+
+            this.later(() => {
+                beamGroup.innerHTML = '';
+                g.querySelector('.n-ring').setAttribute('fill', '#19452D');
+                g.querySelector('.n-ring').setAttribute('stroke', '#34D399');
+                g.querySelector('.n-state').textContent = '✓ 陳小農 #8F4E';
+                g.querySelector('.n-state').setAttribute('fill', '#6EE7B7');
+
+                if (blk102) {
+                    blk102.classList.remove('broken');
+                    document.getElementById('blk102Author').textContent = '陳小農';
+                    document.getElementById('blk102Hash').textContent = '#8F4E';
+                    document.getElementById('blk102Hash').style.background = '#34D399';
+                }
+                if (joint103) { joint103.classList.remove('broken'); joint103.textContent = '◀扣#8F4E▶'; }
+                if (blk103) blk103.classList.remove('broken');
+
+                this.setStatus('chain', '🛡️ 竄改失敗！其餘 7 台節點啟動全網對帳（7 票 #8F4E vs. 1 票異常），瞬間將假資料覆蓋還原！', 'ok');
+            }, 720);
+        }, 1250);
+    }
+
+    /* ===========================================================
+       EXPERIMENT 3: $100 AUDIENCE TIP -> BLACKBOX RESERVOIR VS SMART PIPE
+       =========================================================== */
+    runExp3Revenue() {
+        const go = () => {
+            this.setActiveBtn('btnExp3');
+            document.getElementById('tamperBar').classList.remove('show');
+
+            // LEFT: $100 goes into platform reservoir -> 55% siphoned, $45 locked 60 days
+            const tradP = this.svgTrad.querySelector('#tradParticles');
+            this.animateSvgParticle(tradP, 110, 80, 340, 135, '#F0B45A', 700, () => {
+                this.svgTrad.querySelector('#tradSrvSub1').textContent = '💰 觀眾打賞 $100 已進入平台水庫';
+                this.svgTrad.querySelector('#tradSrvSub2').textContent = '平台抽成 -$55 ｜ 剩 $45 壓帳期 60 天';
+                this.setStatus('trad', '💸 傳統平台分潤：錢先進平台大水庫，被抽走 55% 過路費，剩下 $45 還要等 60 天結算！', 'warn');
+            });
+
+            // RIGHT: $100 hits smart contract hub -> instantly splits into 3 streams ($60 creator, $25 co-creator, $15 early reader!)
+            const hubTitle = this.svgChain.querySelector('#hubTitle');
+            const hubSub = this.svgChain.querySelector('#hubSub');
+            hubTitle.textContent = '⚙️ 智能合約秒級分流閥';
+            hubSub.textContent = '$100 ➔ 60% / 25% / 15%';
+
+            const chainP = this.svgChain.querySelector('#chainParticles');
+            // Audience node #7 sends $100 to center
+            this.animateSvgParticle(chainP, NODES[6].x, NODES[6].y, CENTER.x, CENTER.y, '#F0B45A', 550, () => {
+                // Split immediately to Creator (#8), Media Co-creator (#6), Early Fan (#1)
+                this.animateSvgParticle(chainP, CENTER.x, CENTER.y, NODES[7].x, NODES[7].y, '#34D399', 650);
+                this.animateSvgParticle(chainP, CENTER.x, CENTER.y, NODES[5].x, NODES[5].y, '#60A5FA', 650);
+                this.animateSvgParticle(chainP, CENTER.x, CENTER.y, NODES[0].x, NODES[0].y, '#F0B45A', 650);
+                this.setStatus('chain', '⚡ 新媒體共創分流：$100 不進平台水庫，0.5 秒自動拆帳直達「原作者 $60 ＋ 攝影配樂 $25 ＋ 早期贊助讀者 $15」！', 'ok');
+            });
+        };
+        if (!this.published) this.runExp1Publish(go); else go();
+    }
+
+    /* ===========================================================
+       EXPERIMENT 4: PLATFORM BAN VS PLUG-AND-PLAY STOREFRONT SWAP
+       =========================================================== */
+    runExp4Migration() {
+        const go = () => {
+            this.setActiveBtn('btnExp4');
+            document.getElementById('tamperBar').classList.remove('show');
+
+            // LEFT: Platform slams shutter, cuts line -> 0 fans!
+            const line = this.svgTrad.querySelector('#tradLine');
+            line.setAttribute('stroke', '#EF4444');
+            this.svgTrad.querySelector('#tradServerRect').setAttribute('stroke', '#EF4444');
+            this.svgTrad.querySelector('#tradSrvSub1').textContent = '🚫 帳號停權 ／ 演算法限流 -95%';
+            this.svgTrad.querySelector('#tradSrvSub2').textContent = '30,000 粉絲名單鎖死在平台內';
+            this.svgTrad.querySelector('#tradShutter').textContent = '✂️ 連線切斷！新平台粉絲數＝0';
+            document.getElementById('tradDbRow').innerHTML =
+                `❌ 平台已封鎖你的通行證！你想去新平台重開帳號 ➔ <strong>歷史作品：0 ｜ 可帶走粉絲：0 / 30,000</strong>`;
+            this.setStatus('trad', '✂️ 租客悲歌：因為作品跟粉絲關係都鎖在平台機房裡，平台一關門，你多年心血瞬間歸零！', 'warn');
+
+            // RIGHT: Center "Old Storefront A" unplugs, while all 8 outer ledger nodes stay bright green -> "New Storefront B" plugs right in!
+            const hubRect = this.svgChain.querySelector('#hubRect');
+            const hubTitle = this.svgChain.querySelector('#hubTitle');
+            const hubSub = this.svgChain.querySelector('#hubSub');
+
+            hubRect.setAttribute('fill', '#374151');
+            hubRect.setAttribute('stroke', '#9CA3AF');
+            hubTitle.textContent = '🔌 拔除舊媒體櫥窗 A...';
+            hubSub.textContent = '底層 8 節點帳本依然完好！';
+            this.setStatus('chain', '🔌 舊平台倒閉或亂抽成？拔掉舊櫥窗插頭——注意看外圍 8 顆節點上的作品與粉絲紀錄完全沒消失！', '');
+
+            this.later(() => {
+                hubRect.setAttribute('fill', '#164E35');
+                hubRect.setAttribute('stroke', '#F0B45A');
+                hubTitle.textContent = '✨ 新媒體櫥窗 B 已接軌！';
+                hubSub.textContent = '30,000 鐵粉 100% 帶著走';
+
+                const chainP = this.svgChain.querySelector('#chainParticles');
+                NODES.forEach(n => {
+                    this.animateSvgParticle(chainP, n.x, n.y, CENTER.x, CENTER.y, '#34D399', 600);
+                });
+                this.setStatus('chain', '🔑 屋主自由！換新媒體網站就像換一台電視螢幕——握有個人金鑰，作品與 3 萬名鐵粉一秒無損帶著走！', 'ok');
+            }, 1150);
+        };
+        if (!this.published) this.runExp1Publish(go); else go();
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => new DualBlockchainSimulator());
+</script>
+</body>
+</html>
