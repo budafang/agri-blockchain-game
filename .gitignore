@@ -1,0 +1,11 @@
+# Never commit credentials or large reference PDFs
+client_secret*.json
+*.pem
+*.key
+.env*
+.vercel
+source/
+*.bat
+*.docx
+課程規劃_*.md
+口說講稿_*.md

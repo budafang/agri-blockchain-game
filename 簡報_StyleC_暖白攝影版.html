@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>區塊鏈技術應用於農業_暖白攝影版</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: var(--stage-bg, #1e211c); }
+.deck-viewport { position: fixed; inset: 0; overflow: hidden; background: var(--stage-bg, #1e211c); }
+.deck-stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0; background: var(--slide-bg, #F6F2EA); }
+.slide { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; display: block; visibility: hidden; opacity: 0; pointer-events: none; background: var(--slide-bg, #F6F2EA); transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide.active, .slide.visible { visibility: visible; opacity: 1; pointer-events: auto; z-index: 1; }
+img, video, canvas, svg { max-width: 100%; max-height: 100%; }
+.deck-controls { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1000; }
+@media print {
+    html, body { width: 1920px; height: auto; overflow: visible; background: #fff; }
+    .deck-viewport { position: static; overflow: visible; background: #fff; }
+    .deck-stage { position: static; width: auto; height: auto; transform: none !important; background: none; }
+    .slide { position: relative; display: block !important; visibility: visible !important; opacity: 1 !important; pointer-events: auto !important; width: 1920px; height: 1080px; break-after: page; page-break-after: always; }
+    .slide:last-child { break-after: auto; page-break-after: auto; }
+    .deck-controls, .edit-hotzone, .edit-toggle, .edit-banner { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.2s !important; }
+}
+
+
+:root {
+    --stage-bg: #1e211c;
+    --slide-bg: #F6F2EA;
+    --paper: #F6F2EA;
+    --card: #FFFFFF;
+    --ink: #171A16;
+    --muted: #565D52;
+    --leaf: #1F5132;
+    --amber: #C66A15;
+    --gold: #F0B45A;
+    --line: rgba(23, 26, 22, 0.14);
+    --font-display: 'Noto Sans TC', sans-serif;
+    --font-mono: 'DM Mono', 'Noto Sans TC', monospace;
+}
+* { box-sizing: border-box; }
+body { font-family: var(--font-display); color: var(--ink); }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
+.slide.visible .reveal { opacity: 1; transform: translateY(0); }
+.slide.visible .reveal:nth-child(2) { transition-delay: 0.08s; }
+.slide.visible .reveal:nth-child(3) { transition-delay: 0.16s; }
+.slide.visible .reveal:nth-child(4) { transition-delay: 0.24s; }
+
+.slide-shell { width: 1920px; height: 1080px; padding: 48px 80px 44px 80px; display: flex; flex-direction: column; justify-content: space-between; background: var(--paper); }
+.slide-chrome { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 2px solid var(--line); font-family: var(--font-mono); font-size: 17px; font-weight: 500; color: var(--muted); }
+.slide-chrome .chrome-num { color: var(--leaf); font-weight: 700; }
+.slide-foot { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 15px; color: var(--muted); }
+
+.kicker { display: inline-block; font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.08em; color: var(--leaf); background: rgba(31,81,50,0.1); padding: 7px 16px; border-radius: 999px; margin-bottom: 18px; width: fit-content; }
+.slide-h2 { margin: 0 0 22px 0; font-size: 68px; font-weight: 900; line-height: 1.15; color: var(--ink); }
+.slide-h2-sm { margin: 0 0 18px 0; font-size: 54px; font-weight: 900; line-height: 1.18; color: var(--ink); }
+.lead { margin: 0 0 28px 0; font-size: 30px; font-weight: 500; line-height: 1.52; color: var(--muted); }
+.bullet-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.bullet-list li { position: relative; padding-left: 32px; font-size: 28px; font-weight: 700; line-height: 1.46; color: var(--ink); }
+.bullet-list li::before { content: ""; position: absolute; left: 0; top: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--amber); }
+
+/* Cover */
+.cover-split { width: 1920px; height: 1080px; display: grid; grid-template-columns: 940px 980px; background: var(--paper); }
+.cover-left { padding: 74px 72px 70px 88px; display: flex; flex-direction: column; justify-content: space-between; }
+.top-pill { display: inline-flex; align-items: center; gap: 12px; font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--leaf); background: rgba(31,81,50,0.1); padding: 10px 22px; border-radius: 999px; width: fit-content; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+.cover-h1 { margin: 0; font-size: 106px; font-weight: 900; line-height: 1.14; color: var(--ink); }
+.cover-h1 .highlight { color: var(--leaf); background: linear-gradient(180deg, transparent 65%, rgba(198,106,21,0.28) 65%); }
+.cover-sub { margin: 32px 0 0 0; font-size: 33px; font-weight: 500; line-height: 1.5; color: var(--muted); }
+.cover-bottom { border-top: 2px solid var(--ink); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+.chips { display: flex; gap: 12px; }
+.chip { font-size: 20px; font-weight: 700; padding: 8px 18px; border: 2px solid var(--ink); border-radius: 8px; }
+.chip.active { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.page-mark { font-family: var(--font-mono); font-size: 18px; color: var(--muted); }
+.cover-right { padding: 36px 36px 36px 0; height: 1080px; }
+.photo-frame { width: 100%; height: 100%; border-radius: 28px; overflow: hidden; position: relative; box-shadow: 0 24px 60px rgba(23,26,22,0.14); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-badge { position: absolute; left: 32px; bottom: 32px; background: rgba(246,242,234,0.95); color: var(--ink); padding: 18px 26px; border-radius: 14px; font-size: 20px; font-weight: 700; box-shadow: 0 12px 30px rgba(0,0,0,0.14); }
+.photo-badge span { display: block; font-size: 14px; color: var(--leaf); margin-bottom: 4px; font-family: var(--font-mono); }
+
+/* Chapter */
+.slide-chapter { background: var(--leaf) !important; color: #F6F2EA; }
+.chapter-inner { width: 1920px; height: 1080px; padding: 96px 104px; display: flex; flex-direction: column; justify-content: space-between; }
+.chapter-num { font-family: var(--font-mono); font-size: 28px; color: rgba(246,242,234,0.45); }
+.chapter-rule { width: 72px; height: 5px; background: var(--gold); border-radius: 4px; margin-bottom: 28px; }
+.slide-chapter .kicker { background: rgba(246,242,234,0.14); color: var(--gold); }
+.chapter-h1 { margin: 0; font-size: 126px; font-weight: 900; line-height: 1.12; color: #FFFFFF; }
+.chapter-sub { margin: 34px 0 0 0; font-size: 38px; font-weight: 500; line-height: 1.5; color: rgba(246,242,234,0.88); max-width: 1320px; }
+
+/* Dedicated Full-Stage Video Slide */
+.video-head-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; padding-top: 10px; }
+.video-title { margin: 0 0 8px 0; font-size: 46px; font-weight: 900; line-height: 1.18; color: var(--ink); }
+.video-note { margin: 0; font-size: 24px; font-weight: 500; color: var(--muted); }
+.yt-ext-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--amber); color: #fff; text-decoration: none;
+    padding: 14px 26px; border-radius: 999px; font-size: 21px; font-weight: 700;
+    white-space: nowrap; box-shadow: 0 10px 24px rgba(198,106,21,0.28);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+.yt-ext-btn:hover { background: var(--leaf); transform: translateY(-2px); }
+.video-stage-wrap {
+    flex: 1;
+    margin: 22px 0 18px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.video-theater {
+    width: 1280px;
+    height: 700px;
+    border-radius: 24px;
+    overflow: hidden;
+    background: #141713;
+    position: relative;
+    box-shadow: 0 24px 64px rgba(23,26,22,0.22);
+    border: 2px solid var(--line);
+}
+.video-theater iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+.video-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+}
+.video-fallback::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(17, 20, 16, 0.56);
+}
+.video-fallback-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: #fff;
+    padding: 32px;
+}
+.big-play-btn {
+    display: inline-flex; align-items: center; gap: 16px;
+    background: #E62117; color: #fff; text-decoration: none;
+    padding: 22px 44px; border-radius: 999px;
+    font-size: 30px; font-weight: 900;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.45);
+}
+.big-play-btn:hover { transform: scale(1.04); }
+.fallback-tip {
+    margin-top: 22px;
+    font-size: 20px;
+    color: rgba(255,255,255,0.88);
+    background: rgba(0,0,0,0.55);
+    padding: 10px 22px;
+    border-radius: 999px;
+}
+
+/* Split Layouts */
+.split-body { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding: 20px 0; }
+.photo-box { width: 100%; height: 740px; position: relative; border-radius: 26px; overflow: hidden; box-shadow: 0 22px 54px rgba(23,26,22,0.14); background: #ddd; }
+.photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.caption { position: absolute; left: 22px; right: 22px; bottom: 22px; background: rgba(246,242,234,0.94); border-radius: 12px; padding: 14px 20px; font-size: 19px; font-weight: 700; color: var(--ink); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+
+/* Stat + Photo */
+.stat-big { font-size: 94px; font-weight: 900; line-height: 1.04; color: var(--amber); margin-bottom: 14px; }
+
+/* Grid 4 */
+.g4-head { padding-top: 12px; }
+.g4-grid { flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; align-items: stretch; padding: 20px 0 30px 0; }
+.g4-card { background: var(--card); border-radius: 22px; border: 1px solid var(--line); padding: 36px 32px; box-shadow: 0 12px 32px rgba(23,26,22,0.06); }
+.g4-num { font-family: var(--font-mono); font-size: 42px; font-weight: 700; color: var(--amber); margin-bottom: 20px; }
+.card-title { font-size: 36px; font-weight: 900; color: var(--leaf); margin-bottom: 16px; }
+.card-desc { margin: 0; font-size: 27px; font-weight: 500; line-height: 1.55; color: var(--muted); }
+
+/* Statement Steps */
+.steps-head { padding-top: 10px; }
+.steps-row { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: stretch; padding: 8px 0 24px 0; }
+.step-card { background: var(--card); border-radius: 22px; border: 1px solid var(--line); padding: 38px 34px; box-shadow: 0 12px 32px rgba(23,26,22,0.06); }
+.step-card:last-child { background: var(--leaf); border-color: var(--leaf); }
+.step-card:last-child .step-tag { color: var(--gold); }
+.step-card:last-child .card-title, .step-card:last-child .card-desc { color: #FFFFFF; }
+.step-tag { font-family: var(--font-mono); font-size: 19px; font-weight: 700; color: var(--amber); margin-bottom: 18px; }
+
+/* Full-Bleed Photo Hero Overlay */
+.slide-hero-overlay { background: #111; }
+.full-bg { position: absolute; inset: 0; width: 1920px; height: 1080px; object-fit: cover; }
+.overlay-scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,26,22,0.35) 0%, rgba(23,26,22,0.12) 38%, rgba(23,26,22,0.88) 84%, rgba(23,26,22,0.96) 100%); }
+.overlay-shell { position: relative; z-index: 3; width: 1920px; height: 1080px; padding: 52px 84px 64px 84px; display: flex; flex-direction: column; justify-content: space-between; color: #fff; }
+.overlay-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 18px; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 16px; }
+.slide-hero-overlay .kicker { background: rgba(246,242,234,0.92); color: var(--leaf); }
+.overlay-h2 { margin: 0 0 18px 0; font-size: 94px; font-weight: 900; line-height: 1.1; color: #FFFFFF; }
+.overlay-lead { margin: 0 0 22px 0; font-size: 31px; line-height: 1.5; color: #F2EEE6; max-width: 1460px; }
+.overlay-cap { position: static; display: inline-block; width: fit-content; }
+
+/* Compare + Photo */
+.cmp-layout { flex: 1; display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 52px; align-items: center; padding: 18px 0; }
+.cmp-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 22px; }
+.cmp-box { padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(23,26,22,0.06); }
+.cmp-b { background: var(--leaf); border-color: var(--leaf); }
+.cmp-b .cmp-label { color: var(--gold); }
+.cmp-b .card-desc { color: #F6F2EA; }
+.cmp-label { font-size: 24px; font-weight: 900; color: var(--leaf); margin-bottom: 12px; }
+
+/* Closing Checklist */
+.closing-layout { flex: 1; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 52px; align-items: center; padding: 14px 0; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin: 18px 0 24px 0; }
+.check-item { background: var(--card); border-radius: 18px; border: 1px solid var(--line); padding: 20px 24px; box-shadow: 0 8px 20px rgba(23,26,22,0.05); }
+.check-title { font-size: 25px; font-weight: 900; color: var(--leaf); margin-bottom: 6px; }
+.check-desc { font-size: 22px; font-weight: 500; line-height: 1.45; color: var(--muted); }
+.closing-quote { border-left: 6px solid var(--amber); border-radius: 0 16px 16px 0; padding: 18px 26px; font-size: 26px; font-weight: 700; line-height: 1.5; color: var(--ink); background: rgba(198,106,21,0.12); }
+
+/* Final Monumental Quote Slide (高重建) */
+.slide-final-quote {
+    background: radial-gradient(circle at 82% 20%, rgba(240, 180, 90, 0.16) 0%, transparent 45%),
+                linear-gradient(135deg, #163B24 0%, #1F5132 55%, #122E1C 100%) !important;
+    color: #FFFFFF;
+}
+.fq-inner {
+    width: 1920px;
+    height: 1080px;
+    padding: 88px 116px 76px 116px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.fq-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 18px;
+    color: rgba(246,242,234,0.6);
+    border-bottom: 1px solid rgba(246,242,234,0.2);
+    padding-bottom: 18px;
+}
+.fq-center {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+}
+.fq-mark {
+    width: 84px;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 4px;
+    margin-bottom: 44px;
+}
+.fq-quote {
+    margin: 0;
+    font-size: 122px;
+    font-weight: 900;
+    line-height: 1.28;
+    letter-spacing: 0.02em;
+    color: #FFFFFF;
+}
+.fq-quote .line-accent {
+    color: var(--gold);
+}
+.fq-author {
+    margin-top: 52px;
+    font-size: 38px;
+    font-weight: 700;
+    color: rgba(246, 242, 234, 0.9);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+.fq-author span.source {
+    font-weight: 400;
+    font-size: 30px;
+    color: rgba(246, 242, 234, 0.68);
+}
+.fq-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(246,242,234,0.2);
+    padding-top: 22px;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--gold);
+}
+
+/* Controls & Editor */
+.deck-controls { display: flex; align-items: center; gap: 14px; background: rgba(255,255,255,0.92); border: 1px solid rgba(23,26,22,0.18); border-radius: 999px; padding: 8px 20px; font-family: var(--font-mono); color: var(--ink); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+.ctrl-btn { background: none; border: 1px solid rgba(23,26,22,0.25); border-radius: 999px; color: var(--ink); padding: 6px 14px; cursor: pointer; font-size: 14px; font-weight: 700; }
+.ctrl-btn:hover { background: var(--leaf); color: #fff; border-color: var(--leaf); }
+.ctrl-bar { width: 120px; height: 6px; border-radius: 999px; background: rgba(23,26,22,0.15); overflow: hidden; }
+.ctrl-fill { height: 100%; background: var(--leaf); width: 3%; transition: width 0.3s ease; }
+.edit-hotzone { position: fixed; top: 0; left: 0; width: 80px; height: 80px; z-index: 10000; cursor: pointer; }
+.edit-toggle { position: fixed; top: 18px; left: 18px; z-index: 10001; background: var(--leaf); color: #fff; border: none; border-radius: 999px; padding: 10px 18px; font-weight: 700; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.edit-toggle.show, .edit-toggle.active { opacity: 1; pointer-events: auto; }
+.edit-banner { position: fixed; top: 18px; left: 136px; z-index: 10001; background: #fff; border: 2px solid var(--leaf); border-radius: 999px; color: var(--ink); padding: 8px 18px; font-size: 14px; display: none; gap: 12px; align-items: center; }
+.edit-banner.show { display: flex; }
+[contenteditable="true"] { outline: 2px dashed var(--amber); outline-offset: 4px; border-radius: 6px; }
+
+</style>
+</head>
+<body>
+    <div class="edit-hotzone" title="編輯模式 (按 E)"></div>
+    <button class="edit-toggle" id="editToggle" title="編輯文字 (E)">✏️ 編輯</button>
+    <div class="edit-banner" id="editBanner">
+        <span>編輯模式中：點擊任意文字即可修改</span>
+        <button class="ctrl-btn" id="btnSaveHtml">儲存 HTML (Ctrl+S)</button>
+    </div>
+
+    <div class="deck-viewport">
+        <main class="deck-stage" id="deckStage">
+            
+        <section class="slide slide-cover active visible">
+            <div class="cover-split">
+                <div class="cover-left">
+                    <div class="top-pill reveal"><span class="dot"></span>2026 專題講座 ・ 2 小時白話實戰</div>
+                    <div class="cover-main">
+                        <h1 class="cover-h1 reveal">區塊鏈 × 農業<br><span class="highlight">四大應用與未來方向</span></h1>
+                        <p class="cover-sub reveal">不講密碼學，用一杯咖啡、一碗池上米與一頭牛，看懂農業的數位微革命</p>
+                    </div>
+                    <div class="cover-bottom reveal">
+                        <div class="chips"><span class="chip active">食安溯源</span><span class="chip ">公平貿易</span><span class="chip ">農業金融</span><span class="chip ">EUDR 合規</span></div>
+                        <span class="page-mark">01 / 32</span>
+                    </div>
+                </div>
+                <div class="cover-right">
+                    <div class="photo-frame">
+                        <img src="slides-assets/01-rice-chishang.jpg" alt="台灣台東池上｜從土地到餐桌的數位信任">
+                        <div class="photo-badge"><span>TAIWAN CHISHANG</span>台灣台東池上｜從土地到餐桌的數位信任</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">02 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/02-coffee-cup.jpg" alt="從每天喝的咖啡開始，認識農業供應鏈的信任缺口"><div class="caption">從每天喝的咖啡開始，認識農業供應鏈的信任缺口</div></div></div><div class="text-col"><div class="kicker reveal">EVERYDAY QUESTION</div><h2 class="slide-h2 reveal">你手上這杯咖啡<br>真的來自它說的地方嗎？</h2><p class="lead reveal">當你買下「有機、產地直送、公平貿易」的商品，心裡有沒有閃過一秒懷疑？</p><ul class="bullet-list reveal"><li>這是真正的台東池上米，還是混了進口米？</li><li>一杯 150 元的咖啡，種豆農民真的拿到合理利潤嗎？</li><li>今天不講程式碼，只講「信任」怎麼被科技重新建立</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">03 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WHY AGRICULTURE IS HARD</div><h2 class="slide-h2 reveal">農業是一場<br>拿著融化冰淇淋跑的接力賽</h2><p class="lead reveal">手機放倉庫三個月不會壞；但生鮮農產每多轉一手，風險就倍增</p><ul class="bullet-list reveal"><li>極度易腐：溫濕度一失控，整批貨直接報廢</li><li>層層轉手：農夫 → 集貨 → 加工 → 物流 → 超市</li><li>2018 美國生菜污染案：查不出源頭，全美被迫整架下架</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/03-fresh-produce-market.jpg" alt="生鮮農產的高風險與複雜多層通路"><div class="caption">生鮮農產的高風險與複雜多層通路</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-grid4"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">04 / 32</span></header><div class="g4-head"><div class="kicker reveal">FOUR PAIN POINTS</div><h2 class="slide-h2 reveal">傳統農業供應鏈的 4 大痛點</h2></div><div class="g4-grid"><div class="g4-card reveal"><div class="g4-num">01</div><div class="card-title">資訊斷裂</div><p class="card-desc">紙本與各家系統不互通，食安出事找不到源頭</p></div><div class="g4-card reveal"><div class="g4-num">02</div><div class="card-title">資料被壟斷</div><p class="card-desc">農民像「去體檢抽血，想看自己報告還要花錢買」</p></div><div class="g4-card reveal"><div class="g4-num">03</div><div class="card-title">利潤分配不均</div><p class="card-desc">跨國中間層層抽成，產地小農分得不到終端售價 3%</p></div><div class="g4-card reveal"><div class="g4-num">04</div><div class="card-title">融資與保險難</div><p class="card-desc">看天吃飯又沒銀行信用紀錄，遇災只能借高利貸</p></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">05 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/05-ledger-notebook.jpg" alt="從單一中心紙本帳簿，升級為跨組織共享的防偽帳本"><div class="caption">從單一中心紙本帳簿，升級為跨組織共享的防偽帳本</div></div></div><div class="text-col"><div class="kicker reveal">BLOCKCHAIN IN PLAIN WORDS</div><h2 class="slide-h2 reveal">區塊鏈 ＝<br>全村共用的防偽大帳本</h2><p class="lead reveal">忘掉比特幣！它本質上只是一種「大家一起記帳、誰都改不了」的方法</p><ul class="bullet-list reveal"><li>去中心化：不只班長記帳，全村每人手裡都有一份影本</li><li>不可竄改：不能用立可白塗掉，只能在下一行紅筆更正</li><li>透明溯源：每頁扣著上一頁的數位指紋，時間地點全留痕</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-steps"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">06 / 32</span></header><div class="steps-head"><div class="kicker reveal">SMART CONTRACT</div><h2 class="slide-h2 reveal">智能合約 ＝<br>農業裡的「無人自動販賣機」</h2><p class="lead reveal">把交易規則寫進程式：條件一達成，系統自動執行撥款，不用等會計、不怕賴帳</p></div><div class="steps-row"><div class="step-card reveal"><div class="step-tag">STEP 01</div><div class="card-title">事前約定條件</div><p class="card-desc">例如：鮮奶全程低於 4°C 並準時送達超商倉庫</p></div><div class="step-card reveal"><div class="step-tag">STEP 02</div><div class="card-title">感測器自動驗證</div><p class="card-desc">溫度與交貨時間自動寫入區塊鏈帳本</p></div><div class="step-card reveal"><div class="step-tag">STEP 03</div><div class="card-title">瞬間自動撥款</div><p class="card-desc">貨款立刻轉給酪農，徹底消除帳期與違約風險</p></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">07</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 2 ・ APPLICATION AREA 01</div>
+                    <h1 class="chapter-h1 reveal">領域一<br>品質溯源與食安把關</h1>
+                    <p class="chapter-sub reveal">從農場到餐桌的秒級追蹤，以及如何防範「源頭造假」</p>
+                </div>
+            </div>
+        </section>
+<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">08 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">IBM FOOD TRUST × WALMART</div><div class="stat-big reveal">7 天 → 2.2 秒</div><h2 class="slide-h2-sm reveal">一顆墨西哥芒果的溯源革命</h2><p class="lead reveal">以前找問題貨像在無目錄倉庫翻紙本；上鏈後刷條碼秒查批次，精準下架不傷無辜農民</p><ul class="bullet-list reveal"><li>跨國零售巨頭 Walmart 實測：查證產地從近一週縮短至 2.2 秒</li><li>中國電商京東「智臻鏈」同樣導入生鮮與高端防偽溯源</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/08-mango-supermarket.jpg" alt="生鮮水果從產地到貨架的秒級精準追溯"><div class="caption">生鮮水果從產地到貨架的秒級精準追溯</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">09 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 01 ・ IBM FOOD TRUST</div>
+                        <h2 class="video-title">影片實例｜Walmart 一顆芒果的區塊鏈旅程</h2>
+                        <p class="video-note">觀影重點：看跨國零售商如何把 7 天的紙本查核縮短到 2.2 秒</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=VQe_YQ58NK8" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="VQe_YQ58NK8" data-video-url="https://www.youtube.com/watch?v=VQe_YQ58NK8"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">10 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">SOLVING GIGO ・ BEEFCHAIN</div><h2 class="slide-h2 reveal">怕農民一開始說謊？<br>幫每頭牛戴上「悠遊卡」</h2><p class="lead reveal">區塊鏈像超級保險箱——放進假鈔只會把假鈔鎖得很安全！解法是「讓機器自動上鏈」</p><ul class="bullet-list reveal"><li>BeefChain：首家獲美國農業部（USDA）認證的區塊鏈牛肉</li><li>RFID 耳標 ＋ GPS ＋ 牧場閘門，自動記錄放牧與醫療履歷</li><li>大幅減少人工手動輸入，打造高信任草飼牛肉溢價</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/09-cattle-pasture.jpg" alt="美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性"><div class="caption">美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">11 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 02 ・ FOOD SUPPLY CHAIN</div>
+                        <h2 class="video-title">影片實例｜區塊鏈如何重塑農業與食品供應鏈</h2>
+                        <p class="video-note">觀影重點：從田間感測、源頭紀錄到消費者端，看完整農業供應鏈如何上鏈</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://youtu.be/eEVl4NQa8wU" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="eEVl4NQa8wU" data-video-url="https://youtu.be/eEVl4NQa8wU"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">12 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/10-coffee-cherries.jpg" alt="咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改"><div class="caption">咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改</div></div></div><div class="text-col"><div class="kicker reveal">AIOT × BLOCKCHAIN ・ BEXT360</div><h2 class="slide-h2 reveal">咖啡豆的<br>AI 自動健康檢查機</h2><p class="lead reveal">哈佛商學院經典案例：在非洲咖啡收購站，用 AI 相機取代黑箱人工評級</p><ul class="bullet-list reveal"><li>倒入咖啡櫻桃 → AI 視覺自動掃描分級與定價</li><li>品質分數與收購價即時寫入區塊鏈，無法事後偷改</li><li>既防源頭造假，也防止收購商惡意壓低農民價格</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">13 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 03 ・ BEXT360</div>
+                        <h2 class="video-title">影片實例｜bext360 用 AI 與區塊鏈幫咖啡農加薪</h2>
+                        <p class="video-note">觀影重點：看實體分選機器如何現場拍攝咖啡櫻桃、自動分級並直接結算</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=Z4SwLD4frlo" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="Z4SwLD4frlo" data-video-url="https://www.youtube.com/watch?v=Z4SwLD4frlo"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <section class="slide slide-hero-overlay">
+            <img class="full-bg" src="slides-assets/11-taiwan-paddy.jpg" alt="台灣台東池上稻田實景｜透明履歷讓小農擺脫低價競爭">
+            <div class="overlay-scrim"></div>
+            <div class="overlay-shell">
+                <header class="overlay-top"><span>PART 2 ・ 台灣在地實戰</span><span>14 / 32</span></header>
+                <div class="overlay-bottom">
+                    <div class="kicker reveal">TAIWAN SUCCESS STORY</div>
+                    <h2 class="overlay-h2 reveal">台東池上米<br>靠區塊鏈賣進梵諦岡</h2>
+                    <p class="overlay-lead reveal">青農魏瑞廷（禾穀坊）把日照、水質、施肥全部上鏈，成功外銷中東、美國，連教宗都品嚐<br>加上奧丁丁（OwlTing）、台大與清大 AIoT 平台，築起台灣在地防偽信任</p>
+                    <div class="caption overlay-cap reveal">台灣台東池上稻田實景｜透明履歷讓小農擺脫低價競爭</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">15 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 04 ・ TAIWAN CHISHANG</div>
+                        <h2 class="video-title">影片實例｜池上稻田神之米：因區塊鏈躍上國際</h2>
+                        <p class="video-note">觀影重點：看台灣在地青農如何用透明履歷打破傳統盤商與低價競爭</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=m2JPiwVaXgg" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="m2JPiwVaXgg" data-video-url="https://www.youtube.com/watch?v=m2JPiwVaXgg"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 經濟實證</span><span class="chrome-num">16 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WILLINGNESS TO PAY</div><h2 class="slide-h2 reveal">靈魂拷問<br>消費者真的願意多付錢嗎？</h2><p class="lead reveal">美國牛肉區塊鏈實驗（AEPP 2021）與台灣牡蠣／茶葉產地標示研究給了明確答案</p><ul class="bullet-list reveal"><li>願意！但消費者買單的不是「區塊鏈」三個字</li><li>他們買的是「不會吃到黑心貨、不會買到混充茶」的安心感</li><li>前提：資訊呈現必須直覺好懂，且具備第三方公信力</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/12-taiwan-tea.jpg" alt="台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價"><div class="caption">台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">17</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 3 ・ APPLICATION AREA 02</div>
+                    <h1 class="chapter-h1 reveal">領域二<br>公平貿易與價值重分配</h1>
+                    <p class="chapter-sub reveal">不只是吃得安心，更要買得公道——讓利潤真正流回產地農民手中</p>
+                </div>
+            </div>
+        </section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 公平貿易</span><span class="chrome-num">18 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/14-coffee-roasting.jpg" alt="將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配"><div class="caption">將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配</div></div></div><div class="text-col"><div class="kicker reveal">FAIRFOOD × FAIRCHAIN</div><h2 class="slide-h2 reveal">不只賣原木<br>直接在山裡蓋精品家具廠</h2><p class="lead reveal">咖啡最賺錢的「烘焙與品牌」過去全在歐美；新模式把高附加價值直接留在產地</p><ul class="bullet-list reveal"><li>Fairfood：掃條碼看印尼椰農實收貨款，手機直接傳訊打賞小費</li><li>FairChain / Moyee Coffee：推動「原產地烘焙」，把 50% 價值留衣索比亞</li><li>每一筆交易與利潤流向全部上鏈，讓公平貿易不再只是口號</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 補充影片</span><span class="chrome-num">19 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 05 ・ FAIRFOOD TRACE</div>
+                        <h2 class="video-title">影片實例｜Fairfood 區塊鏈公平貿易溯源平台</h2>
+                        <p class="video-note">觀影重點：看消費者掃描包裝條碼後，如何直接驗證農民實收貨款</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=jtaAfIVKtL8" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="jtaAfIVKtL8" data-video-url="https://www.youtube.com/watch?v=jtaAfIVKtL8"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 批判思考</span><span class="chrome-num">20 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CRITICAL THINKING ・ CLEAN CLAIMS & FRONTIERS 2025</div><h2 class="slide-h2 reveal">小心「區塊鏈漂綠」<br>不能只有老闆自己填成績單</h2><p class="lead reveal">用了區塊鏈 ≠ 真的公平！若只有品牌端掌握數據寫入權，防偽紙依然可以印出假滿分</p><ul class="bullet-list reveal"><li>Clean Claims 與 Frontiers (2025) 警示：透明度需要獨立查核</li><li>誰有權力寫入資料？農民有沒有管道確認自己的收益？</li><li>真正的公平貿易 ＝ 區塊鏈技術 ＋ 多方參與治理</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/15-coffee-farmer.jpg" alt="唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝"><div class="caption">唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">21</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 4 ・ APPLICATION AREA 03</div>
+                    <h1 class="chapter-h1 reveal">領域三<br>農業金融、契作與資產代幣化</h1>
+                    <p class="chapter-sub reveal">從「物流記錄」跨入「金流革新」，解決農民缺錢、怕倒帳與看天吃飯</p>
+                </div>
+            </div>
+        </section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 農業金融</span><span class="chrome-num">22 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/17-wheat-harvest.jpg" alt="大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險"><div class="caption">大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險</div></div></div><div class="text-col"><div class="kicker reveal">INSTANT SETTLEMENT ・ AGRIDIGITAL</div><h2 class="slide-h2 reveal">卡車卸貨那一秒<br>貨款立刻入帳</h2><p class="lead reveal">傳統農民交貨後要等數週、怕買家倒閉；智能合約變成農產界的「第三方支付」</p><ul class="bullet-list reveal"><li>澳洲 AgriDigital ＋ Geora：貨權移轉即自動付款（DvP）</li><li>台灣陽明交大「契約生產平台」：契作條件寫進智能合約</li><li>降低雙方臨時毀約風險，緩和台灣高麗菜等作物產銷失衡</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-compare">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 普惠金融</span><span class="chrome-num">23 / 32</span></header>
+                <div class="cmp-layout">
+                    <div class="cmp-left-stack">
+                        <div class="kicker reveal">INCLUSIVE AGRI-FINANCE</div>
+                        <h2 class="slide-h2-sm reveal">幫沒銀行帳戶的小農借錢<br>百年合作社 vs. 跨國數位標會</h2>
+                        <div class="cmp-panels">
+                            <div class="cmp-box cmp-a reveal"><div class="cmp-label">傳統典範｜荷蘭合作銀行 Rabobank</div><p class="card-desc">百年農民互助會起家，靠地區合作社互信與價值鏈整合融資（台灣農業金庫仿效對象）</p></div>
+                            <div class="cmp-box cmp-b reveal"><div class="cmp-label">區塊鏈創新｜EthicHub（DeFi）</div><p class="card-desc">連結全球投資人與墨西哥無銀行帳戶咖啡小農；在地把關＋鏈上信用紀錄，還款率逾 99%</p></div>
+                        </div>
+                    </div>
+                    <div class="media-col reveal"><div class="photo-box"><img src="slides-assets/18-smallholder-farmer.jpg" alt="把小農看不見的誠實，轉化成借得到低利貸款的數位信用資產"><div class="caption">把小農看不見的誠實，轉化成借得到低利貸款的數位信用資產</div></div></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 補充影片</span><span class="chrome-num">24 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 06 ・ ETHICHUB</div>
+                        <h2 class="video-title">影片實例｜EthicHub 墨西哥恰帕斯咖啡小農故事</h2>
+                        <p class="video-note">觀影重點：看無銀行帳戶的小農如何透過區塊鏈社群擔保取得低利資金</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=ihH1vawpqCs" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="ihH1vawpqCs" data-video-url="https://www.youtube.com/watch?v=ihH1vawpqCs"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 氣候韌性</span><span class="chrome-num">25 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">ORACLES × PARAMETRIC INSURANCE</div><h2 class="slide-h2 reveal">衛星看到沒下雨<br>手機自動收到理賠金</h2><p class="lead reveal">傳統農業保險勘災慢又貴；預言機（Chainlink）就像智能合約的「氣象播報員」</p><ul class="bullet-list reveal"><li>荷蘭瓦赫寧恩大學（WUR）肯亞小農氣候韌性研究</li><li>衛星偵測連續乾旱達標 → 不必填表、不必派員勘災</li><li>智能合約自動撥款至農民手機錢包，即時買種子度過災年</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/19-drought-field.jpg" alt="極端氣候常態化下，參數型保險成為小農最快的金融防護網"><div class="caption">極端氣候常態化下，參數型保險成為小農最快的金融防護網</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 資產代幣化</span><span class="chrome-num">26 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/20-cattle-ear-tag.jpg" alt="美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產"><div class="caption">美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產</div></div></div><div class="text-col"><div class="kicker reveal">RWA & TOKENIZATION ・ CATTLEPASS</div><h2 class="slide-h2 reveal">把一頭活生生的牛<br>變成可以抵押融資的 NFT</h2><p class="lead reveal">NFT 不是炒作猴子圖片，而是「獨一無二的數位權狀」，讓動彈不得的活體資產變現金流</p><ul class="bullet-list reveal"><li>BeefChain CattlePass & 美國 Wilson Ranch 首創「牛隻追蹤 NFT」</li><li>牛還在草地吃草，牧場主就能憑數位權狀抵押週轉或預售</li><li>漁業 Fishcoin：上傳溯源數據即獲代幣獎勵，激勵真實登錄</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">27</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 5 ・ APPLICATION AREA 04 & FUTURE</div>
+                    <h1 class="chapter-h1 reveal">領域四＆未來方向<br>國際貿易與歐盟 EUDR</h1>
+                    <p class="chapter-sub reveal">區塊鏈如何從「包裝上的加分貼紙」，變成「沒帶就進不去的出口護照」</p>
+                </div>
+            </div>
+        </section>
+<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 強制法規</span><span class="chrome-num">28 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">EU DEFORESTATION REGULATION</div><div class="stat-big reveal">2026 / 12 / 30</div><h2 class="slide-h2-sm reveal">歐盟零毀林法案（EUDR）倒數啟動</h2><p class="lead reveal">咖啡、可可、牛肉、大豆、棕櫚油、橡膠、木材出口歐盟，必須交出「農地精準 GPS 座標」證明 2020 年底後零毀林</p><ul class="bullet-list reveal"><li>兩度延後並簡化後：中大型企業 2026/12/30 強制執行（小企 2027/6/30）</li><li>違規最高可罰歐盟境內年營業額 4% —— 紙本作業已徹底出局</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/22-rainforest-aerial.jpg" alt="亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形"><div class="caption">亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-video">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 補充影片</span><span class="chrome-num">29 / 32</span></header>
+                <div class="video-head-row reveal">
+                    <div>
+                        <div class="kicker">VIDEO CASE 07 ・ EUDR COMPLIANCE</div>
+                        <h2 class="video-title">影片實例｜歐盟零毀林法案（EUDR）快速解說</h2>
+                        <p class="video-note">觀影重點：看七大農林商品為何必須全面數位化地塊座標與盡職調查</p>
+                    </div>
+                    <a class="yt-ext-btn" href="https://www.youtube.com/watch?v=Ct-cX5suhvs" target="_blank" rel="noopener">在 YouTube 開啟 ↗</a>
+                </div>
+                <div class="video-stage-wrap reveal">
+                    <div class="video-theater" data-video-id="Ct-cX5suhvs" data-video-url="https://www.youtube.com/watch?v=Ct-cX5suhvs"></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 核心思辨</span><span class="chrome-num">30 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CAN BLOCKCHAIN BE FAKED?</div><h2 class="slide-h2 reveal">只附 GPS 容易作假？<br>那區塊鏈難道就不會假？</h2><p class="lead reveal">GPS 只是地址，寫在 Excel 裡容易「一屋十賣」；區塊鏈把合法產量變成有上限的數位額度</p><ul class="bullet-list reveal"><li>防洗產地：1 公頃合法園最多產 2 噸，額度扣光座標直接鎖死</li><li>坦白說：半夜實體調包麻布袋，單靠區塊鏈還是抓不到</li><li>解法靠四道團隊防線：天上衛星 ＋ 鏈上配額 ＋ 現場秤重封條 ＋ 簽章重罰</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/23-shipping-containers.jpg" alt="國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰"><div class="caption">國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+
+        <section class="slide slide-closing">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 6 ・ 台灣借鏡與行動</span><span class="chrome-num">31 / 32</span></header>
+                <div class="closing-layout">
+                    <div class="closing-left">
+                        <div class="kicker reveal">TAKEAWAY CHECKLIST</div>
+                        <h2 class="slide-h2-sm reveal">買跑車去犁田不划算<br>導入農業區塊鏈 4 問檢核表</h2>
+                        <div class="check-grid"><div class="check-item reveal"><div class="check-title">01 信任缺口</div><div class="check-desc">是否牽涉多方且互不信任？單一農場直銷不需上鏈</div></div><div class="check-item reveal"><div class="check-title">02 第一哩路</div><div class="check-desc">誰確保上鏈前數據真實？IoT、AI 還是合作社稽核？</div></div><div class="check-item reveal"><div class="check-title">03 誰出錢誰受益</div><div class="check-desc">農民能多賺、早收款或降息嗎？（賽局誘因相容）</div></div><div class="check-item reveal"><div class="check-title">04 剛性場景</div><div class="check-desc">是否對接 EUDR 合規、高價防偽或即時融資？</div></div></div>
+                        <div class="closing-quote reveal">「區塊鏈不會讓稻子長得更好吃，但它能把農民看不見的用心，變成全世界都信得過的數位信任」</div>
+                    </div>
+                    <div class="closing-right reveal"><div class="photo-box"><img src="slides-assets/24-agri-drone.jpg" alt="農業科技空拍"><div class="caption">台灣農業數位轉型的務實檢核</div></div></div>
+                </div>
+                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <section class="slide slide-final-quote">
+            <div class="fq-inner">
+                <div class="fq-top">
+                    <span>CLOSING THOUGHT</span>
+                    <span>32 / 32</span>
+                </div>
+                <div class="fq-center">
+                    <div class="fq-mark reveal"></div>
+                    <h1 class="fq-quote reveal">
+                        AI 改變生產效率<br>
+                        <span class="line-accent">區塊鏈改變生產關係</span>
+                    </h1>
+                    <div class="fq-author reveal">
+                        — 高重建 <span class="source">《區塊鏈社會學》</span>
+                    </div>
+                </div>
+                <div class="fq-bottom reveal">
+                    <span>謝謝聆聽 ・ 歡迎提問 Q&A</span>
+                    <span>區塊鏈技術應用於農業 ・ 2026</span>
+                </div>
+            </div>
+        </section>
+        </main>
+    </div>
+
+    <nav class="deck-controls" aria-label="簡報控制列">
+        <button class="ctrl-btn" id="btnPrev">← 上一頁</button>
+        <div class="ctrl-bar"><div class="ctrl-fill" id="ctrlProgress"></div></div>
+        <span id="ctrlCounter">01 / 32</span>
+        <button class="ctrl-btn" id="btnNext">下一頁 →</button>
+        <button class="ctrl-btn" id="btnFs">全螢幕</button>
+    </nav>
+
+    <script>
+
+class SlidePresentation {
+    constructor() {
+        this.slides = Array.from(document.querySelectorAll('.slide'));
+        this.currentSlide = 0;
+        this.stage = document.getElementById('deckStage');
+        this.counterEl = document.getElementById('ctrlCounter');
+        this.progressEl = document.getElementById('ctrlProgress');
+        this.wheelLock = false;
+        this.isFileProtocol = window.location.protocol === 'file:';
+        this.setupStageScale();
+        this.setupKeyboardNav();
+        this.setupTouchNav();
+        this.setupWheelNav();
+        this.setupButtons();
+        this.showSlide(0);
+    }
+
+    setupStageScale() {
+        const scale = () => {
+            const factor = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+            const x = (window.innerWidth - 1920 * factor) / 2;
+            const y = (window.innerHeight - 1080 * factor) / 2;
+            this.stage.style.transform = `translate(${x}px, ${y}px) scale(${factor})`;
+        };
+        scale();
+        window.addEventListener('resize', scale);
+    }
+
+    setupButtons() {
+        document.getElementById('btnPrev').addEventListener('click', () => this.prev());
+        document.getElementById('btnNext').addEventListener('click', () => this.next());
+        document.getElementById('btnFs').addEventListener('click', () => {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+            else document.exitFullscreen?.();
+        });
+    }
+
+    setupKeyboardNav() {
+        document.addEventListener('keydown', (e) => {
+            if (e.target.isContentEditable) return;
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.next(); }
+            else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
+            else if (e.key === 'Home') this.showSlide(0);
+            else if (e.key === 'End') this.showSlide(this.slides.length - 1);
+        });
+    }
+
+    setupWheelNav() {
+        window.addEventListener('wheel', (e) => {
+            if (this.wheelLock || Math.abs(e.deltaY) < 25) return;
+            this.wheelLock = true;
+            if (e.deltaY > 0) this.next(); else this.prev();
+            setTimeout(() => { this.wheelLock = false; }, 380);
+        }, { passive: true });
+    }
+
+    setupTouchNav() {
+        let startX = 0;
+        window.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+            const dx = e.changedTouches[0].clientX - startX;
+            if (Math.abs(dx) > 45) { if (dx < 0) this.next(); else this.prev(); }
+        }, { passive: true });
+    }
+
+    syncVideos() {
+        this.slides.forEach((slide, i) => {
+            const theater = slide.querySelector('.video-theater');
+            if (!theater) return;
+            const vid = theater.dataset.videoId;
+            const url = theater.dataset.videoUrl;
+            const active = i === this.currentSlide;
+
+            if (!active) {
+                // Stop playback when leaving the video slide
+                const existing = theater.querySelector('iframe');
+                if (existing) existing.remove();
+                return;
+            }
+
+            if (this.isFileProtocol) {
+                // Graceful poster card on file:// (avoids YouTube Error 153)
+                if (!theater.querySelector('.video-fallback')) {
+                    theater.innerHTML = `
+                        <div class="video-fallback" style="background-image:url('https://img.youtube.com/vi/${vid}/hqdefault.jpg')">
+                            <div class="video-fallback-inner">
+                                <a class="big-play-btn" href="${url}" target="_blank" rel="noopener">▶ 前往 YouTube 播放影片 ↗</a>
+                                <div class="fallback-tip">提示：點兩下資料夾中的「開啟簡報.bat」，即可在投影片內直接播放（避免 YouTube 錯誤 153）</div>
+                            </div>
+                        </div>`;
+                }
+            } else {
+                // Served via http://localhost or https:// -> live YouTube embed with strict Referer policy
+                if (!theater.querySelector('iframe')) {
+                    theater.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+                }
+            }
+        });
+    }
+
+    next() { this.showSlide(this.currentSlide + 1); }
+    prev() { this.showSlide(this.currentSlide - 1); }
+
+    showSlide(index) {
+        this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
+        this.slides.forEach((slide, i) => {
+            const active = i === this.currentSlide;
+            slide.classList.toggle('active', active);
+            slide.classList.toggle('visible', active);
+        });
+        const num = String(this.currentSlide + 1).padStart(2, '0');
+        const total = String(this.slides.length).padStart(2, '0');
+        this.counterEl.textContent = `${num} / ${total}`;
+        this.progressEl.style.width = `${((this.currentSlide + 1) / this.slides.length) * 100}%`;
+        this.syncVideos();
+    }
+}
+
+class InlineEditor {
+    constructor(storageKey) {
+        this.storageKey = storageKey;
+        this.isActive = false;
+        this.toggleBtn = document.getElementById('editToggle');
+        this.banner = document.getElementById('editBanner');
+        this.editableSelector = 'h1, h2, h3, p, li, .caption, .stat-big, .card-title, .card-desc, .check-title, .check-desc, .closing-quote, .fq-quote, .fq-author';
+        this.restoreSaved();
+        this.bindEvents();
+    }
+
+    bindEvents() {
+        const hotzone = document.querySelector('.edit-hotzone');
+        let hideTimeout = null;
+        this.toggleBtn.addEventListener('click', () => this.toggleEditMode());
+        hotzone.addEventListener('click', () => this.toggleEditMode());
+        hotzone.addEventListener('mouseenter', () => { clearTimeout(hideTimeout); this.toggleBtn.classList.add('show'); });
+        hotzone.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!this.isActive) this.toggleBtn.classList.remove('show'); }, 400); });
+        this.toggleBtn.addEventListener('mouseenter', () => clearTimeout(hideTimeout));
+        this.toggleBtn.addEventListener('mouseleave', () => { hideTimeout = setTimeout(() => { if (!this.isActive) this.toggleBtn.classList.remove('show'); }, 400); });
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'e' || e.key === 'E') && !e.target.isContentEditable) this.toggleEditMode();
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && this.isActive) { e.preventDefault(); this.saveToStorage(); this.downloadHtml(); }
+        });
+        document.getElementById('btnSaveHtml')?.addEventListener('click', () => { this.saveToStorage(); this.downloadHtml(); });
+    }
+
+    toggleEditMode() {
+        this.isActive = !this.isActive;
+        this.toggleBtn.classList.toggle('active', this.isActive);
+        this.toggleBtn.classList.toggle('show', this.isActive);
+        this.banner.classList.toggle('show', this.isActive);
+        document.querySelectorAll(this.editableSelector).forEach((el) => {
+            el.contentEditable = this.isActive ? 'true' : 'false';
+            if (this.isActive) el.addEventListener('input', () => this.saveToStorage());
+        });
+        if (!this.isActive) this.saveToStorage();
+    }
+
+    saveToStorage() {
+        const data = {};
+        document.querySelectorAll(this.editableSelector).forEach((el, idx) => { data[idx] = el.innerHTML; });
+        try { localStorage.setItem(this.storageKey, JSON.stringify(data)); } catch (_) {}
+    }
+
+    restoreSaved() {
+        try {
+            const raw = localStorage.getItem(this.storageKey);
+            if (!raw) return;
+            const data = JSON.parse(raw);
+            document.querySelectorAll(this.editableSelector).forEach((el, idx) => { if (data[idx] !== undefined) el.innerHTML = data[idx]; });
+        } catch (_) {}
+    }
+
+    downloadHtml() {
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+        const blob = new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = document.title + '.html';
+        a.click();
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    new SlidePresentation();
+    new InlineEditor('agri-blockchain-style-c-v3');
+});
+
+    </script>
+</body>
+</html>

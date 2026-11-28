@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>小農任務端｜一杯咖啡的跨國生存戰</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root {
+    --paper: #F6F2EA;
+    --card: #FFFFFF;
+    --ink: #171A16;
+    --muted: #585F54;
+    --leaf: #1F5132;
+    --leaf-light: #E7F0EA;
+    --amber: #C66A15;
+    --amber-light: #FBF0E4;
+    --trad: #7C4D2B;
+    --line: rgba(23, 26, 22, 0.12);
+    --font-sans: 'Noto Sans TC', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+}
+.phone-wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 16px 16px 48px 16px;
+}
+
+/* Sticky Status Header (NO GROUP SHOWN!) */
+.wallet-bar {
+    background: var(--leaf);
+    color: #fff;
+    border-radius: 20px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 24px rgba(31,81,50,0.18);
+}
+.farmer-id {
+    font-size: 18px;
+    font-weight: 900;
+}
+.farmer-sub {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 2px;
+}
+.cash-badge {
+    background: rgba(255,255,255,0.16);
+    padding: 8px 14px;
+    border-radius: 14px;
+    text-align: right;
+}
+.cash-label { font-size: 11px; opacity: 0.85; }
+.cash-val {
+    font-family: var(--font-mono);
+    font-size: 24px;
+    font-weight: 700;
+    color: #F0B45A;
+}
+
+.card {
+    background: var(--card);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    padding: 24px 20px;
+    box-shadow: 0 10px 28px rgba(23,26,22,0.06);
+    margin-bottom: 16px;
+}
+.tag {
+    display: inline-block;
+    background: var(--leaf-light);
+    color: var(--leaf);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+}
+h1, h2 { margin: 0 0 12px 0; font-weight: 900; line-height: 1.3; }
+h1 { font-size: 26px; }
+h2 { font-size: 23px; }
+p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); }
+
+/* Form Inputs */
+.field { margin-bottom: 16px; }
+.field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--ink);
+}
+.field input {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(23,26,22,0.22);
+    font-size: 17px;
+    font-family: var(--font-sans);
+    background: #FAF8F4;
+}
+.field input:focus { outline: none; border-color: var(--leaf); background: #fff; }
+
+/* Choice Buttons */
+.choice-btn {
+    width: 100%;
+    text-align: left;
+    background: #FAF8F4;
+    border: 2px solid rgba(23,26,22,0.16);
+    border-radius: 18px;
+    padding: 18px 18px;
+    margin-bottom: 12px;
+    font-family: var(--font-sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    display: block;
+}
+.choice-btn:hover, .choice-btn:active {
+    border-color: var(--leaf);
+    background: var(--leaf-light);
+}
+.primary-btn {
+    width: 100%;
+    background: var(--leaf);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 16px;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+.notice-box {
+    background: var(--amber-light);
+    border-left: 4px solid var(--amber);
+    padding: 14px 16px;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #7C420B;
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+.outcome-box {
+    background: var(--leaf-light);
+    border: 1.5px solid var(--leaf);
+    border-radius: 16px;
+    padding: 18px;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.6;
+    color: var(--ink);
+    margin-top: 12px;
+}
+.wait-pill {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 12px;
+    background: var(--paper);
+    border-radius: 12px;
+}
+
+.reveal-banner {
+    border-radius: 20px;
+    padding: 22px 20px;
+    color: #fff;
+    margin-bottom: 16px;
+}
+.reveal-banner.trad { background: linear-gradient(135deg, #7C4D2B, #54321A); }
+.reveal-banner.chain { background: linear-gradient(135deg, #1F5132, #12331E); }
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.history-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 15px;
+    line-height: 1.55;
+}
+.history-list li:last-child { border-bottom: none; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<div class="phone-wrap">
+    <!-- Top Wallet Bar (Shown after joining — ZERO mention of group!) -->
+    <div id="walletBar" class="wallet-bar hidden">
+        <div>
+            <div class="farmer-id" id="anonNameDisplay">🌱 咖啡小農</div>
+            <div class="farmer-sub">跨國咖啡產銷任務進行中</div>
+        </div>
+        <div class="cash-badge">
+            <div class="cash-label">目前資金</div>
+            <div class="cash-val" id="cashDisplay">$10,000</div>
+        </div>
+    </div>
+
+    <!-- JOIN SCREEN -->
+    <section id="screenJoin" class="card">
+        <span class="tag">COFFEE SURVIVAL MISSION</span>
+        <h1>🌱 一杯咖啡的跨國生存戰</h1>
+        <p>你將扮演一位擁有 <strong>$10,000</strong> 起始本金的咖啡小農，經歷春耕、氣候考驗、秋收交貨與歐盟海關審查。</p>
+
+        <div class="field">
+            <label for="inpRoom">4 位數房間代碼</label>
+            <input type="text" id="inpRoom" inputmode="numeric" maxlength="4" placeholder="請輸入投影幕上的 4 碼房號">
+        </div>
+        <div class="field">
+            <label for="inpSid">學號</label>
+            <input type="text" id="inpSid" placeholder="請輸入學號（例：A1120101）">
+        </div>
+
+        <button class="primary-btn" id="btnJoin">領取小農身分入場 →</button>
+        <div id="joinStatus" style="margin-top:12px; text-align:center; font-size:14px; color:var(--muted);"></div>
+    </section>
+
+    <!-- WAITING IN LOBBY -->
+    <section id="screenLobbyWait" class="card hidden" style="text-align:center; padding:40px 24px;">
+        <div style="font-size:52px; margin-bottom:12px;">☕</div>
+        <h2 id="welcomeAnonTitle">入場成功！</h2>
+        <p>你的投影幕匿名代號已配發完成。請看著前方大螢幕，等待老師宣布開始第 1 回合！</p>
+        <div class="wait-pill">🟢 已連線至教室控台，等待任務派發中...</div>
+    </section>
+
+    <!-- ACTIVE ROUND (1..4) -->
+    <section id="screenRound" class="card hidden">
+        <span class="tag" id="stuRoundTag">ROUND 01 / 04</span>
+        <h2 id="stuRoundTitle">回合標題</h2>
+        <p id="stuRoundDesc">回合說明</p>
+
+        <div id="stuSpecialNotice" class="notice-box hidden"></div>
+
+        <div id="stuChoicesWrap"></div>
+
+        <div id="stuOutcomeWrap" class="hidden">
+            <div class="outcome-box" id="stuOutcomeText"></div>
+            <div class="wait-pill">⏳ 本關決策已記錄，請等待老師進入下一關...</div>
+        </div>
+    </section>
+
+    <!-- GRAND REVEAL (STEP 5) -->
+    <section id="screenReveal" class="hidden">
+        <div id="revealBanner" class="reveal-banner">
+            <div style="font-family:var(--font-mono); font-size:13px; opacity:0.85; margin-bottom:4px;">SECRET SYSTEM REVEALED ・ 系統真相揭曉</div>
+            <h2 id="revealGroupName" style="color:#fff; margin-bottom:8px;">你剛才身處的體系</h2>
+            <p id="revealGroupExplain" style="color:rgba(255,255,255,0.9); margin:0; font-size:15px;"></p>
+        </div>
+
+        <div class="card">
+            <h2>📊 你的最終生存成績單</h2>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin:16px 0; text-align:center;">
+                <div style="background:var(--paper); padding:12px 8px; border-radius:14px;">
+                    <div style="font-size:12px; color:var(--muted);">你的最終資產</div>
+                    <div id="revMyCash" style="font-family:var(--font-mono); font-size:20px; font-weight:700; color:var(--ink);">$0</div>
+                </div>
+                <div style="background:#F5EBE4; padding:12px 8px; border-radius:14px;">
+                    <div style="font-size:12px; color:var(--trad);">傳統組平均</div>
+                    <div id="revTradAvg" style="font-family:var(--font-mono); font-size:20px; font-weight:700; color:var(--trad);">$0</div>
+                </div>
+                <div style="background:var(--leaf-light); padding:12px 8px; border-radius:14px;">
+                    <div style="font-size:12px; color:var(--leaf);">區塊鏈組平均</div>
+                    <div id="revChainAvg" style="font-family:var(--font-mono); font-size:20px; font-weight:700; color:var(--leaf);">$0</div>
+                </div>
+            </div>
+
+            <h3 style="font-size:17px; margin:18px 0 8px 0;">📜 你的四季產銷大事記</h3>
+            <ul class="history-list" id="revHistoryList"></ul>
+        </div>
+    </section>
+</div>
+
+<script>
+const STU_TOKEN_KEY = 'agri_coffee_stu_token_v1';
+
+class StudentClient {
+    constructor() {
+        const params = new URLSearchParams(window.location.search);
+        const roomFromUrl = params.get('room') || '';
+        if (roomFromUrl) document.getElementById('inpRoom').value = roomFromUrl;
+
+        this.saved = this.loadSaved();
+        if (this.saved.sid) document.getElementById('inpSid').value = this.saved.sid;
+        if (!roomFromUrl && this.saved.room) document.getElementById('inpRoom').value = this.saved.room;
+
+        this.token = this.saved.token || ('stu_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36));
+        this.conn = null;
+        this.bc = null;
+        this.latestState = null;
+
+        document.getElementById('btnJoin').addEventListener('click', () => this.joinRoom());
+    }
+
+    loadSaved() {
+        try { return JSON.parse(localStorage.getItem(STU_TOKEN_KEY) || '{}'); } catch (_) { return {}; }
+    }
+
+    saveLocal(room, sid) {
+        try {
+            localStorage.setItem(STU_TOKEN_KEY, JSON.stringify({ token: this.token, room, sid }));
+        } catch (_) {}
+    }
+
+    joinRoom() {
+        const room = document.getElementById('inpRoom').value.trim();
+        const sid = document.getElementById('inpSid').value.trim();
+        const statusEl = document.getElementById('joinStatus');
+
+        if (!/^\d{4}$/.test(room)) {
+            statusEl.textContent = '⚠️ 請輸入正確的 4 位數房間代碼！';
+            return;
+        }
+        if (!sid) {
+            statusEl.textContent = '⚠️ 請輸入學號！';
+            return;
+        }
+
+        this.room = room;
+        this.sid = sid;
+        this.saveLocal(room, sid);
+        statusEl.textContent = '正在連線至教室控台...';
+
+        // 1) Local BroadcastChannel
+        this.bc = new BroadcastChannel('agri_coffee_local_' + room);
+        this.bc.onmessage = (ev) => {
+            const msg = ev.data;
+            if (!msg) return;
+            if (msg.targetToken && msg.targetToken !== this.token) return;
+            if (msg.type === 'STATE_SYNC') this.applyServerState(msg);
+        };
+        this.bc.postMessage({ type: 'JOIN', token: this.token, studentId: sid });
+
+        // 2) PeerJS WebRTC (works across 4G/5G phones -> teacher laptop!)
+        if (window.Peer) {
+            if (this.peer) { try { this.peer.destroy(); } catch (_) {} }
+            this.peer = new Peer();
+            this.peer.on('open', () => {
+                const conn = this.peer.connect(`agri-coffee-2026-${room}`, { reliable: true });
+                this.conn = conn;
+                conn.on('open', () => {
+                    conn.send({ type: 'JOIN', token: this.token, studentId: sid });
+                });
+                conn.on('data', (msg) => {
+                    if (msg && msg.type === 'STATE_SYNC') this.applyServerState(msg);
+                });
+                conn.on('error', () => {
+                    if (!this.latestState) statusEl.textContent = '⚠️ 連線異常，請確認房號是否正確';
+                });
+            });
+        }
+    }
+
+    sendAnswer(round, choice) {
+        const payload = { type: 'SUBMIT_ANSWER', token: this.token, round, choice };
+        if (this.bc) this.bc.postMessage(payload);
+        if (this.conn && this.conn.open) {
+            try { this.conn.send(payload); } catch (_) {}
+        }
+    }
+
+    applyServerState(st) {
+        this.latestState = st;
+        document.getElementById('screenJoin').classList.add('hidden');
+        document.getElementById('walletBar').classList.remove('hidden');
+        document.getElementById('anonNameDisplay').textContent = `🌱 ${st.anonName}`;
+        document.getElementById('cashDisplay').textContent = `$${st.cash.toLocaleString()}`;
+
+        const step = st.step;
+        document.getElementById('screenLobbyWait').classList.toggle('hidden', step !== 0);
+        document.getElementById('screenRound').classList.toggle('hidden', !(step >= 1 && step <= 4));
+        document.getElementById('screenReveal').classList.toggle('hidden', step !== 5);
+
+        if (step === 0) {
+            document.getElementById('welcomeAnonTitle').textContent = `歡迎入場，${st.anonName}！`;
+            return;
+        }
+
+        if (step >= 1 && step <= 4) {
+            this.renderRound(step, st);
+            return;
+        }
+
+        if (step === 5 && st.reveal) {
+            this.renderReveal(st);
+        }
+    }
+
+    renderRound(round, st) {
+        const tagEl = document.getElementById('stuRoundTag');
+        const titleEl = document.getElementById('stuRoundTitle');
+        const descEl = document.getElementById('stuRoundDesc');
+        const noticeEl = document.getElementById('stuSpecialNotice');
+        const choicesWrap = document.getElementById('stuChoicesWrap');
+        const outcomeWrap = document.getElementById('stuOutcomeWrap');
+        const outcomeText = document.getElementById('stuOutcomeText');
+
+        noticeEl.classList.add('hidden');
+        let options = [];
+
+        if (round === 1) {
+            tagEl.textContent = 'ROUND 01 / 04 ・ 春耕籌資';
+            titleEl.textContent = '購買優質抗病咖啡苗與有機肥（需 $5,000）';
+            descEl.textContent = '投入 $5,000 可讓秋收基礎營收達 $18,000；不買肥料僅能收成 $9,500。以下是系統對你的農貸審核結果：';
+            noticeEl.textContent = st.r1Prompt.notice;
+            noticeEl.classList.remove('hidden');
+            options = [
+                { val: 'invest', label: `🅰️ ${st.r1Prompt.optA}` },
+                { val: 'conservative', label: `🅱️ ${st.r1Prompt.optB}` }
+            ];
+        } else if (round === 2) {
+            tagEl.textContent = 'ROUND 02 / 04 ・ 氣候風險考驗';
+            titleEl.textContent = '夏季異常高溫預警：要買旱災農業保險嗎？';
+            descEl.textContent = '保費 $1,000。若遇嚴重乾旱急需 $4,000 買水灌溉，否則收成將折損近半！請做出你的決定：';
+            options = [
+                { val: 'buy_ins', label: '🅰️ 花 $1,000 投保旱災農業保險（分散極端氣候風險）' },
+                { val: 'skip_ins', label: '🅱️ 省下 $1,000 不投保（賭今年夏天會正常下雨）' }
+            ];
+        } else if (round === 3) {
+            tagEl.textContent = 'ROUND 03 / 04 ・ 秋收交貨與私訊誘惑';
+            titleEl.textContent = '神秘出口商私訊：借我你的合法農地 GPS 座標！';
+            descEl.textContent = '你的合法咖啡園收成了 2 噸豆子。這時出口商私下問你：「把你的合法 GPS 座標借我貼在另外 10 噸便宜豆上，我塞 $3,000 現金紅包給你！」';
+            options = [
+                { val: 'honest', label: '🅰️ 嚴詞拒絕！只誠實申報自己種的 2 噸咖啡豆' },
+                { val: 'bribe', label: '🅱️ 偷偷答應，收下 $3,000 紅包出借 GPS 座標' }
+            ];
+        } else if (round === 4) {
+            tagEl.textContent = 'ROUND 04 / 04 ・ 裝櫃出口歐盟前夕';
+            titleEl.textContent = '最後一哩路防線：要加裝防拆封條與連線秤重嗎？';
+            descEl.textContent = '咖啡豆即將運往歐盟接受 EUDR 零毀林審查！傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」，你要自費 $600 升級防護嗎？';
+            options = [
+                { val: 'add_iot', label: '🅰️ 花 $600 加裝「現場連線電子秤紀錄＋防拆封條」' },
+                { val: 'no_iot', label: '🅱️ 省下 $600，貼一般標籤直接出貨' }
+            ];
+        }
+
+        const myAns = st.answers[round];
+        if (myAns) {
+            choicesWrap.classList.add('hidden');
+            outcomeWrap.classList.remove('hidden');
+            outcomeText.textContent = st.logs[round] || '已送出選擇！';
+        } else {
+            outcomeWrap.classList.add('hidden');
+            choicesWrap.classList.remove('hidden');
+            choicesWrap.innerHTML = options.map(o =>
+                `<button type="button" class="choice-btn" data-val="${o.val}">${o.label}</button>`
+            ).join('');
+            choicesWrap.querySelectorAll('.choice-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    this.sendAnswer(round, btn.dataset.val);
+                });
+            });
+        }
+    }
+
+    renderReveal(st) {
+        const isChain = st.reveal.myGroup === 'chain';
+        const banner = document.getElementById('revealBanner');
+        banner.className = 'reveal-banner ' + (isChain ? 'chain' : 'trad');
+
+        document.getElementById('revealGroupName').textContent = isChain
+            ? '🟩 你剛才身處：區塊鏈農業體系組'
+            : '🟫 你剛才身處：傳統農業體系組（無區塊鏈）';
+
+        document.getElementById('revealGroupExplain').textContent = isChain
+            ? '你享有鏈上信用低利融資、衛星預言機 3 秒自動理賠、交貨瞬間結算，以及 2 噸數位額度保護！'
+            : '你經歷了無信用紀錄高利貸、傳統勘災等 90 天、60 天期票跳票風險，甚至因他人偷改 Excel 而遭海關連坐處罰！';
+
+        document.getElementById('revMyCash').textContent = `$${st.cash.toLocaleString()}`;
+        document.getElementById('revTradAvg').textContent = `$${st.reveal.tradAvg.toLocaleString()}`;
+        document.getElementById('revChainAvg').textContent = `$${st.reveal.chainAvg.toLocaleString()}`;
+
+        const list = document.getElementById('revHistoryList');
+        list.innerHTML = [1, 2, 3, 4].map(r =>
+            `<li><strong>第 ${r} 關</strong>：${st.logs[r] || '未參與本關'}</li>`
+        ).join('');
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => new StudentClient());
+</script>
+</body>
+</html>
