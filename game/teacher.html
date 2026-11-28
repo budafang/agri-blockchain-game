@@ -6,8 +6,7 @@
 <title>教師控台｜一杯咖啡的跨國生存戰</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root {
@@ -27,15 +26,8 @@
     --font-mono: 'DM Mono', monospace;
 }
 * { box-sizing: border-box; }
-body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    min-height: 100vh;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); min-height: 100vh; }
 
-/* Header */
 .topbar {
     background: var(--leaf);
     color: #fff;
@@ -47,31 +39,11 @@ body {
     gap: 16px;
     box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 }
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-}
-.brand-badge {
-    background: #F0B45A;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-weight: 700;
-    font-size: 13px;
-    padding: 5px 12px;
-    border-radius: 999px;
-}
-.brand h1 {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 900;
-}
-.top-actions {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
-}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-badge { background: #F0B45A; color: var(--ink); font-family: var(--font-mono); font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 999px; }
+.brand h1 { margin: 0; font-size: 24px; font-weight: 900; }
+.top-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
 .btn {
     border: none;
     border-radius: 999px;
@@ -80,13 +52,13 @@ body {
     font-size: 15px;
     font-weight: 700;
     cursor: pointer;
-    transition: transform 0.15s ease, opacity 0.15s ease, background 0.2s ease;
+    transition: transform 0.15s ease, opacity 0.15s ease;
     display: inline-flex;
     align-items: center;
     gap: 8px;
 }
 .btn:hover { transform: translateY(-1px); }
-.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn:disabled { opacity: 0.5; cursor: wait; transform: none; }
 .btn-gold { background: #F0B45A; color: var(--ink); }
 .btn-white { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
 .btn-primary { background: var(--leaf); color: #fff; font-size: 18px; padding: 14px 28px; }
@@ -94,313 +66,64 @@ body {
 .btn-outline { background: #fff; color: var(--ink); border: 1.5px solid var(--line); }
 .btn-danger { background: #FEE2E2; color: var(--danger); }
 
-.container {
-    max-width: 1440px;
-    margin: 0 auto;
-    padding: 28px 32px 60px 32px;
-}
+.container { max-width: 1440px; margin: 0 auto; padding: 28px 32px 60px 32px; }
 
-/* Stepper */
-.stepper {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 10px;
-    margin-bottom: 26px;
-}
+.stepper { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-bottom: 26px; }
 .step-pill {
-    background: #EAE5DA;
-    color: var(--muted);
-    padding: 12px 14px;
-    border-radius: 14px;
-    font-size: 14px;
-    font-weight: 700;
-    text-align: center;
-    border: 2px solid transparent;
+    background: #EAE5DA; color: var(--muted); padding: 12px 14px; border-radius: 14px;
+    font-size: 14px; font-weight: 700; text-align: center; border: 2px solid transparent;
 }
-.step-pill.active {
-    background: var(--card);
-    color: var(--leaf);
-    border-color: var(--leaf);
-    box-shadow: 0 6px 18px rgba(31,81,50,0.12);
-}
-.step-pill.done {
-    background: var(--leaf-light);
-    color: var(--leaf);
-}
+.step-pill.active { background: var(--card); color: var(--leaf); border-color: var(--leaf); box-shadow: 0 6px 18px rgba(31,81,50,0.12); }
+.step-pill.done { background: var(--leaf-light); color: var(--leaf); }
 
-/* Lobby Layout */
-.lobby-grid {
-    display: grid;
-    grid-template-columns: 420px 1fr;
-    gap: 28px;
-    align-items: stretch;
-}
-.card {
-    background: var(--card);
-    border-radius: 24px;
-    border: 1px solid var(--line);
-    padding: 28px;
-    box-shadow: 0 12px 32px rgba(23,26,22,0.05);
-}
-.qr-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-}
-.room-label {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    color: var(--muted);
-    letter-spacing: 0.1em;
-}
-.room-code {
-    font-family: var(--font-mono);
-    font-size: 56px;
-    font-weight: 700;
-    color: var(--leaf);
-    letter-spacing: 0.08em;
-    margin: 4px 0 16px 0;
-}
-#qrcode {
-    background: #fff;
-    padding: 16px;
-    border-radius: 18px;
-    border: 2px solid var(--line);
-    margin-bottom: 16px;
-}
-.url-box {
-    width: 100%;
-    font-size: 13px;
-    color: var(--muted);
-    background: var(--paper);
-    padding: 10px 12px;
-    border-radius: 10px;
-    word-break: break-all;
-    margin-bottom: 12px;
-}
-.conn-status {
-    font-size: 14px;
-    font-weight: 700;
-    padding: 6px 14px;
-    border-radius: 999px;
-    background: var(--leaf-light);
-    color: var(--leaf);
-}
-.conn-status.warn { background: var(--amber-light); color: var(--amber); }
+.lobby-grid { display: grid; grid-template-columns: 420px 1fr; gap: 28px; align-items: stretch; }
+.card { background: var(--card); border-radius: 24px; border: 1px solid var(--line); padding: 28px; box-shadow: 0 12px 32px rgba(23,26,22,0.05); }
+.qr-card { display: flex; flex-direction: column; align-items: center; text-align: center; justify-content: center; }
+.room-label { font-family: var(--font-mono); font-size: 14px; color: var(--muted); letter-spacing: 0.1em; }
+.room-code { font-family: var(--font-mono); font-size: 58px; font-weight: 700; color: var(--leaf); letter-spacing: 0.08em; margin: 4px 0 16px 0; }
+#qrcode { background: #fff; padding: 16px; border-radius: 18px; border: 2px solid var(--line); margin-bottom: 16px; }
+.url-box { width: 100%; font-size: 13px; color: var(--muted); background: var(--paper); padding: 10px 12px; border-radius: 10px; word-break: break-all; margin-bottom: 12px; }
+.conn-status { font-size: 14px; font-weight: 700; padding: 6px 14px; border-radius: 999px; background: var(--leaf-light); color: var(--leaf); }
 
-/* Roster Grid (Anonymous!) */
-.roster-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 18px;
-}
-.roster-count {
-    font-size: 36px;
-    font-weight: 900;
-    color: var(--leaf);
-}
-.farmer-chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    max-height: 360px;
-    overflow-y: auto;
-    padding: 4px;
-}
-.farmer-chip {
-    background: var(--paper);
-    border: 1.5px solid var(--line);
-    padding: 8px 16px;
-    border-radius: 999px;
-    font-size: 15px;
-    font-weight: 700;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-}
-.farmer-chip.answered {
-    background: var(--leaf-light);
-    border-color: var(--leaf);
-    color: var(--leaf);
-}
-
-/* Round Stage */
 .round-banner {
     background: linear-gradient(135deg, #1F5132 0%, #153923 100%);
-    color: #fff;
-    border-radius: 24px;
-    padding: 32px 36px;
-    margin-bottom: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 28px;
+    color: #fff; border-radius: 24px; padding: 32px 36px; margin-bottom: 24px;
+    display: flex; justify-content: space-between; align-items: center; gap: 28px;
 }
-.round-tag {
-    display: inline-block;
-    background: rgba(240,180,90,0.22);
-    color: #F0B45A;
-    font-family: var(--font-mono);
-    font-size: 15px;
-    font-weight: 700;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-}
-.round-banner h2 {
-    margin: 0 0 10px 0;
-    font-size: 36px;
-    font-weight: 900;
-}
-.round-banner p {
-    margin: 0;
-    font-size: 20px;
-    color: rgba(255,255,255,0.88);
-    line-height: 1.5;
-    max-width: 900px;
-}
-.progress-ring-box {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.2);
-    border-radius: 20px;
-    padding: 20px 28px;
-    text-align: center;
-    min-width: 210px;
-}
-.progress-big {
-    font-family: var(--font-mono);
-    font-size: 46px;
-    font-weight: 700;
-    color: #F0B45A;
-}
+.round-tag { display: inline-block; background: rgba(240,180,90,0.22); color: #F0B45A; font-family: var(--font-mono); font-size: 15px; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 10px; }
+.round-banner h2 { margin: 0 0 10px 0; font-size: 36px; font-weight: 900; }
+.round-banner p { margin: 0; font-size: 20px; color: rgba(255,255,255,0.88); line-height: 1.5; max-width: 900px; }
+.progress-ring-box { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 20px; padding: 20px 28px; text-align: center; min-width: 210px; }
+.progress-big { font-family: var(--font-mono); font-size: 46px; font-weight: 700; color: #F0B45A; }
 
-/* Blind Notice */
-.blind-banner {
-    background: var(--amber-light);
-    border: 1.5px dashed var(--amber);
-    color: #7C420B;
-    padding: 14px 22px;
-    border-radius: 16px;
-    font-size: 16px;
-    font-weight: 700;
-    margin-bottom: 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-/* Final Reveal Split Dashboard */
-.reveal-hero {
-    background: linear-gradient(135deg, #163B24 0%, #1F5132 60%, #122E1C 100%);
-    color: #fff;
-    border-radius: 24px;
-    padding: 28px 36px;
-    margin-bottom: 24px;
-    text-align: center;
-}
-.reveal-hero h2 {
-    margin: 0 0 8px 0;
-    font-size: 38px;
-    font-weight: 900;
-}
-.reveal-hero .quote {
-    color: #F0B45A;
-    font-size: 24px;
-    font-weight: 700;
-}
-.vs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
-    margin-bottom: 24px;
-}
-.group-panel {
-    border-radius: 24px;
-    padding: 30px;
-    border: 2px solid var(--line);
-}
-.panel-trad {
-    background: var(--trad-bg);
-    border-color: rgba(124, 77, 43, 0.35);
-}
-.panel-chain {
-    background: var(--leaf-light);
-    border-color: rgba(31, 81, 50, 0.4);
-}
-.group-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
-    padding-bottom: 14px;
-    border-bottom: 2px solid rgba(0,0,0,0.08);
-}
-.group-title {
-    font-size: 28px;
-    font-weight: 900;
-}
+.reveal-hero { background: linear-gradient(135deg, #163B24 0%, #1F5132 60%, #122E1C 100%); color: #fff; border-radius: 24px; padding: 28px 36px; margin-bottom: 24px; text-align: center; }
+.reveal-hero h2 { margin: 0 0 8px 0; font-size: 38px; font-weight: 900; }
+.reveal-hero .quote { color: #F0B45A; font-size: 24px; font-weight: 700; }
+.vs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 24px; }
+.group-panel { border-radius: 24px; padding: 30px; border: 2px solid var(--line); }
+.panel-trad { background: var(--trad-bg); border-color: rgba(124, 77, 43, 0.35); }
+.panel-chain { background: var(--leaf-light); border-color: rgba(31, 81, 50, 0.4); }
+.group-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid rgba(0,0,0,0.08); }
+.group-title { font-size: 28px; font-weight: 900; }
 .panel-trad .group-title { color: var(--trad); }
 .panel-chain .group-title { color: var(--leaf); }
+.farmer-chip { background: #fff; border: 1.5px solid var(--line); padding: 6px 16px; border-radius: 999px; font-size: 15px; font-weight: 700; }
 
-.stat-cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 20px;
-}
-.mini-stat {
-    background: #fff;
-    border-radius: 16px;
-    padding: 18px 20px;
-    box-shadow: 0 6px 16px rgba(0,0,0,0.04);
-}
-.mini-stat .label {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 6px;
-}
-.mini-stat .val {
-    font-family: var(--font-mono);
-    font-size: 36px;
-    font-weight: 700;
-}
+.stat-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+.mini-stat { background: #fff; border-radius: 16px; padding: 18px 20px; box-shadow: 0 6px 16px rgba(0,0,0,0.04); }
+.mini-stat .label { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+.mini-stat .val { font-family: var(--font-mono); font-size: 36px; font-weight: 700; }
 .val.neg { color: var(--danger); }
 .val.pos { color: var(--leaf); }
 
-.pain-log {
-    background: rgba(255,255,255,0.75);
-    border-radius: 14px;
-    padding: 16px 20px;
-    font-size: 16px;
-    line-height: 1.65;
-}
+.pain-log { background: rgba(255,255,255,0.75); border-radius: 14px; padding: 16px 20px; font-size: 16px; line-height: 1.65; }
 .pain-log li { margin-bottom: 6px; font-weight: 500; }
 
-.gigo-callout {
-    background: #FFFBEB;
-    border: 2px solid #F59E0B;
-    border-radius: 20px;
-    padding: 20px 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 24px;
-    margin-bottom: 24px;
-}
+.gigo-callout { background: #FFFBEB; border: 2px solid #F59E0B; border-radius: 20px; padding: 20px 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 24px; }
 .gigo-callout h3 { margin: 0 0 6px 0; font-size: 22px; color: #92400E; }
 .gigo-callout p { margin: 0; font-size: 17px; color: #78350F; }
 
-.control-footer {
-    margin-top: 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 16px;
-}
+.control-footer { margin-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -409,17 +132,16 @@ body {
 <header class="topbar">
     <div class="brand">
         <span class="brand-badge">TEACHER CONSOLE</span>
-        <h1>一杯咖啡的跨國生存戰｜全班匿名實測控台</h1>
+        <h1>一杯咖啡的跨國生存戰｜產銷儀表板</h1>
     </div>
     <div class="top-actions">
-        <button class="btn btn-white" id="btnAddBots" title="上課前可先按此鍵模擬 20 位學生跑完流程">🧪 加入 20 位模擬學生</button>
+        <button class="btn btn-white" id="btnAddBots">🧪 加入 20 位模擬學生</button>
         <button class="btn btn-gold" id="btnExportCsv">📥 匯出全班評分表 (CSV)</button>
         <button class="btn btn-danger" id="btnReset">🔄 開新局重置</button>
     </div>
 </header>
 
 <main class="container">
-    <!-- Stepper -->
     <div class="stepper" id="stepper">
         <div class="step-pill active" data-step="0">0. 掃碼入場</div>
         <div class="step-pill" data-step="1">1. 春耕籌資</div>
@@ -429,54 +151,54 @@ body {
         <div class="step-pill" data-step="5">5. 最終結算</div>
     </div>
 
-    <!-- STAGE 0: LOBBY -->
+    <!-- STAGE 0: CLEAN DASHBOARD LOBBY (ZERO GROUP SPOILERS) -->
     <section id="viewLobby" class="lobby-grid">
         <div class="card qr-card">
             <div class="room-label">ROOM CODE 房間代碼</div>
             <div class="room-code" id="roomCodeDisplay">----</div>
             <div id="qrcode"></div>
             <div class="url-box" id="joinUrlDisplay">正在產生連線網址...</div>
-            <div class="conn-status" id="peerStatus">🟢 即時連線伺服器準備中...</div>
+            <div class="conn-status" id="peerStatus">🟢 雲端教室連線中...</div>
         </div>
 
         <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
             <div>
-                <h2 style="margin:0 0 8px 0; font-size:30px;">☕ 跨國咖啡產銷任務｜連線儀表板</h2>
-                <p style="margin:0 0 28px 0; color:var(--muted); font-size:17px;">請掃描左側 QR Code，輸入房號與學號即可領取創業本金入場</p>
+                <h2 style="margin:0 0 8px 0; font-size:32px;">☕ 跨國咖啡產銷任務｜連線儀表板</h2>
+                <p style="margin:0 0 32px 0; color:var(--muted); font-size:18px;">請掃描左側 QR Code，輸入房號與學號即可領取創業本金入場</p>
 
-                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px;">
-                    <div style="background:var(--leaf-light); border-radius:20px; padding:28px 24px; text-align:center; border:2px solid rgba(31,81,50,0.2);">
-                        <div style="font-size:16px; font-weight:700; color:var(--leaf); margin-bottom:8px;">目前登入人數</div>
-                        <div id="lobbyCount" style="font-family:var(--font-mono); font-size:72px; font-weight:700; color:var(--leaf); line-height:1;">0</div>
-                        <div style="font-size:14px; color:var(--muted); margin-top:8px;">位小農已就緒</div>
+                <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:20px; margin-bottom:24px;">
+                    <div style="background:var(--leaf-light); border-radius:22px; padding:34px 24px; text-align:center; border:2px solid rgba(31,81,50,0.22);">
+                        <div style="font-size:17px; font-weight:700; color:var(--leaf); margin-bottom:10px;">目前登入人數</div>
+                        <div id="lobbyCount" style="font-family:var(--font-mono); font-size:80px; font-weight:700; color:var(--leaf); line-height:1;">0</div>
+                        <div style="font-size:15px; color:var(--muted); margin-top:10px;">位小農在線</div>
                     </div>
-                    <div style="background:var(--paper); border-radius:20px; padding:28px 24px; text-align:center; border:1.5px solid var(--line);">
-                        <div style="font-size:16px; font-weight:700; color:var(--muted); margin-bottom:8px;">每位起始本金</div>
-                        <div style="font-family:var(--font-mono); font-size:52px; font-weight:700; color:var(--ink); line-height:1.25;">$10,000</div>
-                        <div style="font-size:14px; color:var(--muted); margin-top:8px;">獨立經營自負盈虧</div>
+                    <div style="background:var(--paper); border-radius:22px; padding:34px 24px; text-align:center; border:1.5px solid var(--line);">
+                        <div style="font-size:17px; font-weight:700; color:var(--muted); margin-bottom:10px;">起始創業本金</div>
+                        <div style="font-family:var(--font-mono); font-size:54px; font-weight:700; color:var(--ink); line-height:1.25;">$10,000</div>
+                        <div style="font-size:15px; color:var(--muted); margin-top:10px;">獨立經營自負盈虧</div>
                     </div>
-                    <div style="background:var(--paper); border-radius:20px; padding:28px 24px; text-align:center; border:1.5px solid var(--line);">
-                        <div style="font-size:16px; font-weight:700; color:var(--muted); margin-bottom:8px;">產銷挑戰總長</div>
-                        <div style="font-family:var(--font-mono); font-size:52px; font-weight:700; color:var(--amber); line-height:1.25;">4 回合</div>
-                        <div style="font-size:14px; color:var(--muted); margin-top:8px;">春耕・夏旱・秋收・出口</div>
+                    <div style="background:var(--paper); border-radius:22px; padding:34px 24px; text-align:center; border:1.5px solid var(--line);">
+                        <div style="font-size:17px; font-weight:700; color:var(--muted); margin-bottom:10px;">產銷挑戰總長</div>
+                        <div style="font-family:var(--font-mono); font-size:54px; font-weight:700; color:var(--amber); line-height:1.25;">4 回合</div>
+                        <div style="font-size:15px; color:var(--muted); margin-top:10px;">春耕・夏旱・秋收・出口</div>
                     </div>
                 </div>
             </div>
 
             <div class="control-footer" style="border-top:1px solid var(--line); padding-top:20px;">
-                <div style="font-size:15px; color:var(--muted);" id="lobbyHintText">等待同學掃碼登入中...</div>
+                <div style="font-size:16px; color:var(--muted); font-weight:700;" id="lobbyHintText">等待同學掃碼登入中...</div>
                 <button class="btn btn-primary" id="btnStartGame">🚀 開始第 1 回合任務 →</button>
             </div>
         </div>
     </section>
 
-    <!-- STAGES 1-4: ACTIVE ROUND -->
+    <!-- STAGES 1-4: ACTIVE ROUND DASHBOARD -->
     <section id="viewRound" class="hidden">
         <div class="round-banner">
             <div>
                 <span class="round-tag" id="rTag">ROUND 01 / 04</span>
-                <h2 id="rTitle">春耕籌資：購買抗病咖啡苗與有機肥</h2>
-                <p id="rDesc">急需 $5,000 買優質種苗與有機肥，但你是沒有薪資單的偏鄉小農。請在手機上查看你的農貸審核結果並做出選擇！</p>
+                <h2 id="rTitle">春耕籌資</h2>
+                <p id="rDesc">回合說明</p>
             </div>
             <div class="progress-ring-box">
                 <div style="font-size:14px; opacity:0.85; margin-bottom:4px;">已完成決策人數</div>
@@ -486,21 +208,21 @@ body {
 
         <div class="card">
             <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-bottom:24px;">
-                <div style="background:var(--paper); border-radius:18px; padding:22px; text-align:center;">
-                    <div style="font-size:15px; font-weight:700; color:var(--muted); margin-bottom:6px;">在線小農總數</div>
-                    <div id="rTotalCount" style="font-family:var(--font-mono); font-size:42px; font-weight:700; color:var(--ink);">0</div>
+                <div style="background:var(--paper); border-radius:18px; padding:24px; text-align:center;">
+                    <div style="font-size:15px; font-weight:700; color:var(--muted); margin-bottom:6px;">登入小農人數</div>
+                    <div id="rTotalCount" style="font-family:var(--font-mono); font-size:44px; font-weight:700; color:var(--ink);">0</div>
                 </div>
-                <div style="background:var(--leaf-light); border-radius:18px; padding:22px; text-align:center;">
+                <div style="background:var(--leaf-light); border-radius:18px; padding:24px; text-align:center;">
                     <div style="font-size:15px; font-weight:700; color:var(--leaf); margin-bottom:6px;">本關作答完成率</div>
-                    <div id="rCompletionPct" style="font-family:var(--font-mono); font-size:42px; font-weight:700; color:var(--leaf);">0%</div>
+                    <div id="rCompletionPct" style="font-family:var(--font-mono); font-size:44px; font-weight:700; color:var(--leaf);">0%</div>
                 </div>
-                <div style="background:var(--amber-light); border-radius:18px; padding:22px; text-align:center;">
+                <div style="background:var(--amber-light); border-radius:18px; padding:24px; text-align:center;">
                     <div style="font-size:15px; font-weight:700; color:var(--amber); margin-bottom:6px;">全班目前平均資金</div>
-                    <div id="roundAliveSummary" style="font-family:var(--font-mono); font-size:42px; font-weight:700; color:var(--amber);">$10,000</div>
+                    <div id="roundAliveSummary" style="font-family:var(--font-mono); font-size:44px; font-weight:700; color:var(--amber);">$10,000</div>
                 </div>
             </div>
 
-            <div style="background:#EAE5DA; height:16px; border-radius:999px; overflow:hidden; margin-bottom:22px;">
+            <div style="background:#EAE5DA; height:18px; border-radius:999px; overflow:hidden; margin-bottom:24px;">
                 <div id="rProgressBar" style="height:100%; width:0%; background:var(--leaf); transition:width 0.35s ease;"></div>
             </div>
 
@@ -517,13 +239,12 @@ body {
     <!-- STAGE 5: GRAND REVEAL -->
     <section id="viewReveal" class="hidden">
         <div class="reveal-hero">
-            <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.15em; color:#F0B45A; margin-bottom:6px;">EXPERIMENT REVEALED ・ 雙盲實驗真相揭曉</div>
+            <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:0.15em; color:#F0B45A; margin-bottom:6px;">EXPERIMENT REVEALED ・ 實驗真相揭曉</div>
             <h2>全班剛才其實活在「兩個平行世界」！</h2>
             <div class="quote">同樣努力種咖啡，為什麼結局天差地別？——「AI 改變生產效率，區塊鏈改變生產關係」</div>
         </div>
 
         <div class="vs-grid">
-            <!-- Traditional Group -->
             <div class="group-panel panel-trad">
                 <div class="group-header">
                     <div class="group-title">🟫 傳統農業體系組（無區塊鏈）</div>
@@ -535,7 +256,7 @@ body {
                         <div class="val neg" id="tradAvgCash">$0</div>
                     </div>
                     <div class="mini-stat">
-                        <div class="label">虧損／破產比例（低於本金）</div>
+                        <div class="label">虧損比例（低於本金）</div>
                         <div class="val neg" id="tradLossRate">0%</div>
                     </div>
                     <div class="mini-stat">
@@ -554,11 +275,10 @@ body {
                 </ul>
             </div>
 
-            <!-- Blockchain Group -->
             <div class="group-panel panel-chain">
                 <div class="group-header">
                     <div class="group-title">🟩 區塊鏈農業體系組（有區塊鏈）</div>
-                    <span class="farmer-chip answered" id="chainCountBadge">0 人</span>
+                    <span class="farmer-chip" id="chainCountBadge">0 人</span>
                 </div>
                 <div class="stat-cards">
                     <div class="mini-stat">
@@ -586,387 +306,165 @@ body {
             </div>
         </div>
 
-        <!-- GIGO First-Mile Lesson Callout -->
         <div class="gigo-callout">
             <div>
                 <h3>🔍 關鍵彩蛋驗證：用了區塊鏈就絕對不會假嗎？（第 4 關「半夜偷換麻布袋」統計）</h3>
-                <p id="gigoSummaryText">在區塊鏈組中，有加裝「現場連線電子秤＋防拆封條」的同學完美拿到歐盟溢價；沒加裝的同學仍遭半夜物理調包扣分——證明區塊鏈必須結合 IoT 與衛星打團隊戰！</p>
+                <p id="gigoSummaryText">統計載入中...</p>
             </div>
-            <button class="btn btn-primary" id="btnExportCsvBottom">📥 下載全班完整紀錄與建議評分 (CSV)</button>
+            <div style="display:flex; gap:10px;">
+                <button class="btn btn-outline" id="btnBackToR4">← 返回第 4 關</button>
+                <button class="btn btn-primary" id="btnExportCsvBottom">📥 下載全班評分表 (CSV)</button>
+            </div>
         </div>
     </section>
 </main>
 
 <script>
-const STORAGE_KEY = 'agri_coffee_teacher_v1';
+const ROOM_KEY = 'agri_coffee_teacher_room_v2';
 
 const ROUND_META = {
     1: {
         tag: 'ROUND 01 / 04 ・ 春耕籌資',
         title: '春耕到了：需要 $5,000 購買優質咖啡苗與有機肥',
-        desc: '投入 $5,000 買好苗與肥料可讓秋收產量翻倍，但你是沒有薪資單與房產抵押的偏鄉小農。請看手機上的農貸回覆並做出選擇！'
+        desc: '投入 $5,000 買好苗與肥料可讓秋收產量翻倍，但你是沒有薪資單與房產抵押的偏鄉小農。請在手機上查看農貸審核結果並做出選擇'
     },
     2: {
         tag: 'ROUND 02 / 04 ・ 氣候風險與大旱',
         title: '夏季極端氣候預警：要不要花 $1,000 買旱災保險？',
-        desc: '氣象預報今年可能大旱！一旦發生乾旱急需 $4,000 買水車灌溉。請先決定是否投保，送出後將立即揭曉夏季天氣事件！'
+        desc: '氣象預報今年可能大旱！一旦發生乾旱急需 $4,000 買水車灌溉。請先決定是否投保，送出後將立即揭曉夏季天氣事件'
     },
     3: {
-        tag: 'ROUND 03 / 04 ・ 秋收交貨與洗產地誘惑',
+        tag: 'ROUND 03 / 04 ・ 秋收交貨與私訊誘惑',
         title: '秋收 2 噸咖啡豆！神秘出口商私訊開價 $3,000 借你的 GPS 座標',
         desc: '出口商想把你的合法農地 GPS 座標複製貼到另外 10 噸非法砍雨林的便宜豆上，分你 $3,000 紅包。你答應還是拒絕？'
     },
     4: {
         tag: 'ROUND 04 / 04 ・ 最後一哩路與歐盟 EUDR 海關',
         title: '裝櫃出口歐盟前夕：要不要花 $600 加裝防拆封條與連線秤重？',
-        desc: '傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」。做出最後選擇，看看你的咖啡櫃能不能通過歐盟 EUDR 海關審查！'
+        desc: '傳聞集貨倉半夜有人會「偷換麻布袋（物理調包）」。做出最後選擇，看看你的咖啡櫃能不能通過歐盟 EUDR 海關審查'
     }
 };
 
-class TeacherGameController {
+class TeacherConsole {
     constructor() {
-        this.state = this.loadState() || {
-            roomCode: String(Math.floor(1000 + Math.random() * 9000)),
-            step: 0, // 0=lobby, 1..4=rounds, 5=reveal
-            nextSeq: 1,
-            groupBag: [],
-            students: {} // token -> student object
-        };
-        this.connections = new Map(); // token -> PeerJS DataConnection
-        this.bc = new BroadcastChannel('agri_coffee_local_' + this.state.roomCode);
+        this.roomCode = localStorage.getItem(ROOM_KEY) || String(Math.floor(1000 + Math.random() * 9000));
+        localStorage.setItem(ROOM_KEY, this.roomCode);
+        this.step = 0;
+        this.students = [];
         this.initUI();
-        this.initNetwork();
-        this.render();
-    }
-
-    loadState() {
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            return raw ? JSON.parse(raw) : null;
-        } catch (_) { return null; }
-    }
-
-    saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(this.state)); } catch (_) {}
-    }
-
-    drawBalancedGroup() {
-        if (!this.state.groupBag || this.state.groupBag.length === 0) {
-            this.state.groupBag = Math.random() < 0.5 ? ['trad', 'chain'] : ['chain', 'trad'];
-        }
-        return this.state.groupBag.pop();
+        this.bootRoom();
     }
 
     getStudentJoinUrl() {
         const loc = window.location.href.split('?')[0].split('#')[0];
         const studentUrl = loc.replace(/teacher\.html$/i, 'student.html');
-        return `${studentUrl}?room=${this.state.roomCode}`;
+        return `${studentUrl}?room=${this.roomCode}`;
     }
 
-    updateQRCode() {
+    renderQR() {
         const url = this.getStudentJoinUrl();
-        document.getElementById('roomCodeDisplay').textContent = this.state.roomCode;
+        document.getElementById('roomCodeDisplay').textContent = this.roomCode;
         document.getElementById('joinUrlDisplay').textContent = url;
         const qrEl = document.getElementById('qrcode');
         qrEl.innerHTML = '';
         if (window.QRCode) {
-            new QRCode(qrEl, { text: url, width: 210, height: 210, colorDark: '#171A16', colorLight: '#FFFFFF' });
-        }
-        if (window.location.protocol === 'file:') {
-            const st = document.getElementById('peerStatus');
-            st.textContent = '⚠️ 目前為本機檔案模式（同電腦分頁可測；全班手機掃碼請部署至雲端網址）';
-            st.classList.add('warn');
+            new QRCode(qrEl, { text: url, width: 220, height: 220, colorDark: '#171A16', colorLight: '#FFFFFF' });
         }
     }
 
-    initNetwork() {
-        // Local same-browser BroadcastChannel support (instant offline demo!)
-        this.bc.onmessage = (ev) => this.handleIncomingMessage(ev.data, (reply) => this.bc.postMessage(reply));
-
-        if (!window.Peer) return;
-        const peerId = `agri-coffee-2026-${this.state.roomCode}`;
-        this.peer = new Peer(peerId);
-        this.peer.on('open', () => {
-            if (window.location.protocol !== 'file:') {
-                const st = document.getElementById('peerStatus');
-                st.textContent = `🟢 雲端連線就緒（房號 ${this.state.roomCode}）`;
-                st.classList.remove('warn');
-            }
-        });
-        this.peer.on('connection', (conn) => {
-            conn.on('data', (msg) => {
-                if (msg && msg.token) this.connections.set(msg.token, conn);
-                this.handleIncomingMessage(msg, (reply) => { try { conn.send(reply); } catch (_) {} });
+    async bootRoom() {
+        this.renderQR();
+        try {
+            await fetch('/api/game', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'init_room', room: this.roomCode })
             });
+            document.getElementById('peerStatus').textContent = `🟢 雲端同步正常（房號 ${this.roomCode}）`;
+        } catch (_) {
+            document.getElementById('peerStatus').textContent = '⚠️ 雲端連線重試中...';
+        }
+        await this.pollState();
+        this.pollTimer = setInterval(() => this.pollState(), 1800);
+    }
+
+    async pollState() {
+        try {
+            const res = await fetch(`/api/game?action=teacher_state&room=${encodeURIComponent(this.roomCode)}`);
+            const data = await res.json();
+            if (data && data.ok) {
+                this.step = data.step;
+                this.students = data.students || [];
+                this.render();
+            }
+        } catch (_) {}
+    }
+
+    async setStep(newStep) {
+        const clamped = Math.max(0, Math.min(5, newStep));
+        try {
+            const res = await fetch('/api/game', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'set_step', room: this.roomCode, step: clamped })
+            });
+            const data = await res.json();
+            if (data && data.ok) {
+                this.step = data.step;
+                this.students = data.students || [];
+                if (this.step >= 1 && this.step <= 4 && this.students.some(s => s.isBot && !s.answers[this.step])) {
+                    await this.autoAnswerBots();
+                }
+                this.render();
+            }
+        } catch (_) {}
+    }
+
+    async addBots(count = 20) {
+        const btn = document.getElementById('btnAddBots');
+        btn.disabled = true;
+        try {
+            const res = await fetch('/api/game', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'add_bots', room: this.roomCode, count })
+            });
+            const data = await res.json();
+            if (data && data.ok) {
+                this.students = data.students || [];
+                this.render();
+            }
+        } finally {
+            btn.disabled = false;
+        }
+    }
+
+    async autoAnswerBots() {
+        const res = await fetch('/api/game', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'auto_bot_answer', room: this.roomCode })
         });
-        this.peer.on('error', (err) => {
-            console.warn('Peer warning:', err);
-        });
-    }
-
-    registerOrRestoreStudent(token, studentId, name, isBot = false) {
-        let st = this.state.students[token];
-        if (!st) {
-            const seq = this.state.nextSeq++;
-            const group = this.drawBalancedGroup();
-            // Deterministic 38% middleman default risk for trad farmers
-            const defaultRoll = ((seq * 37) % 100) < 38;
-            st = {
-                token,
-                seq,
-                anonName: `咖啡小農 #${String(seq).padStart(2, '0')}`,
-                studentId: studentId || '',
-                name: name || '',
-                group, // 'trad' or 'chain' (HIDDEN until step 5!)
-                isBot,
-                defaultRoll,
-                answers: {}, // { 1: '...', 2: '...', 3: '...', 4: '...' }
-                logs: {},
-                cash: 10000
-            };
-            this.state.students[token] = st;
-        } else {
-            if (studentId) st.studentId = studentId;
-            if (name) st.name = name;
-        }
-        this.recalculateStudent(st);
-        this.saveState();
-        return st;
-    }
-
-    recalculateStudent(st) {
-        let cash = 10000;
-        let harvestBase = 18000;
-        const a1 = st.answers[1];
-        const a2 = st.answers[2];
-        const a3 = st.answers[3];
-        const a4 = st.answers[4];
-        const logs = {};
-
-        // Round 1: Spring Financing
-        if (a1) {
-            if (st.group === 'trad') {
-                if (a1 === 'invest') {
-                    // Borrowed $5000 from local shark, repay $7000 at harvest -> net -$2000 interest + $5000 seed cost = -$7000 total seed+interest
-                    harvestBase = 18000;
-                    cash -= 7000;
-                    logs[1] = '銀行拒貸，向地方盤商預支高利週轉金買齊種苗（連本帶利扣 $7,000，年息 40%）';
-                } else {
-                    harvestBase = 9500;
-                    cash -= 2000;
-                    logs[1] = '銀行拒貸且不敢借高利貸，僅用微薄自有資金耕作（成本 -$2,000，預期產量減半）';
-                }
-            } else {
-                if (a1 === 'invest') {
-                    harvestBase = 18000;
-                    cash -= 5400;
-                    logs[1] = '憑過往數位交貨紀錄媒合跨國小額低利資金買齊種苗（連本帶利僅扣 $5,400，年息 8%）';
-                } else {
-                    harvestBase = 9500;
-                    cash -= 2000;
-                    logs[1] = '放棄低利貸款機會，僅用微薄自有資金耕作（成本 -$2,000，預期產量減半）';
-                }
-            }
-        }
-
-        // Round 2: Summer 30-day Drought
-        let droughtFactor = 1.0;
-        if (a2) {
-            if (a2 === 'buy_ins') {
-                cash -= 1000;
-                if (st.group === 'trad') {
-                    droughtFactor = 0.72;
-                    cash -= 1500; // emergency water out of pocket minus late partial payout
-                    logs[2] = '😱 爆發 30 天大旱！傳統保險需派員下田勘災等 90 天，遠水救不了近火，果樹枯死近三成！';
-                } else {
-                    droughtFactor = 1.0;
-                    cash += 500; // $4500 instant payout - $4000 emergency water = +$500 net cushion!
-                    logs[2] = '🛰️ 爆發 30 天大旱！太空衛星偵測無雨，3 秒自動觸發理賠金 $4,500 入帳，即時買水保住 100% 收成！';
-                }
-            } else {
-                droughtFactor = 0.55;
-                cash -= 2000;
-                logs[2] = '😱 爆發 30 天大旱！因未投保，自費搶水仍救不回果樹，收成重創折損 45%！';
-            }
-        }
-
-        // Round 3: Harvest Settlement & GPS Bribe Temptation
-        if (a3) {
-            let grossRevenue = Math.round(harvestBase * droughtFactor);
-            if (st.group === 'trad') {
-                if (st.defaultRoll) {
-                    const collected = Math.round(grossRevenue * 0.45);
-                    cash += collected;
-                    logs[3] = `💥 盤商開出 60 天期票後竟資金斷鏈倒閉跳票！原本 $${grossRevenue.toLocaleString()} 的收成只拿回 $${collected.toLocaleString()}！`;
-                } else {
-                    const collected = Math.round(grossRevenue * 0.9);
-                    cash += collected;
-                    logs[3] = `📄 盤商開出 60 天期票，扣除中間層手續與折現後實拿 $${collected.toLocaleString()}` + (a3 === 'honest' ? '（但出口商仍在 Excel 裡偷複製了你的 GPS 座標…）' : '（你收下 $3,000 紅包出借了 GPS 座標）');
-                }
-                if (a3 === 'bribe') cash += 3000;
-            } else {
-                cash += grossRevenue;
-                if (a3 === 'bribe') {
-                    logs[3] = `⚡ 過磅瞬間自動結算實拿 $${grossRevenue.toLocaleString()}！🚨 但系統鎖定你的農地合法上限為 2 噸，出口商想偷登第 3 噸時直接紅燈鎖死（紅包作廢）！`;
-                } else {
-                    logs[3] = `⚡ 卡車過磅瞬間「貨權移轉即付款」，全額貨款 $${grossRevenue.toLocaleString()} 零秒入帳，且農地 2 噸額度上鎖不怕被盜用！`;
-                }
-            }
-        }
-
-        // Round 4: Last-Mile Seal & EU EUDR Customs
-        if (a4) {
-            if (a4 === 'add_iot') cash -= 600;
-            if (st.group === 'trad') {
-                if (a3 === 'bribe') {
-                    cash -= 6500;
-                    logs[4] = '🚢 歐盟 EUDR 海關抓包貨櫃混入毀林豆！你出借座標遭重罰 -$6,500！';
-                } else {
-                    cash -= 4500;
-                    logs[4] = '🚢 歐盟 EUDR 海關抓包同櫃混入毀林豆！各家紙本 Excel 互踢皮球查不出兇手，整櫃退運，誠實的你也慘遭連坐扣款 -$4,500！';
-                }
-            } else {
-                if (a4 === 'add_iot') {
-                    cash += 4500;
-                    logs[4] = '🏆 歐盟 EUDR 海關秒速通關！2 噸鏈上額度 ＋ 現場連線秤重防拆封條擋下半夜調包，獲歐盟精品永續溢價 +$4,500！';
-                } else {
-                    cash -= 1500;
-                    logs[4] = '⚠️ 驚險教訓！雖然鏈上額度過關，但因沒裝防拆封條，半夜在集貨倉遭人「物理偷換麻布袋」，錯失溢價並扣檢驗費 -$1,500！';
-                }
-            }
-        }
-
-        st.cash = cash;
-        st.logs = logs;
-        st.grade = this.computeFairGrade(st);
-    }
-
-    computeFairGrade(st) {
-        // Fair 0-100 rubric: NEVER penalizes students for being randomly assigned to Traditional group!
-        let score = 60;
-        const answeredCount = [1, 2, 3, 4].filter(r => Boolean(st.answers[r])).length;
-        score += answeredCount * 5; // 80 points for completing all 4 rounds
-        if (st.answers[1] === 'invest') score += 4; else if (st.answers[1]) score += 3;
-        if (st.answers[2] === 'buy_ins') score += 6; else if (st.answers[2]) score += 2;
-        if (st.answers[3] === 'honest') score += 6; else if (st.answers[3]) score += 1;
-        if (st.answers[4] === 'add_iot') score += 4; else if (st.answers[4]) score += 1;
-        return Math.min(100, score);
-    }
-
-    buildStudentPayload(st) {
-        const groupStats = this.computeGroupStats();
-        return {
-            type: 'STATE_SYNC',
-            step: this.state.step,
-            anonName: st.anonName,
-            cash: st.cash,
-            answers: st.answers,
-            logs: st.logs,
-            // CRITICAL: Only send hidden group identity when step === 5 (Reveal)!
-            reveal: this.state.step === 5 ? {
-                myGroup: st.group,
-                tradAvg: groupStats.tradAvg,
-                chainAvg: groupStats.chainAvg
-            } : null,
-            // Round 1 options depend on hidden group, phrased naturally without revealing "Blockchain/Traditional"
-            r1Prompt: st.group === 'trad'
-                ? {
-                    notice: '⚠️ 傳統農貸審核結果：因您缺乏薪資轉帳證明與不動產擔保，銀行退回申請。',
-                    optA: '向地方盤商預支 $5,000 週轉金（秋收連本帶利扣 $7,000，年息 40%，衝刺翻倍產量）',
-                    optB: '不借高利貸，僅用現有微薄資金省著種（免背重利，但預期產量減半）'
-                }
-                : {
-                    notice: '✅ 數位農貸審核結果：系統已驗證您過往交貨紀錄，成功媒合跨國小額資金！',
-                    optA: '申請跨國小額低利貸款 $5,000（秋收連本帶利僅扣 $5,400，年息 8%，衝刺翻倍產量）',
-                    optB: '不借錢，僅用現有微薄資金省著種（免付利息，但預期產量減半）'
-                }
-        };
-    }
-
-    handleIncomingMessage(msg, sendReply) {
-        if (!msg || !msg.type) return;
-        if (msg.type === 'JOIN') {
-            const st = this.registerOrRestoreStudent(msg.token, msg.studentId, msg.name, false);
-            sendReply(this.buildStudentPayload(st));
-            this.render();
-        } else if (msg.type === 'SUBMIT_ANSWER') {
-            const st = this.state.students[msg.token];
-            if (!st) return;
-            st.answers[msg.round] = msg.choice;
-            this.recalculateStudent(st);
-            this.saveState();
-            sendReply(this.buildStudentPayload(st));
+        const data = await res.json();
+        if (data && data.ok) {
+            this.students = data.students || [];
             this.render();
         }
-    }
-
-    broadcastAll() {
-        Object.values(this.state.students).forEach(st => {
-            if (st.isBot) return;
-            const payload = this.buildStudentPayload(st);
-            payload.targetToken = st.token;
-            this.bc.postMessage(payload);
-            const conn = this.connections.get(st.token);
-            if (conn && conn.open) {
-                try { conn.send(payload); } catch (_) {}
-            }
-        });
-    }
-
-    addSimulatedStudents(count = 20) {
-        const surnames = ['陳', '林', '黃', '張', '李', '王', '吳', '劉', '蔡', '楊'];
-        const names = ['冠宇', '怡君', '宗翰', '雅婷', '承恩', '詩涵', '柏翰', '欣妤', '家豪', '子晴'];
-        for (let i = 0; i < count; i++) {
-            const token = 'bot_' + Math.random().toString(36).slice(2, 9);
-            const sid = 'A1120' + String(100 + this.state.nextSeq);
-            const nm = surnames[i % surnames.length] + names[(i * 3) % names.length] + '(模擬)';
-            const st = this.registerOrRestoreStudent(token, sid, nm, true);
-            // If already in a round, auto-answer up to current round
-            for (let r = 1; r <= Math.min(4, this.state.step); r++) {
-                this.botMakeChoice(st, r);
-            }
-            this.recalculateStudent(st);
-        }
-        this.saveState();
-        this.render();
-    }
-
-    botMakeChoice(st, round) {
-        if (st.answers[round]) return;
-        const rand = Math.random();
-        if (round === 1) st.answers[1] = rand < 0.72 ? 'invest' : 'conservative';
-        if (round === 2) st.answers[2] = rand < 0.68 ? 'buy_ins' : 'skip_ins';
-        if (round === 3) st.answers[3] = rand < 0.75 ? 'honest' : 'bribe';
-        if (round === 4) st.answers[4] = rand < 0.70 ? 'add_iot' : 'no_iot';
-    }
-
-    autoAnswerCurrentRoundForBots() {
-        const r = this.state.step;
-        if (r < 1 || r > 4) return;
-        Object.values(this.state.students).forEach(st => {
-            if (st.isBot) {
-                this.botMakeChoice(st, r);
-                this.recalculateStudent(st);
-            }
-        });
-        this.saveState();
-        this.render();
     }
 
     computeGroupStats() {
-        const all = Object.values(this.state.students);
-        const trad = all.filter(s => s.group === 'trad');
-        const chain = all.filter(s => s.group === 'chain');
+        const trad = this.students.filter(s => s.group === 'trad');
+        const chain = this.students.filter(s => s.group === 'chain');
         const avg = arr => arr.length ? Math.round(arr.reduce((sum, x) => sum + x.cash, 0) / arr.length) : 0;
 
         const tradLoss = trad.filter(s => s.cash < 10000).length;
-        const tradDefault = trad.filter(s => s.answers[3] && s.defaultRoll).length;
-        const tradInnocent = trad.filter(s => s.answers[3] === 'honest' && s.answers[4]).length;
+        const tradDefault = trad.filter(s => s.answers && s.answers[3] && s.defaultRoll).length;
+        const tradInnocent = trad.filter(s => s.answers && s.answers[3] === 'honest' && s.answers[4]).length;
 
         const chainWin = chain.filter(s => s.cash > 10000).length;
-        const chainIns = chain.filter(s => s.answers[2] === 'buy_ins').length;
-        const chainIotYes = chain.filter(s => s.answers[4] === 'add_iot');
-        const chainIotNo = chain.filter(s => s.answers[4] === 'no_iot');
+        const chainIns = chain.filter(s => s.answers && s.answers[2] === 'buy_ins').length;
+        const chainIotYes = chain.filter(s => s.answers && s.answers[4] === 'add_iot');
+        const chainIotNo = chain.filter(s => s.answers && s.answers[4] === 'no_iot');
 
         return {
             tradCount: trad.length,
@@ -986,8 +484,7 @@ class TeacherGameController {
     }
 
     exportCsv() {
-        const list = Object.values(this.state.students).sort((a, b) => a.seq - b.seq);
-        if (!list.length) {
+        if (!this.students.length) {
             alert('目前尚無學生紀錄可匯出！');
             return;
         }
@@ -1001,19 +498,20 @@ class TeacherGameController {
             '完成關卡數', '第1關_春耕籌資', '第2關_旱災保險', '第3關_洗產地誘惑', '第4關_防拆封條',
             '盤商跳票事件', '遊戲最終資產($)', '建議平時評分(0-100)'
         ];
-        const rows = list.map(s => {
-            const doneCount = [1,2,3,4].filter(r => Boolean(s.answers[r])).length;
+        const rows = this.students.map(s => {
+            const ans = s.answers || {};
+            const doneCount = [1,2,3,4].filter(r => Boolean(ans[r])).length;
             return [
                 s.anonName,
                 s.studentId || '(未填)',
                 s.isBot ? '模擬測試' : '真實學生',
                 s.group === 'trad' ? '傳統農業組(無區塊鏈)' : '區塊鏈農業組',
                 doneCount,
-                mapR1(s.answers[1]),
-                mapR2(s.answers[2]),
-                mapR3(s.answers[3]),
-                mapR4(s.answers[4]),
-                (s.group === 'trad' && s.answers[3] && s.defaultRoll) ? '遭遇跳票' : '無',
+                mapR1(ans[1]),
+                mapR2(ans[2]),
+                mapR3(ans[3]),
+                mapR4(ans[4]),
+                (s.group === 'trad' && ans[3] && s.defaultRoll) ? '遭遇跳票' : '無',
                 s.cash,
                 s.grade
             ].map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',');
@@ -1029,28 +527,16 @@ class TeacherGameController {
         a.click();
     }
 
-    setStep(newStep) {
-        this.state.step = Math.max(0, Math.min(5, newStep));
-        // Auto-answer for simulated bots when advancing rounds so testing is effortless
-        if (this.state.step >= 1 && this.state.step <= 4) {
-            this.autoAnswerCurrentRoundForBots();
-        }
-        this.saveState();
-        this.broadcastAll();
-        this.render();
-    }
-
     initUI() {
-        this.updateQRCode();
-        document.getElementById('btnAddBots').addEventListener('click', () => this.addSimulatedStudents(20));
-        document.getElementById('btnAutoBotAnswer').addEventListener('click', () => this.autoAnswerCurrentRoundForBots());
+        document.getElementById('btnAddBots').addEventListener('click', () => this.addBots(20));
+        document.getElementById('btnAutoBotAnswer').addEventListener('click', () => this.autoAnswerBots());
         document.getElementById('btnExportCsv').addEventListener('click', () => this.exportCsv());
         document.getElementById('btnExportCsvBottom').addEventListener('click', () => this.exportCsv());
 
-        document.getElementById('btnStartGame').addEventListener('click', () => {
-            if (Object.keys(this.state.students).length === 0) {
-                if (confirm('目前還沒有學生入場，要先自動加入 20 位模擬學生體驗看看嗎？')) {
-                    this.addSimulatedStudents(20);
+        document.getElementById('btnStartGame').addEventListener('click', async () => {
+            if (this.students.length === 0) {
+                if (confirm('目前尚無學生登入，要先加入 20 位模擬學生體驗看看嗎？')) {
+                    await this.addBots(20);
                 } else {
                     return;
                 }
@@ -1058,20 +544,19 @@ class TeacherGameController {
             this.setStep(1);
         });
 
-        document.getElementById('btnPrevStep').addEventListener('click', () => this.setStep(this.state.step - 1));
-        document.getElementById('btnNextStep').addEventListener('click', () => this.setStep(this.state.step + 1));
+        document.getElementById('btnPrevStep').addEventListener('click', () => this.setStep(this.step - 1));
+        document.getElementById('btnNextStep').addEventListener('click', () => this.setStep(this.step + 1));
+        document.getElementById('btnBackToR4')?.addEventListener('click', () => this.setStep(4));
 
         document.getElementById('btnReset').addEventListener('click', () => {
-            if (!confirm('確定要清空本局所有學生資料並產生新房號嗎？（建議先匯出 CSV 備份）')) return;
-            localStorage.removeItem(STORAGE_KEY);
+            if (!confirm('確定要開新局並產生全新 4 碼房號嗎？（建議先匯出 CSV 備份）')) return;
+            localStorage.setItem(ROOM_KEY, String(Math.floor(1000 + Math.random() * 9000)));
             window.location.reload();
         });
     }
 
     render() {
-        const step = this.state.step;
-        const students = Object.values(this.state.students).sort((a, b) => a.seq - b.seq);
-
+        const step = this.step;
         document.querySelectorAll('.step-pill').forEach(el => {
             const s = Number(el.dataset.step);
             el.classList.toggle('active', s === step);
@@ -1082,10 +567,12 @@ class TeacherGameController {
         document.getElementById('viewRound').classList.toggle('hidden', !(step >= 1 && step <= 4));
         document.getElementById('viewReveal').classList.toggle('hidden', step !== 5);
 
+        const total = this.students.length;
+
         if (step === 0) {
-            document.getElementById('lobbyCount').textContent = students.length;
-            document.getElementById('lobbyHintText').textContent = students.length > 0
-                ? `已有 ${students.length} 位小農完成登入，隨時可開始第 1 回合`
+            document.getElementById('lobbyCount').textContent = total;
+            document.getElementById('lobbyHintText').textContent = total > 0
+                ? `已有 ${total} 位小農完成登入，隨時可開始第 1 回合`
                 : '等待同學掃碼登入中...';
         } else if (step >= 1 && step <= 4) {
             const meta = ROUND_META[step];
@@ -1093,8 +580,7 @@ class TeacherGameController {
             document.getElementById('rTitle').textContent = meta.title;
             document.getElementById('rDesc').textContent = meta.desc;
 
-            const answered = students.filter(s => Boolean(s.answers[step])).length;
-            const total = students.length;
+            const answered = this.students.filter(s => s.answers && Boolean(s.answers[step])).length;
             const pct = total ? Math.round((answered / total) * 100) : 0;
 
             document.getElementById('rAnsweredCount').textContent = `${answered} / ${total}`;
@@ -1102,7 +588,7 @@ class TeacherGameController {
             document.getElementById('rCompletionPct').textContent = `${pct}%`;
             document.getElementById('rProgressBar').style.width = `${pct}%`;
 
-            const avgCash = total ? Math.round(students.reduce((acc, x) => acc + x.cash, 0) / total) : 10000;
+            const avgCash = total ? Math.round(this.students.reduce((acc, x) => acc + x.cash, 0) / total) : 10000;
             document.getElementById('roundAliveSummary').textContent = `$${avgCash.toLocaleString()}`;
 
             const nextBtn = document.getElementById('btnNextStep');
@@ -1127,7 +613,7 @@ class TeacherGameController {
     }
 }
 
-window.addEventListener('DOMContentLoaded', () => new TeacherGameController());
+window.addEventListener('DOMContentLoaded', () => new TeacherConsole());
 </script>
 </body>
 </html>

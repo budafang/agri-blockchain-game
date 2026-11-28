@@ -1,0 +1,10 @@
+{
+  "name": "agri-blockchain-game",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vercel/blob": "latest",
+    "@vercel/functions": "latest"
+  }
+}
