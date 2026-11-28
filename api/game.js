@@ -320,8 +320,8 @@ export async function POST(request) {
       let stu = await getStudentRaw(cache, room, token);
       if (!stu) {
         const tokens = (await cache.get(`room_tokens:${room}`)) || [];
-        // Alternate 50/50 based on current count + hash tie-breaker for near-perfect balance
-        const group = (tokens.length + (hashStr(token) % 2)) % 2 === 0 ? 'trad' : 'chain';
+        // Strictly alternate by join order (with per-room parity flip) so even 2 test tabs always land in opposite groups!
+        const group = (tokens.length + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
         const defaultRoll = (hashStr(studentId + token) % 100) < 38;
         stu = {
           token,
