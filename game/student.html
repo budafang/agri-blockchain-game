@@ -578,9 +578,17 @@ class StudentClient {
         }
     }
 
+    reportR5Progress(stage, target = '') {
+        fetch('/api/game', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'r5_progress', room: this.room, token: this.token, stage, target })
+        }).catch(() => {});
+    }
+
     animateSvgDot(svgGroup, x1, y1, x2, y2, color, ms, done) {
         const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-        c.setAttribute('r', '6');
+        c.setAttribute('r', '5.5');
         c.setAttribute('fill', color);
         c.setAttribute('cx', x1);
         c.setAttribute('cy', y1);
@@ -602,7 +610,7 @@ class StudentClient {
         const authorLabel = this.sid || st.anonName;
 
         if (!isMultiNode) {
-            // CENTRALIZED SERVER VISUAL LAB (Animated single-line upload into blackbox!)
+            // CENTRALIZED STAR SERVER VISUAL LAB
             container.innerHTML = `
                 <div class="lab-box">
                     <span class="lab-step-badge">實驗一｜發布影片：觀察資料存在哪裡？</span>
@@ -610,23 +618,25 @@ class StudentClient {
                     <button type="button" class="amber-btn" id="btnUploadCentral" style="margin-bottom:12px;">📤 點擊上傳原創影片</button>
 
                     <div style="background:rgba(0,0,0,0.35); border-radius:14px; overflow:hidden; margin-bottom:10px;">
-                        <svg id="stuSvgTrad" viewBox="0 0 420 230" style="width:100%; display:block;">
-                            <line id="stLine" x1="210" y1="190" x2="210" y2="115" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" stroke-dasharray="5 5"/>
-                            <circle cx="58" cy="65" r="20" fill="#1F2421" stroke="#555" opacity="0.45"/><text x="58" y="69" text-anchor="middle" fill="#888" font-size="9">觀眾無帳本</text>
-                            <circle cx="362" cy="65" r="20" fill="#1F2421" stroke="#555" opacity="0.45"/><text x="362" y="69" text-anchor="middle" fill="#888" font-size="9">媒體無帳本</text>
+                        <svg id="stuSvgTrad" viewBox="0 0 420 235" style="width:100%; display:block;">
+                            <line x1="58" y1="62" x2="210" y2="72" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                            <line x1="362" y1="62" x2="210" y2="72" stroke="rgba(255,255,255,0.12)" stroke-dasharray="4 4"/>
+                            <line id="stLine" x1="210" y1="186" x2="210" y2="116" stroke="rgba(255,255,255,0.22)" stroke-width="2.5" stroke-dasharray="5 5"/>
+                            <rect x="16" y="44" width="84" height="34" rx="8" fill="#1F2421" stroke="#555" opacity="0.5"/><text x="58" y="65" text-anchor="middle" fill="#888" font-size="9.5">觀眾(無帳本)</text>
+                            <rect x="320" y="44" width="84" height="34" rx="8" fill="#1F2421" stroke="#555" opacity="0.5"/><text x="362" y="65" text-anchor="middle" fill="#888" font-size="9.5">媒體(無帳本)</text>
                             <g id="stSrvBox" style="cursor:pointer;">
-                                <rect id="stSrvRect" x="115" y="24" width="190" height="88" rx="14" fill="#27201C" stroke="#60A5FA" stroke-width="2"/>
-                                <text x="210" y="52" text-anchor="middle" fill="#93C5FD" font-size="13" font-weight="900">🏢 平台唯一中央機房</text>
-                                <text id="stSrvAuthor" x="210" y="75" text-anchor="middle" fill="#E5E7EB" font-size="11">等待影片上傳...</text>
-                                <text id="stSrvSub" x="210" y="96" text-anchor="middle" fill="#9CA3AF" font-size="10">（全網僅此 1 份私有紀錄）</text>
+                                <rect id="stSrvRect" x="112" y="24" width="196" height="90" rx="14" fill="#27201C" stroke="#F59E0B" stroke-width="2.2"/>
+                                <text x="210" y="51" text-anchor="middle" fill="#FBBF24" font-size="12.5" font-weight="900">🏢 平台唯一中央機房</text>
+                                <text id="stSrvAuthor" x="210" y="74" text-anchor="middle" fill="#E5E7EB" font-size="11">等待影片上傳...</text>
+                                <text id="stSrvSub" x="210" y="95" text-anchor="middle" fill="#9CA3AF" font-size="9.5">（彼此斷聯・全網僅此 1 份帳本）</text>
                             </g>
-                            <rect x="145" y="182" width="130" height="36" rx="18" fill="#2E3830" stroke="#9CA3AF"/>
-                            <text x="210" y="205" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">🎬 你 (${authorLabel})</text>
+                            <rect x="140" y="184" width="140" height="36" rx="18" fill="#2E3830" stroke="#9CA3AF"/>
+                            <text x="210" y="206" text-anchor="middle" fill="#FFF" font-size="11" font-weight="700">🎬 你 (${authorLabel})</text>
                             <g id="stDots"></g>
                         </svg>
                     </div>
 
-                    <div class="lab-prompt hidden" id="cPrompt">👆 影片只存在這棟大樓裡！現在請點擊上方「中央機房」，試著偷改作者名字！</div>
+                    <div class="lab-prompt hidden" id="cPrompt">👆 影片只存在中間這棟大樓裡！請點擊「中央機房」，試著偷改作者名字！</div>
                     <div id="cFeedback" class="lab-feedback bad hidden"></div>
                 </div>
 
@@ -651,7 +661,8 @@ class StudentClient {
             const dots = container.querySelector('#stDots');
             container.querySelector('#btnUploadCentral').addEventListener('click', (e) => {
                 e.target.classList.add('hidden');
-                this.animateSvgDot(dots, 210, 182, 210, 105, '#60A5FA', 750, () => {
+                this.reportR5Progress('uploaded', '中央機房');
+                this.animateSvgDot(dots, 210, 184, 210, 108, '#60A5FA', 700, () => {
                     uploaded = true;
                     container.querySelector('#stSrvAuthor').textContent = `原創作者：${authorLabel}`;
                     container.querySelector('#stSrvSub').textContent = '🔑 控制權：平台後台管理員';
@@ -661,13 +672,14 @@ class StudentClient {
 
             container.querySelector('#stSrvBox').addEventListener('click', () => {
                 if (!uploaded) return;
+                this.reportR5Progress('tampered', '中央機房');
                 container.querySelector('#stSrvRect').setAttribute('fill', '#451A1A');
                 container.querySelector('#stSrvRect').setAttribute('stroke', '#EF4444');
                 container.querySelector('#stSrvAuthor').textContent = '原創作者：盜片行銷號_99 (遭覆蓋!)';
                 container.querySelector('#stSrvAuthor').setAttribute('fill', '#FCA5A5');
-                container.querySelector('#cPrompt').textContent = '💥 唯一資料庫已被竄改！';
+                container.querySelector('#cPrompt').textContent = '💥 唯一資料庫已被竄改！（已同步顯示至教室大螢幕）';
                 const fb = container.querySelector('#cFeedback');
-                fb.textContent = '😱 竄改成功！因為全天下只有這一台伺服器有帳本，後台一改，你的原創名字瞬間消失，沒有第二個節點能替你作證！';
+                fb.textContent = '😱 竄改成功！因為全天下只有這一台伺服器有帳本，後台一改，你的原創名字瞬間消失，外圍沒有任何互連節點能替你作證！';
                 fb.classList.remove('hidden');
                 container.querySelector('#stage2Wrap').classList.remove('hidden');
             });
@@ -692,59 +704,55 @@ class StudentClient {
             });
 
         } else {
-            // MULTI-NODE BLOCKCHAIN VISUAL LAB (8-Node Radial Particle Broadcast + Puzzle Blocks + 7v1 Laser Heal!)
-            const ringNodes = [
-                { id: 1, name: '台北', x: 95, y: 45 },
-                { id: 2, name: '東京', x: 210, y: 28 },
-                { id: 3, name: '倫敦', x: 325, y: 45 },
-                { id: 4, name: '柏林', x: 368, y: 125 },
-                { id: 5, name: '圖書館', x: 325, y: 205 },
-                { id: 6, name: '媒體盟', x: 210, y: 222 },
-                { id: 7, name: '觀眾群', x: 95, y: 205 },
-                { id: 8, name: '你的錢包', x: 52, y: 125 }
+            // TRUE P2P INTERCONNECTED MESH VISUAL LAB (NO central server box! All 8 nodes wired peer-to-peer!)
+            const p2pNodes = [
+                { id: 1, name: '🔑你的節點', x: 56,  y: 125 },
+                { id: 2, name: '台北公證',   x: 112, y: 40  },
+                { id: 3, name: '東京節點',   x: 210, y: 26  },
+                { id: 4, name: '倫敦節點',   x: 308, y: 40  },
+                { id: 5, name: '柏林節點',   x: 364, y: 125 },
+                { id: 6, name: '大學圖書館', x: 308, y: 210 },
+                { id: 7, name: '獨立媒體盟', x: 210, y: 224 },
+                { id: 8, name: '觀眾社群',   x: 112, y: 210 }
             ];
-            const cx = 210, cy = 125;
+            const meshEdges = [
+                [1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8],[8,1],
+                [1,3],[1,7],[1,5],[2,4],[2,8],[2,6],[3,7],[3,5],[4,6],[4,8]
+            ];
+            const nmap = Object.fromEntries(p2pNodes.map(n => [n.id, n]));
 
-            let spokes = '';
-            ringNodes.forEach((n, i) => {
-                const nxt = ringNodes[(i + 1) % ringNodes.length];
-                spokes += `<line x1="${n.x}" y1="${n.y}" x2="${nxt.x}" y2="${nxt.y}" stroke="rgba(52,211,153,0.16)" stroke-width="1.2"/>`;
-                spokes += `<line id="ms_${n.id}" x1="${cx}" y1="${cy}" x2="${n.x}" y2="${n.y}" stroke="rgba(255,255,255,0.12)" stroke-width="1.2" stroke-dasharray="3 4"/>`;
-            });
+            const edgesSvg = meshEdges.map(([a, b]) =>
+                `<line class="stu-edge" id="se_${a}_${b}" x1="${nmap[a].x}" y1="${nmap[a].y}" x2="${nmap[b].x}" y2="${nmap[b].y}" stroke="rgba(52,211,153,0.22)" stroke-width="1.4"/>`
+            ).join('');
 
-            const nodesSvg = ringNodes.map(n => `
+            const nodesSvg = p2pNodes.map(n => `
                 <g class="stu-rnode" id="mn_${n.id}" data-id="${n.id}" data-name="${n.name}" style="cursor:pointer;">
-                    <circle class="mn-c" cx="${n.x}" cy="${n.y}" r="24" fill="#17281E" stroke="rgba(255,255,255,0.28)" stroke-width="1.8"/>
-                    <text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="#E5E7EB" font-size="9.5" font-weight="700">${n.name}</text>
-                    <text class="mn-t" x="${n.x}" y="${n.y + 10}" text-anchor="middle" fill="#9CA3AF" font-size="8.5" font-family="DM Mono">待命</text>
+                    <rect class="mn-c" x="${n.x - 42}" y="${n.y - 19}" width="84" height="38" rx="9" fill="#14291E" stroke="rgba(52,211,153,0.45)" stroke-width="1.6"/>
+                    <text x="${n.x}" y="${n.y - 3}" text-anchor="middle" fill="#ECFDF5" font-size="9.5" font-weight="700">${n.name}</text>
+                    <text class="mn-t" x="${n.x}" y="${n.y + 11}" text-anchor="middle" fill="#9CA3AF" font-size="8.5" font-family="DM Mono">待命</text>
                 </g>
             `).join('');
 
             container.innerHTML = `
                 <div class="lab-box">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                        <span class="lab-step-badge">實驗一｜送出瞬間全網同步記帳</span>
-                        <span id="mSyncCount" style="font-family:var(--font-mono); font-size:12px; color:#6EE7B7;">同步節點：0 / 8</span>
+                        <span class="lab-step-badge">實驗一｜P2P 節點互連同步記帳</span>
+                        <span id="mSyncCount" style="font-family:var(--font-mono); font-size:12px; color:#6EE7B7;">互連節點：0 / 8</span>
                     </div>
-                    <div class="lab-title">📡 放射廣播 ＋ 指紋卡榫區塊鏈</div>
+                    <div class="lab-title">🕸️ 無中央機房：節點跟節點直接串連記帳</div>
 
-                    <button type="button" class="amber-btn" id="btnBroadcastVideo" style="margin-bottom:10px;">📤 點擊發布原創短片《咖啡真相》</button>
+                    <button type="button" class="amber-btn" id="btnBroadcastVideo" style="margin-bottom:10px;">📤 點擊送出原創短片《咖啡真相》</button>
 
                     <div style="background:rgba(0,0,0,0.35); border-radius:14px; overflow:hidden; margin-bottom:10px;">
                         <svg id="stuSvgChain" viewBox="0 0 420 250" style="width:100%; display:block;">
-                            ${spokes}
+                            <text id="stuMeshHint" x="210" y="128" text-anchor="middle" fill="rgba(52,211,153,0.32)" font-size="9.5" font-weight="900">🕸️ P2P 點對點全網互連（無中央主機）</text>
+                            ${edgesSvg}
                             <g id="mLasers"></g>
                             <g id="mDots"></g>
                             ${nodesSvg}
-                            <g id="mHub">
-                                <rect x="148" y="98" width="124" height="54" rx="12" fill="#1E3F2B" stroke="#F0B45A" stroke-width="2"/>
-                                <text id="mHubT1" x="210" y="121" text-anchor="middle" fill="#F0B45A" font-size="10.5" font-weight="900">🎬 原創短片待發送</text>
-                                <text id="mHubT2" x="210" y="139" text-anchor="middle" fill="#D1FAE5" font-size="9.5" font-family="DM Mono">按上方按鈕廣播</text>
-                            </g>
                         </svg>
                     </div>
 
-                    <!-- Interlocking Puzzle Block Strip -->
                     <div id="stuPuzzleRow" class="blocks-chain hidden" style="font-size:11px; gap:4px; margin-bottom:10px;">
                         <div class="mini-block" style="padding:7px;"><strong>#101</strong><br>凸榫 <span style="color:#F59E0B">#3A9C</span></div>
                         <span id="j102" style="color:#34D399; font-weight:900;">▶</span>
@@ -753,21 +761,21 @@ class StudentClient {
                         </div>
                         <span id="j103" class="hidden" style="color:#34D399; font-weight:900;">▶</span>
                         <div class="mini-block hidden" id="block103" style="padding:7px;">
-                            <strong>#103 新交易</strong><br>扣住你的 <span style="color:#34D399">#8F4E</span>
+                            <strong>#103 後續紀錄</strong><br>扣住你的 <span style="color:#34D399">#8F4E</span>
                         </div>
                     </div>
 
-                    <div class="lab-prompt hidden" id="mPrompt">👆 已同步寫入 8 台獨立電腦！現在請「點擊任一顆圓形節點」試著偷改作者名字！</div>
+                    <div class="lab-prompt hidden" id="mPrompt">👆 8 台互連電腦已同時記帳！現在請「點擊任一顆節點」試著偷改作者名字！</div>
                     <div id="mFeedback" class="lab-feedback good hidden"></div>
                 </div>
 
                 <div class="lab-box hidden" id="stage2ChainWrap">
                     <span class="lab-step-badge">實驗二｜新媒體內容所有權（拔插頭換櫥窗）</span>
-                    <div class="lab-title">🔑 公開底片＋個人金鑰：平台只是取景窗</div>
+                    <div class="lab-title">🔑 P2P 帳本＋個人金鑰：平台只是外接螢幕</div>
                     <div class="net-stage">
                         <div class="fan-counter-pill" id="mFanCount">👥 鏈上鐵粉關係：30,000 人</div>
                         <div class="net-row">
-                            <div class="net-entity owner-glow" id="mCreatorBox">🔑 你的金鑰＋8節點帳本<br><small>永久保存作品與粉絲</small></div>
+                            <div class="net-entity owner-glow" id="mCreatorBox">🔑 你的金鑰＋8互連節點<br><small>永久保存作品與粉絲</small></div>
                             <div class="net-bridge" id="mBridge">🔌</div>
                             <div class="net-entity" id="mPlatBox">📺 舊媒體櫥窗 A<br><small>隨時可替換</small></div>
                         </div>
@@ -783,40 +791,63 @@ class StudentClient {
             const dots = container.querySelector('#mDots');
             const lasers = container.querySelector('#mLasers');
 
+            const getNeighbors = (id) => {
+                const res = [];
+                meshEdges.forEach(([a, b]) => {
+                    if (a === id) res.push({ pid: b, eid: `se_${a}_${b}` });
+                    else if (b === id) res.push({ pid: a, eid: `se_${a}_${b}` });
+                });
+                return res;
+            };
+
+            const markNodeOk = (id) => {
+                const g = container.querySelector(`#mn_${id}`);
+                g.querySelector('.mn-c').setAttribute('fill', '#16462D');
+                g.querySelector('.mn-c').setAttribute('stroke', '#34D399');
+                g.querySelector('.mn-t').textContent = '⛓️#8F4E';
+                g.querySelector('.mn-t').setAttribute('fill', '#6EE7B7');
+            };
+
             container.querySelector('#btnBroadcastVideo').addEventListener('click', (e) => {
                 e.target.classList.add('hidden');
-                container.querySelector('#mHubT1').textContent = '📡 放射廣播記帳中...';
-                container.querySelector('#mHubT2').textContent = '指紋 #8F4E';
-                let arrived = 0;
+                this.reportR5Progress('uploaded', 'P2P網狀節點');
+                const synced = new Set([1]);
+                markNodeOk(1);
+                container.querySelector('#mSyncCount').textContent = '互連節點：1 / 8';
 
-                ringNodes.forEach((n, idx) => {
-                    setTimeout(() => {
-                        const sp = container.querySelector(`#ms_${n.id}`);
-                        sp.setAttribute('stroke', '#34D399');
-                        sp.removeAttribute('stroke-dasharray');
-                        this.animateSvgDot(dots, cx, cy, n.x, n.y, '#F0B45A', 680, () => {
-                            arrived++;
-                            const g = container.querySelector(`#mn_${n.id}`);
-                            g.querySelector('.mn-c').setAttribute('fill', '#19452D');
-                            g.querySelector('.mn-c').setAttribute('stroke', '#34D399');
-                            g.querySelector('.mn-t').textContent = '✓#8F4E';
-                            g.querySelector('.mn-t').setAttribute('fill', '#6EE7B7');
-                            container.querySelector('#mSyncCount').textContent = `同步節點：${arrived} / 8`;
+                // Hop 1 from Node 1 -> connected peers -> Hop 2 to remaining peers!
+                getNeighbors(1).forEach(({ pid, eid }) => {
+                    container.querySelector(`#${eid}`).setAttribute('stroke', '#34D399');
+                    this.animateSvgDot(dots, nmap[1].x, nmap[1].y, nmap[pid].x, nmap[pid].y, '#F0B45A', 420, () => {
+                        synced.add(pid);
+                        markNodeOk(pid);
+                        container.querySelector('#mSyncCount').textContent = `互連節點：${synced.size} / 8`;
 
-                            if (arrived === 8) {
-                                broadcasted = true;
-                                container.querySelector('#mHubT1').textContent = '✅ 8/8 全網入帳完成';
-                                container.querySelector('#mHubT2').textContent = '點任一節點測試偷改';
-                                container.querySelector('#stuPuzzleRow').classList.remove('hidden');
-                                container.querySelector('#mPrompt').classList.remove('hidden');
-                                setTimeout(() => {
-                                    container.querySelector('#j103').classList.remove('hidden');
-                                    container.querySelector('#block103').classList.remove('hidden');
-                                }, 850);
+                        getNeighbors(pid).forEach(({ pid: p2, eid: e2 }) => {
+                            container.querySelector(`#${e2}`).setAttribute('stroke', '#34D399');
+                            if (p2 !== 1) {
+                                this.animateSvgDot(dots, nmap[pid].x, nmap[pid].y, nmap[p2].x, nmap[p2].y, '#34D399', 380, () => {
+                                    synced.add(p2);
+                                    markNodeOk(p2);
+                                    container.querySelector('#mSyncCount').textContent = `互連節點：${synced.size} / 8`;
+                                });
                             }
                         });
-                    }, idx * 100);
+                    });
                 });
+
+                setTimeout(() => {
+                    p2pNodes.forEach(n => markNodeOk(n.id));
+                    container.querySelectorAll('.stu-edge').forEach(el => el.setAttribute('stroke', '#34D399'));
+                    container.querySelector('#mSyncCount').textContent = '互連節點：8 / 8';
+                    broadcasted = true;
+                    container.querySelector('#stuPuzzleRow').classList.remove('hidden');
+                    container.querySelector('#mPrompt').classList.remove('hidden');
+                    setTimeout(() => {
+                        container.querySelector('#j103').classList.remove('hidden');
+                        container.querySelector('#block103').classList.remove('hidden');
+                    }, 550);
+                }, 900);
             });
 
             container.querySelectorAll('.stu-rnode').forEach(g => {
@@ -824,14 +855,14 @@ class StudentClient {
                     if (!broadcasted || tamperBusy) return;
                     tamperBusy = true;
                     const nid = Number(g.dataset.id);
-                    const nname = g.dataset.name;
-                    const target = ringNodes.find(x => x.id === nid);
+                    const nname = g.dataset.name.replace('🔑', '');
+                    this.reportR5Progress('tampered', nname);
+                    const target = nmap[nid];
                     const b102 = container.querySelector('#block102');
                     const b103 = container.querySelector('#block103');
                     const b102Hash = container.querySelector('#b102Hash');
                     const fb = container.querySelector('#mFeedback');
 
-                    // 1. Hacked node turns red & domino cracks #102 + #103!
                     g.querySelector('.mn-c').setAttribute('fill', '#5C1919');
                     g.querySelector('.mn-c').setAttribute('stroke', '#F87171');
                     g.querySelector('.mn-t').textContent = '✗#DEAD';
@@ -845,27 +876,23 @@ class StudentClient {
 
                     fb.classList.remove('hidden', 'good');
                     fb.classList.add('bad');
-                    fb.textContent = `🚨 「${nname}」節點遭偷改作者！指紋突變為 #DEAD，導致後面區塊 #103 卡榫跟著骨牌斷裂！`;
+                    fb.textContent = `🚨 「${nname}」遭偷改作者！相連節點立刻發現卡榫斷裂（已同步投影至教室大螢幕）！`;
 
-                    // 2. Other 7 nodes shoot green laser beams to overwrite & heal!
                     setTimeout(() => {
                         lasers.innerHTML = '';
-                        ringNodes.filter(x => x.id !== nid).forEach(other => {
+                        getNeighbors(nid).forEach(({ pid }) => {
+                            const other = nmap[pid];
                             const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line');
                             ln.setAttribute('x1', other.x); ln.setAttribute('y1', other.y);
                             ln.setAttribute('x2', target.x); ln.setAttribute('y2', target.y);
-                            ln.setAttribute('stroke', '#34D399'); ln.setAttribute('stroke-width', '2');
+                            ln.setAttribute('stroke', '#34D399'); ln.setAttribute('stroke-width', '2.4');
                             lasers.appendChild(ln);
-                            this.animateSvgDot(lasers, other.x, other.y, target.x, target.y, '#34D399', 550);
+                            this.animateSvgDot(lasers, other.x, other.y, target.x, target.y, '#34D399', 500);
                         });
 
                         setTimeout(() => {
                             lasers.innerHTML = '';
-                            g.querySelector('.mn-c').setAttribute('fill', '#19452D');
-                            g.querySelector('.mn-c').setAttribute('stroke', '#34D399');
-                            g.querySelector('.mn-t').textContent = '✓#8F4E';
-                            g.querySelector('.mn-t').setAttribute('fill', '#6EE7B7');
-
+                            markNodeOk(nid);
                             b102.classList.remove('cracked');
                             b103.classList.remove('cracked');
                             b102Hash.textContent = '#8F4E';
@@ -874,11 +901,11 @@ class StudentClient {
 
                             fb.classList.remove('bad');
                             fb.classList.add('good');
-                            fb.textContent = '🛡️ 竄改失敗！其餘 7 台節點啟動全網對帳（7 票一致 vs. 1 票異常），瞬間把假紀錄覆蓋還原！';
+                            fb.textContent = '🛡️ 竄改失敗！與它直接串連的節點互相比對帳本，0.5 秒將假資料覆蓋還原！';
                             container.querySelector('#stage2ChainWrap').classList.remove('hidden');
                             tamperBusy = false;
-                        }, 620);
-                    }, 1050);
+                        }, 560);
+                    }, 950);
                 });
             });
 
@@ -890,7 +917,7 @@ class StudentClient {
                 container.querySelector('#mFanCount').textContent = '👥 無損帶走鐵粉：30,000 / 30,000 (100%)';
 
                 const mfb = container.querySelector('#mMigrateFeedback');
-                mfb.textContent = '🎉 換平台就像換螢幕！因為底層 8 節點帳本與你的金鑰完好無損，3 萬名鐵粉與 $8,000 贊助一秒無損接軌！';
+                mfb.textContent = '🎉 換平台就像換螢幕！因為底層 8 顆互連節點帳本與你的金鑰完好無損，3 萬名鐵粉與 $8,000 贊助一秒無損接軌！';
                 mfb.classList.remove('hidden');
                 container.querySelector('#btnFinishR5Chain').classList.remove('hidden');
             });
@@ -911,7 +938,7 @@ class StudentClient {
             : '🟫 你剛才身處：傳統中心化體系組（無區塊鏈）';
 
         document.getElementById('revealGroupExplain').textContent = isChain
-            ? '從農業低利融資、衛星秒級理賠、EUDR 額度防偽，到第 5 關「5 節點防竄改＋一鍵帶走 3 萬粉絲」，你真正擁有了自己的數據與內容所有權！'
+            ? '從農業低利融資、衛星秒級理賠、EUDR 額度防偽，到第 5 關「8 節點互連防竄改＋一鍵帶走 3 萬粉絲」，你真正擁有了自己的數據與內容所有權！'
             : '從高利貸、勘災延誤、盤商跳票、Excel 連坐罰款，到第 5 關「單一資料庫被偷改名字＋平台停權粉絲歸零」，你親身經歷了中心化體系的結構困境！';
 
         document.getElementById('revMyCash').textContent = `$${st.cash.toLocaleString()}`;

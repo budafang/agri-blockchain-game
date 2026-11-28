@@ -123,7 +123,7 @@ export function evaluateStudent(st, seq) {
       logs[5] = '🎬 爆紅短片實驗：單一伺服器裡的作者名字一碰就被偷改覆蓋；平台先抽走 55% 分潤（剩 $1,200），隨後帳號遭無預警停權，3 萬名鐵粉與歷史作品瞬間歸零、帶不走！';
     } else {
       cash += 8000;
-      logs[5] = '🎬 爆紅短片實驗：5 節點共識瞬間攔截並自動修復被偷改的作者名字！面對舊平台惡意改版，你一鍵帶著 3 萬名鐵粉無損搬家至新媒體介面，觀眾贊助 $8,000 全額直達錢包！';
+      logs[5] = '🎬 爆紅短片實驗：全網 8 節點互連共識瞬間攔截並自動修復被偷改的作者名字！面對舊平台惡意改版，你一鍵帶著 3 萬名鐵粉無損搬家至新媒體介面，觀眾贊助 $8,000 全額直達錢包！';
     }
   }
 
@@ -368,6 +368,29 @@ export async function POST(request) {
       return Response.json(buildStudentPayload(evalStu, meta.step, summary));
     }
 
+    if (action === 'r5_progress') {
+      const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const stage = String(body.stage || '').trim().slice(0, 24);
+      const target = String(body.target || '').trim().slice(0, 24);
+      if (!token || !stage) {
+        return Response.json({ ok: false, error: '無效參數' }, { status: 400 });
+      }
+      const stu = await getStudentRaw(cache, room, token);
+      if (!stu) {
+        return Response.json({ ok: false, error: '找不到小農紀錄' }, { status: 404 });
+      }
+      stu.r5 = {
+        ...(stu.r5 || {}),
+        stage,
+        uploaded: true,
+        tampered: Boolean((stu.r5 && stu.r5.tampered) || stage === 'tampered' || stage === 'done'),
+        target: target || (stu.r5 && stu.r5.target) || (stu.group === 'trad' ? '中央機房' : '東京節點'),
+        ts: Date.now()
+      };
+      await saveStudentRaw(cache, room, token, stu);
+      return Response.json({ ok: true });
+    }
+
     if (action === 'answer') {
       const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
       const round = Number(body.round);
@@ -382,6 +405,16 @@ export async function POST(request) {
       }
       stu.answers = stu.answers || {};
       stu.answers[round] = choice;
+      if (round === 5) {
+        stu.r5 = {
+          ...(stu.r5 || {}),
+          stage: 'done',
+          uploaded: true,
+          tampered: true,
+          target: (stu.r5 && stu.r5.target) || (stu.group === 'trad' ? '中央機房' : '東京節點'),
+          ts: Date.now()
+        };
+      }
       await saveStudentRaw(cache, room, token, stu);
       metric('game.round_answer', 1, { round: String(round) });
 
@@ -393,6 +426,7 @@ export async function POST(request) {
       const count = Math.min(40, Math.max(1, Number(body.count) || 20));
       const meta = await getRoomMeta(cache, room);
       const baseNow = Date.now();
+      const botTargets = ['台北公證', '東京節點', '倫敦節點', '柏林節點', '大學圖書館', '獨立媒體盟'];
       for (let i = 0; i < count; i++) {
         const token = `bot_${baseNow.toString(36)}_${i}`;
         const sid = `SIM${String(101 + i)}`;
@@ -402,6 +436,13 @@ export async function POST(request) {
         for (let r = 1; r <= Math.min(5, meta.step); r++) {
           answers[r] = pickBotChoice(r);
         }
+        const r5 = answers[5] ? {
+          stage: 'done',
+          uploaded: true,
+          tampered: true,
+          target: group === 'trad' ? '中央機房' : botTargets[i % botTargets.length],
+          ts: baseNow + i * 50
+        } : undefined;
         await saveStudentRaw(cache, room, token, {
           token,
           studentId: sid,
@@ -409,7 +450,8 @@ export async function POST(request) {
           group,
           defaultRoll,
           joinedAt: baseNow + i,
-          answers
+          answers,
+          ...(r5 ? { r5 } : {})
         });
       }
       const { evaluated } = await loadAllRoomStudents(cache, room);
@@ -419,14 +461,26 @@ export async function POST(request) {
     if (action === 'auto_bot_answer') {
       const meta = await getRoomMeta(cache, room);
       const r = meta.step;
+      const botTargets = ['台北公證', '東京節點', '倫敦節點', '柏林節點', '大學圖書館', '獨立媒體盟'];
       if (r >= 1 && r <= 5) {
         const { evaluated } = await loadAllRoomStudents(cache, room);
+        let idx = 0;
         for (const s of evaluated) {
           if (s.isBot && !s.answers[r]) {
             const raw = await getStudentRaw(cache, room, s.token);
             if (raw) {
               raw.answers = raw.answers || {};
               raw.answers[r] = pickBotChoice(r);
+              if (r === 5) {
+                raw.r5 = {
+                  stage: 'done',
+                  uploaded: true,
+                  tampered: true,
+                  target: raw.group === 'trad' ? '中央機房' : botTargets[idx % botTargets.length],
+                  ts: Date.now() + idx * 40
+                };
+              }
+              idx++;
               await saveStudentRaw(cache, room, s.token, raw);
             }
           }
