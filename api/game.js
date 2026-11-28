@@ -288,9 +288,7 @@ export async function GET(request) {
       if (!raw) {
         return Response.json({ ok: false, error: '尚未加入房間' }, { status: 404 });
       }
-      const tokens = (await cache.get(`room_tokens:${room}`)) || [token];
-      const seq = Math.max(1, tokens.indexOf(token) + 1);
-      const evalStu = evaluateStudent(raw, seq);
+      const evalStu = evaluateStudent(raw, raw.seq || 1);
       const summary = meta.step === 6
         ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
         : null;
@@ -339,11 +337,17 @@ export async function POST(request) {
       const meta = await getRoomMeta(cache, room);
       let stu = await getStudentRaw(cache, room, token);
       if (!stu) {
-        const tokens = (await cache.get(`room_tokens:${room}`)) || [];
-        const group = (tokens.length + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
+        let existingCount = 0;
+        try {
+          const { blobs } = await list({ prefix: `rooms/${room}/stu_` });
+          existingCount = blobs.length;
+        } catch (_) {}
+        const seq = existingCount + 1;
+        const group = (existingCount + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
         const defaultRoll = (hashStr(studentId + token) % 100) < 38;
         stu = {
           token,
+          seq,
           studentId,
           isBot: false,
           group,
@@ -357,10 +361,10 @@ export async function POST(request) {
         stu.studentId = studentId;
         await saveStudentRaw(cache, room, token, stu);
       }
-      const tokens = (await cache.get(`room_tokens:${room}`)) || [token];
-      const seq = Math.max(1, tokens.indexOf(token) + 1);
-      const evalStu = evaluateStudent(stu, seq);
-      const summary = meta.step === 6 ? await cache.get(`room_summary:${room}`) : null;
+      const evalStu = evaluateStudent(stu, stu.seq || 1);
+      const summary = meta.step === 6
+        ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
+        : null;
       return Response.json(buildStudentPayload(evalStu, meta.step, summary));
     }
 
@@ -381,9 +385,7 @@ export async function POST(request) {
       await saveStudentRaw(cache, room, token, stu);
       metric('game.round_answer', 1, { round: String(round) });
 
-      const tokens = (await cache.get(`room_tokens:${room}`)) || [token];
-      const seq = Math.max(1, tokens.indexOf(token) + 1);
-      const evalStu = evaluateStudent(stu, seq);
+      const evalStu = evaluateStudent(stu, stu.seq || 1);
       return Response.json(buildStudentPayload(evalStu, meta.step, null));
     }
 
