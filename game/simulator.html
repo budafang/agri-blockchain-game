@@ -336,10 +336,10 @@ body {
 
         <div class="puzzle-strip">
             <div class="strip-label">
-                <span>⛓️ 8 個節點同時持有的「指紋卡榫區塊鏈」：後塊嵌前塊，偷改一塊全鏈警報</span>
+                <span id="chainStripLabel">⛓️ 8 個節點同時持有的「指紋卡榫區塊鏈」：後塊嵌前塊，偷改一塊全鏈警報</span>
                 <span id="chainHeightTag" style="color:var(--gold);">區塊高度：#101</span>
             </div>
-            <div class="blocks-row">
+            <div class="blocks-row" id="chainBlocksRowWrap">
                 <div class="p-block show" id="blk101">
                     <strong>#101 歷史區塊</strong><br>
                     前指紋 <span class="hash-tag" style="background:#374151; color:#fff;">#09A1</span>
@@ -358,6 +358,7 @@ body {
                     封存鎖死
                 </div>
             </div>
+            <div id="chainCustomStrip" style="display:none;"></div>
         </div>
 
         <div class="status-bar" id="chainStatus">觀察右側：中間沒有任何中央伺服器，8 台節點透過 18 條點對點網路線直接互連！</div>
@@ -442,6 +443,9 @@ class P2PDualSimulator {
         document.getElementById('tradLedgerCount').textContent = '帳本數：0';
         document.getElementById('chainLedgerCount').textContent = '互連同步節點：0 / 8';
         document.getElementById('chainHeightTag').textContent = '區塊高度：#101';
+        document.getElementById('chainStripLabel').textContent = '⛓️ 8 個節點同時持有的「指紋卡榫區塊鏈」：後塊嵌前塊，偷改一塊全鏈警報';
+        document.getElementById('chainBlocksRowWrap').style.display = 'flex';
+        document.getElementById('chainCustomStrip').style.display = 'none';
         document.getElementById('tradDbRow').innerHTML = '尚未發布作品（請點擊上方「① 發布原創影片」）';
 
         ['blk102', 'blk103', 'joint102', 'joint103'].forEach(id => {
@@ -684,6 +688,23 @@ class P2PDualSimulator {
        EXPERIMENT 2: TAMPER NODE -> PEER-TO-PEER MESH VERIFICATION HEAL
        =========================================================== */
     triggerTamper(targetNodeId = 3) {
+        document.getElementById('chainStripLabel').textContent = '⛓️ 8 個節點同時持有的「指紋卡榫區塊鏈」：後塊嵌前塊，偷改一塊全鏈警報';
+        document.getElementById('chainBlocksRowWrap').style.display = 'flex';
+        document.getElementById('chainCustomStrip').style.display = 'none';
+        // If user switched from Scene 3 or Scene 4, restore P2P mesh SVG first!
+        if (!this.svgChain.querySelector('#cnode_1')) {
+            this.drawTradStarSvg();
+            this.drawChainMeshSvg();
+            P2P_NODES.forEach(n => this.stampNodeRecorded(n.id));
+            this.svgChain.querySelectorAll('.mesh-edge').forEach(el => {
+                el.setAttribute('stroke', '#34D399');
+                el.setAttribute('stroke-width', '2.4');
+            });
+            document.getElementById('joint102').classList.add('show');
+            document.getElementById('blk102').classList.add('show', 'mine');
+            document.getElementById('joint103').classList.add('show');
+            document.getElementById('blk103').classList.add('show');
+        }
         const fakeName = (document.getElementById('inpFakeAuthor').value || '盜片行銷號').trim();
         const nodeMap = Object.fromEntries(P2P_NODES.map(n => [n.id, n]));
         const target = nodeMap[targetNodeId] || nodeMap[3];
@@ -763,78 +784,268 @@ class P2PDualSimulator {
     }
 
     /* ===========================================================
-       EXPERIMENT 3: $100 AUDIENCE TIP -> P2P DIRECT SMART SPLIT
+       EXPERIMENT 3: $100 AUDIENCE TIP -> RESERVOIR SIPHON vs. 3-PIPE SMART CONTRACT
        =========================================================== */
     runExp3Revenue() {
-        const go = () => {
-            this.setActiveBtn('btnExp3');
-            document.getElementById('tamperBar').classList.remove('show');
-            this.svgChain.querySelector('#storefrontLens').style.display = 'none';
-            const nodeMap = Object.fromEntries(P2P_NODES.map(n => [n.id, n]));
+        this.clearTimers();
+        this.setActiveBtn('btnExp3');
+        document.getElementById('tamperBar').classList.remove('show');
+        document.getElementById('tradLedgerCount').textContent = '金流模式：平台中央水庫截留';
+        document.getElementById('chainLedgerCount').textContent = '金流模式：P2P 智慧合約零秒三路分流';
 
-            // LEFT: $100 trapped in central server reservoir
-            const tradP = this.svgTrad.querySelector('#tradParticles');
-            this.animatePacket(tradP, 95, 66, 340, 145, '#F0B45A', 680, () => {
-                this.svgTrad.querySelector('#tradSrvSub1').textContent = '💰 觀眾投幣 $100 先進平台中央水庫';
-                this.svgTrad.querySelector('#tradSrvSub2').textContent = '平台抽走 -$55 (55%) ｜ 剩 $45 壓帳 60 天';
-                this.setStatus('trad', '💸 中心化抽成：$100 必須先經過中間的平台公司水庫，被抽走 55% 過路費，共同創作者與讀者分到 $0！', 'warn');
+        // LEFT SCENE: Giant Platform Water Tank siphoning $55 (55%), freezing $45 for 60 days, $0 to co-creators/readers
+        this.svgTrad.innerHTML = `
+            <!-- Top Audience Coin Input -->
+            <rect x="24" y="24" width="146" height="48" rx="24" fill="#292524" stroke="#F0B45A" stroke-width="2"/>
+            <text x="97" y="45" text-anchor="middle" fill="#F0B45A" font-size="12.5" font-weight="900">👤 觀眾投幣贊助</text>
+            <text x="97" y="62" text-anchor="middle" fill="#FFF" font-size="12" font-family="DM Mono">$100.00</text>
+
+            <!-- Thick input pipe into Platform Reservoir -->
+            <path d="M 170 48 L 235 110" stroke="#F0B45A" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+            <!-- Platform Giant Blackbox Reservoir -->
+            <rect x="210" y="62" width="260" height="136" rx="18" fill="#3B1818" stroke="#EF4444" stroke-width="3"/>
+            <rect id="tradSiphonFill" x="214" y="138" width="252" height="56" rx="14" fill="rgba(239,68,68,0.28)"/>
+            <text x="340" y="92" text-anchor="middle" fill="#FCA5A5" font-size="15" font-weight="900">🏦 平台中央金流水庫（黑箱結算）</text>
+            <text id="tradCutBig" x="340" y="128" text-anchor="middle" fill="#F87171" font-size="22" font-weight="900" font-family="DM Mono">平台先抽走 -$55 (55%)</text>
+            <text x="340" y="156" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="700">🔒 剩餘款項壓帳期：凍結 60 天後才撥款</text>
+            <text x="340" y="180" text-anchor="middle" fill="#9CA3AF" font-size="11">（不支援共同創作者與讀者自動分潤）</text>
+
+            <!-- Output Pipes to 3 People at Bottom -->
+            <line x1="265" y1="198" x2="120" y2="262" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6 5"/>
+            <line x1="340" y1="198" x2="340" y2="262" stroke="#52525B" stroke-width="2" stroke-dasharray="4 6"/>
+            <line x1="415" y1="198" x2="560" y2="262" stroke="#52525B" stroke-width="2" stroke-dasharray="4 6"/>
+
+            <!-- Recipient 1: Creator -->
+            <rect x="30" y="262" width="180" height="64" rx="12" fill="#27201A" stroke="#F59E0B" stroke-width="2"/>
+            <text x="120" y="285" text-anchor="middle" fill="#FDE68A" font-size="12.5" font-weight="700">🎬 原創作者：陳小農</text>
+            <text id="tradCreatorAmt" x="120" y="312" text-anchor="middle" fill="#FBBF24" font-size="17" font-weight="900" font-family="DM Mono">⏳ 待領 $45 (鎖60天)</text>
+
+            <!-- Recipient 2: Co-Creator -->
+            <rect x="250" y="262" width="180" height="64" rx="12" fill="#1C1F1D" stroke="#52525B" stroke-width="1.5" opacity="0.65"/>
+            <text x="340" y="285" text-anchor="middle" fill="#A1A1AA" font-size="12.5" font-weight="700">🎥 共同攝影剪輯</text>
+            <text x="340" y="312" text-anchor="middle" fill="#71717A" font-size="17" font-weight="900" font-family="DM Mono">$0（無分潤機制）</text>
+
+            <!-- Recipient 3: Early Reader -->
+            <rect x="470" y="262" width="180" height="64" rx="12" fill="#1C1F1D" stroke="#52525B" stroke-width="1.5" opacity="0.65"/>
+            <text x="560" y="285" text-anchor="middle" fill="#A1A1AA" font-size="12.5" font-weight="700">👥 早期轉發鐵粉</text>
+            <text x="560" y="312" text-anchor="middle" fill="#71717A" font-size="17" font-weight="900" font-family="DM Mono">$0（免費幫平台打工）</text>
+
+            <g id="exp3TradAnim"></g>
+        `;
+
+        // RIGHT SCENE: Transparent P2P Smart Contract Valve splitting $100 instantly into 3 glowing pipes ($60 / $25 / $15)
+        const faintMesh = MESH_EDGES.map(([a, b]) => {
+            const na = P2P_NODES[a - 1], nb = P2P_NODES[b - 1];
+            return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}" stroke="rgba(52,211,153,0.09)" stroke-width="1.2"/>`;
+        }).join('');
+
+        this.svgChain.innerHTML = `
+            ${faintMesh}
+            <!-- Top Audience Wallet -->
+            <rect x="24" y="24" width="152" height="48" rx="24" fill="#143624" stroke="#F0B45A" stroke-width="2.2"/>
+            <text x="100" y="45" text-anchor="middle" fill="#F0B45A" font-size="12.5" font-weight="900">👥 觀眾錢包直接投幣</text>
+            <text x="100" y="62" text-anchor="middle" fill="#FFF" font-size="12" font-family="DM Mono">$100.00 上鏈觸發</text>
+
+            <path d="M 176 48 L 245 102" stroke="#F0B45A" stroke-width="6" fill="none" stroke-linecap="round"/>
+
+            <!-- Transparent On-Chain Smart Contract Splitter -->
+            <rect x="215" y="72" width="250" height="104" rx="18" fill="#123826" stroke="#34D399" stroke-width="2.8"/>
+            <text x="340" y="100" text-anchor="middle" fill="#6EE7B7" font-size="15" font-weight="900">⚙️ 鏈上智慧合約自動分流閥</text>
+            <text x="340" y="126" text-anchor="middle" fill="#FFF" font-size="15" font-weight="900" font-family="DM Mono">平台抽成 $0 ｜ 0.5 秒自動拆帳</text>
+            <text x="340" y="152" text-anchor="middle" fill="#A7F3D0" font-size="12">規則寫死於 P2P 區塊鏈：60% 原創 / 25% 共創 / 15% 早期讀者</text>
+
+            <!-- 3 Glowing Split Pipes (Proportional widths!) -->
+            <path d="M 265 176 L 120 256" stroke="#34D399" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M 340 176 L 340 256" stroke="#60A5FA" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <path d="M 415 176 L 560 256" stroke="#F0B45A" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+            <!-- Pipe Percentage Pills -->
+            <rect x="155" y="202" width="64" height="22" rx="11" fill="#065F46"/><text x="187" y="217" text-anchor="middle" fill="#6EE7B7" font-size="11.5" font-weight="900" font-family="DM Mono">60%</text>
+            <rect x="308" y="202" width="64" height="22" rx="11" fill="#1E3A8A"/><text x="340" y="217" text-anchor="middle" fill="#93C5FD" font-size="11.5" font-weight="900" font-family="DM Mono">25%</text>
+            <rect x="462" y="202" width="64" height="22" rx="11" fill="#78350F"/><text x="494" y="217" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="900" font-family="DM Mono">15%</text>
+
+            <!-- Recipient 1: Creator (+60) -->
+            <rect x="26" y="256" width="188" height="70" rx="14" fill="#14432B" stroke="#34D399" stroke-width="2.5"/>
+            <text x="120" y="280" text-anchor="middle" fill="#D1FAE5" font-size="12.5" font-weight="700">🔑 原創作者：陳小農</text>
+            <text x="120" y="310" text-anchor="middle" fill="#34D399" font-size="21" font-weight="900" font-family="DM Mono">+$60 秒入帳！</text>
+
+            <!-- Recipient 2: Co-Creator (+25) -->
+            <rect x="246" y="256" width="188" height="70" rx="14" fill="#172B4D" stroke="#60A5FA" stroke-width="2.5"/>
+            <text x="340" y="280" text-anchor="middle" fill="#DBEAFE" font-size="12.5" font-weight="700">🎥 共同攝影剪輯夥伴</text>
+            <text x="340" y="310" text-anchor="middle" fill="#60A5FA" font-size="21" font-weight="900" font-family="DM Mono">+$25 秒入帳！</text>
+
+            <!-- Recipient 3: Early Supporter Reader (+15) -->
+            <rect x="466" y="256" width="188" height="70" rx="14" fill="#3B2712" stroke="#F0B45A" stroke-width="2.5"/>
+            <text x="560" y="280" text-anchor="middle" fill="#FEF3C7" font-size="12.5" font-weight="700">🌟 早期支持轉發鐵粉</text>
+            <text x="560" y="310" text-anchor="middle" fill="#F0B45A" font-size="21" font-weight="900" font-family="DM Mono">+$15 秒入帳！</text>
+
+            <g id="exp3ChainAnim"></g>
+        `;
+
+        // Animate flowing coins on both sides!
+        const tAnim = this.svgTrad.querySelector('#exp3TradAnim');
+        const cAnim = this.svgChain.querySelector('#exp3ChainAnim');
+        const fireCoins = () => {
+            this.animatePacket(tAnim, 170, 48, 250, 110, '#F0B45A', 520, () => {
+                this.animatePacket(tAnim, 265, 198, 120, 262, '#F59E0B', 750);
             });
-
-            // RIGHT: Node #8 (Audience) routes directly along P2P links to Creator (#1: $60), Media Co-creator (#7: $25), Early Supporter (#2: $15)!
-            const chainP = this.svgChain.querySelector('#chainParticles');
-            const aud = nodeMap[8];
-            this.svgChain.querySelector('#meshCenterHint').textContent = '⚡ 鏈上智能合約自動拆帳：$60 原作者 / $25 共創 / $15 早期讀者';
-            this.animatePacket(chainP, aud.x, aud.y, nodeMap[1].x, nodeMap[1].y, '#34D399', 620);
-            this.animatePacket(chainP, aud.x, aud.y, nodeMap[7].x, nodeMap[7].y, '#60A5FA', 620);
-            this.animatePacket(chainP, aud.x, aud.y, nodeMap[2].x, nodeMap[2].y, '#F0B45A', 620);
-            this.setStatus('chain', '⚡ P2P 點對點直接分潤：不經過任何平台水庫，觀眾投幣 $100 沿網狀線路 0.5 秒直達「原作者 $60 ＋ 獨立媒體 $25 ＋ 早期支持者 $15」！', 'ok');
+            this.animatePacket(cAnim, 176, 48, 260, 105, '#F0B45A', 420, () => {
+                this.animatePacket(cAnim, 265, 176, 120, 256, '#34D399', 480);
+                this.animatePacket(cAnim, 340, 176, 340, 256, '#60A5FA', 480);
+                this.animatePacket(cAnim, 415, 176, 560, 256, '#F0B45A', 480);
+            });
         };
-        if (!this.published) this.runExp1Publish(go); else go();
+        fireCoins();
+        this.later(fireCoins, 1200);
+
+        // Update bottom visual strips with proportional $100 split bars!
+        document.getElementById('tradDbRow').innerHTML = `
+            <div style="display:flex; width:100%; height:28px; border-radius:8px; overflow:hidden; font-size:12.5px; font-weight:900; line-height:28px; text-align:center;">
+                <div style="width:55%; background:#DC2626; color:#fff;">🏦 平台抽走 $55 (55%)</div>
+                <div style="width:45%; background:#D97706; color:#000;">⏳ 作者 $45 (鎖60天)</div>
+            </div>
+        `;
+        document.getElementById('chainStripLabel').textContent = '💰 $100 鏈上智慧合約拆帳比例（0% 平台過路費、0 秒壓帳期）';
+        document.getElementById('chainHeightTag').textContent = '合約狀態：0.5 秒結算完畢';
+        document.getElementById('chainBlocksRowWrap').style.display = 'none';
+        const cStrip = document.getElementById('chainCustomStrip');
+        cStrip.style.display = 'block';
+        cStrip.innerHTML = `
+            <div style="display:flex; width:100%; height:28px; border-radius:8px; overflow:hidden; font-size:12.5px; font-weight:900; line-height:28px; text-align:center;">
+                <div style="width:60%; background:#10B981; color:#000;">🔑 原作者 $60 (60%)</div>
+                <div style="width:25%; background:#3B82F6; color:#fff;">🎥 共創 $25 (25%)</div>
+                <div style="width:15%; background:#F59E0B; color:#000;">🌟 讀者 $15</div>
+            </div>
+        `;
+        this.setStatus('trad', '💸 中心化金流：$100 先進平台公司大水庫被砍走 55%，剩 $45 還要等 60 天結算，共創夥伴與讀者 $0！', 'warn');
+        this.setStatus('chain', '⚡ 新媒體共創分潤：不經過任何平台口袋，智慧合約 0.5 秒把 $100 自動拆給「原作者 $60 ＋ 攝影夥伴 $25 ＋ 早期鐵粉 $15」！', 'ok');
     }
 
     /* ===========================================================
-       EXPERIMENT 4: PLATFORM BAN VS PLUGGABLE MEDIA LENS ON P2P MESH
+       EXPERIMENT 4: PLATFORM BAN (0 FANS) vs. UNPLUG OLD SITE A -> PLUG NEW SITE B (30,000 FANS)
        =========================================================== */
     runExp4Migration() {
-        const go = () => {
-            this.setActiveBtn('btnExp4');
-            document.getElementById('tamperBar').classList.remove('show');
+        this.clearTimers();
+        this.setActiveBtn('btnExp4');
+        document.getElementById('tamperBar').classList.remove('show');
+        document.getElementById('tradLedgerCount').textContent = '搬家結果：粉絲鎖死歸 0';
+        document.getElementById('chainLedgerCount').textContent = '搬家結果：30,000 鐵粉 100% 帶著走';
 
-            // LEFT: Central server locks out creator -> 0 fans!
-            this.svgTrad.querySelector('#tradUploadLine').setAttribute('stroke', '#EF4444');
-            this.svgTrad.querySelector('#tradServerRect').setAttribute('stroke', '#EF4444');
-            this.svgTrad.querySelector('#tradSrvSub1').textContent = '🚫 平台無預警停權 ／ 演算法限流 -95%';
-            this.svgTrad.querySelector('#tradSrvSub2').textContent = '30,000 名鐵粉鎖死在中央機房內';
-            this.svgTrad.querySelector('#tradShutter').textContent = '✂️ 連線切斷！可帶走粉絲：0 人';
-            document.getElementById('tradDbRow').innerHTML =
-                `❌ 帳號遭停權封鎖！去新平台重開帳號 ➔ <strong>歷史作品：0 ｜ 可帶走粉絲：0 / 30,000</strong>`;
-            this.setStatus('trad', '✂️ 中心化悲歌：因為所有粉絲關係與作品都鎖在中間那台公司伺服器，一旦停權斷線，心血瞬間歸零！', 'warn');
+        // LEFT SCENE: Old Platform A locks 30,000 fans behind RED IRON BARS -> Creator moves to New Platform B with ZERO (0) fans!
+        this.svgTrad.innerHTML = `
+            <!-- Left Box: Old Platform A (Locked Cage!) -->
+            <rect x="28" y="42" width="256" height="196" rx="16" fill="#3B1515" stroke="#EF4444" stroke-width="3"/>
+            <!-- Red Iron Cage Bars -->
+            <line x1="75" y1="42" x2="75" y2="238" stroke="rgba(239,68,68,0.32)" stroke-width="6"/>
+            <line x1="130" y1="42" x2="130" y2="238" stroke="rgba(239,68,68,0.32)" stroke-width="6"/>
+            <line x1="185" y1="42" x2="185" y2="238" stroke="rgba(239,68,68,0.32)" stroke-width="6"/>
+            <line x1="240" y1="42" x2="240" y2="238" stroke="rgba(239,68,68,0.32)" stroke-width="6"/>
 
-            // RIGHT: External lens A closes, P2P mesh stays 100% alive, External lens B plugs right onto the mesh!
-            const lens = this.svgChain.querySelector('#storefrontLens');
-            const lensRect = this.svgChain.querySelector('#lensRect');
-            const lensTitle = this.svgChain.querySelector('#lensTitle');
-            const lensSub = this.svgChain.querySelector('#lensSub');
-            lens.style.display = 'block';
+            <rect x="46" y="58" width="220" height="32" rx="8" fill="#991B1B"/>
+            <text x="156" y="79" text-anchor="middle" fill="#FFF" font-size="13.5" font-weight="900">🚫 舊平台 A：帳號無預警停權！</text>
+            <text x="156" y="122" text-anchor="middle" fill="#FECACA" font-size="16" font-weight="900">🔒 30,000 名鐵粉名單</text>
+            <text x="156" y="148" text-anchor="middle" fill="#FECACA" font-size="15" font-weight="900">🔒 100 部歷史原創短片</text>
+            <text x="156" y="186" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="700">全部鎖死在平台機房鐵籠內</text>
+            <text x="156" y="212" text-anchor="middle" fill="#F87171" font-size="12" font-weight="900">（不准匯出・不准帶走）</text>
 
-            lensRect.setAttribute('fill', '#374151');
-            lensRect.setAttribute('stroke', '#F87171');
-            lensTitle.textContent = '❌ 舊媒體網站 A 倒閉停用';
-            lensSub.textContent = '外圍 8 顆互連節點帳本 100% 完好！';
-            this.setStatus('chain', '🔌 舊網站只是「外接螢幕」！就算舊網站關閉，底下 8 顆互連節點上的作品與 3 萬粉絲關係完全不受影響...', '');
+            <!-- Broken Arrow in Middle -->
+            <text x="340" y="126" text-anchor="middle" fill="#EF4444" font-size="26" font-weight="900">✂️</text>
+            <text x="340" y="152" text-anchor="middle" fill="#FCA5A5" font-size="12" font-weight="900">兩手空空</text>
+            <text x="340" y="170" text-anchor="middle" fill="#9CA3AF" font-size="11">重開帳號 ➔</text>
 
-            this.later(() => {
-                lensRect.setAttribute('fill', '#14532D');
-                lensRect.setAttribute('stroke', '#F0B45A');
-                lensTitle.textContent = '✨ 新媒體櫥窗 B 一秒接軌讀取';
-                lensSub.textContent = '🔑 憑個人私鑰帶走 30,000 鐵粉 (100%)';
+            <!-- Right Box: New Platform B (0 Fans, Empty!) -->
+            <rect x="396" y="42" width="256" height="196" rx="16" fill="#1E2220" stroke="#71717A" stroke-width="2.5" stroke-dasharray="7 5"/>
+            <text x="524" y="78" text-anchor="middle" fill="#D4D4D8" font-size="14.5" font-weight="900">📺 去新平台 B 重新開張</text>
+            <text x="524" y="136" text-anchor="middle" fill="#F87171" font-size="34" font-weight="900" font-family="DM Mono">0 粉絲</text>
+            <text x="524" y="170" text-anchor="middle" fill="#A1A1AA" font-size="14" font-weight="700">歷史作品：0 部</text>
+            <text x="524" y="206" text-anchor="middle" fill="#9CA3AF" font-size="12">多年心血歸零，只能重頭求大家追蹤</text>
 
-                const chainP = this.svgChain.querySelector('#chainParticles');
-                P2P_NODES.forEach(n => this.animatePacket(chainP, n.x, n.y, 340, 172, '#34D399', 520));
-                this.setStatus('chain', '🔑 真正擁有內容所有權：資料在 P2P 互連節點上、鑰匙在你手裡，換新媒體平台就像換電視螢幕，3 萬鐵粉 100% 帶著走！', 'ok');
-            }, 1050);
+            <!-- Creator helpless at bottom -->
+            <rect x="200" y="266" width="280" height="52" rx="26" fill="#2A1F1A" stroke="#EF4444" stroke-width="2"/>
+            <text x="340" y="297" text-anchor="middle" fill="#FECACA" font-size="13.5" font-weight="900">😭 原創作者：沒有私鑰所有權，淪為平台數位佃農</text>
+        `;
+
+        document.getElementById('tradDbRow').innerHTML =
+            `❌ <strong style="color:#F87171;">傳統平台搬家結果：舊平台鎖死 30,000 人 ➔ 新平台可帶走粉絲 = 0 人（流失率 100%）</strong>`;
+
+        // RIGHT SCENE: TWO-LAYER ARCHITECTURE!
+        // Top Half = Old Website A (Unplugged X) vs. New Website B (Plugged in, lighting up with 30,000 fans!)
+        // Bottom Half = Intact 8-Node Interconnected P2P Blockchain Base Layer + Creator Private Key!
+        const baseNodes = [
+            { x: 65, y: 262, t: '🔑你的私鑰' }, { x: 145, y: 298, t: '🏛️台北' },
+            { x: 240, y: 260, t: '🗼東京' },   { x: 340, y: 300, t: '🌉倫敦' },
+            { x: 440, y: 260, t: '⚙️柏林' },   { x: 535, y: 298, t: '📚圖書館' },
+            { x: 615, y: 262, t: '📰媒體盟' }
+        ];
+        let baseWires = '';
+        for (let i = 0; i < baseNodes.length; i++) {
+            for (let j = i + 1; j < baseNodes.length; j++) {
+                if (j - i <= 2) {
+                    baseWires += `<line x1="${baseNodes[i].x}" y1="${baseNodes[i].y}" x2="${baseNodes[j].x}" y2="${baseNodes[j].y}" stroke="#34D399" stroke-width="2"/>`;
+                }
+            }
+        }
+
+        this.svgChain.innerHTML = `
+            <!-- TOP LEFT: Old Storefront A (Shut down / Unplugged) -->
+            <g id="oldStoreA">
+                <rect x="28" y="24" width="256" height="138" rx="16" fill="#1F2422" stroke="#6B7280" stroke-width="2" stroke-dasharray="6 4" opacity="0.62"/>
+                <text x="156" y="56" text-anchor="middle" fill="#9CA3AF" font-size="14" font-weight="900">📺 舊媒體網站 A（惡意抽成/倒閉）</text>
+                <text x="156" y="92" text-anchor="middle" fill="#F87171" font-size="22" font-weight="900">🔌 插頭已拔除停用</text>
+                <text x="156" y="122" text-anchor="middle" fill="#9CA3AF" font-size="12">網站只是「外接螢幕」，關掉也不傷底片！</text>
+                <text x="156" y="146" text-anchor="middle" fill="#6B7280" font-size="11">✖ 已切斷讀取權限</text>
+            </g>
+
+            <!-- Swing Arrow from A to B -->
+            <text x="340" y="84" text-anchor="middle" fill="#F0B45A" font-size="22" font-weight="900">🔌➜</text>
+            <text x="340" y="108" text-anchor="middle" fill="#FDE68A" font-size="11.5" font-weight="900">一鍵換螢幕</text>
+
+            <!-- TOP RIGHT: New Storefront B (Lights up with 30,000 Fans!) -->
+            <g id="newStoreB">
+                <rect id="newStoreBRect" x="396" y="24" width="256" height="138" rx="16" fill="#134E32" stroke="#F0B45A" stroke-width="3"/>
+                <text x="524" y="54" text-anchor="middle" fill="#F0B45A" font-size="14.5" font-weight="900">✨ 新媒體櫥窗 B（0 抽成新平台）</text>
+                <text id="newStoreBFans" x="524" y="96" text-anchor="middle" fill="#34D399" font-size="28" font-weight="900" font-family="DM Mono">30,000 鐵粉！</text>
+                <text x="524" y="124" text-anchor="middle" fill="#ECFDF5" font-size="13" font-weight="700">🎬 100 部歷史作品 100% 原地顯示</text>
+                <text x="524" y="146" text-anchor="middle" fill="#6EE7B7" font-size="11.5" font-weight="700">✓ 簽署個人私鑰，1 秒無損接軌</text>
+            </g>
+
+            <!-- Glowing Plug Cable connecting P2P Mesh Base up into New Storefront B! -->
+            <path id="plugCableB" d="M 340 212 C 420 205, 490 195, 524 162" stroke="#F0B45A" stroke-width="5" fill="none"/>
+
+            <!-- BOTTOM HALF: Permanent P2P Interconnected Mesh Ledger Base -->
+            <rect x="20" y="206" width="640" height="122" rx="16" fill="rgba(16, 185, 129, 0.1)" stroke="#34D399" stroke-width="2"/>
+            <text x="340" y="229" text-anchor="middle" fill="#6EE7B7" font-size="13" font-weight="900">🕸️ 底層 P2P 互連區塊鏈帳本（永久保存「作品指紋 ＋ 30,000 名粉絲訂閱關係」，任何網站倒閉都不受影響！）</text>
+            ${baseWires}
+            ${baseNodes.map(n => `
+                <g>
+                    <rect x="${n.x - 42}" y="${n.y - 16}" width="84" height="32" rx="8" fill="#16462D" stroke="#34D399" stroke-width="1.8"/>
+                    <text x="${n.x}" y="${n.y + 4}" text-anchor="middle" fill="#ECFDF5" font-size="10.5" font-weight="700">${n.t}</text>
+                </g>
+            `).join('')}
+            <g id="exp4ChainAnim"></g>
+        `;
+
+        // Stream emerald data particles up from P2P Mesh Base into New Storefront B!
+        const cAnim = this.svgChain.querySelector('#exp4ChainAnim');
+        const pulseUp = () => {
+            baseNodes.forEach((n, idx) => {
+                this.later(() => {
+                    this.animatePacket(cAnim, n.x, n.y, 524, 152, '#34D399', 560);
+                }, idx * 70);
+            });
         };
-        if (!this.published) this.runExp1Publish(go); else go();
+        pulseUp();
+        this.later(pulseUp, 1100);
+
+        this.setStatus('trad', '✂️ 中心化平台停權：30,000 名鐵粉被鎖在舊平台鐵籠裡，去新平台重開帳號變成「0 粉絲」！', 'warn');
+        document.getElementById('chainStripLabel').textContent = '🔑 跨平台粉絲與作品可攜性驗證（內容所有權在創作者手裡）';
+        document.getElementById('chainHeightTag').textContent = '粉絲保留率：100%';
+        document.getElementById('chainBlocksRowWrap').style.display = 'none';
+        const cStrip4 = document.getElementById('chainCustomStrip');
+        cStrip4.style.display = 'block';
+        cStrip4.innerHTML = `<div style="font-family:var(--font-mono); font-size:13px; color:#6EE7B7; padding:8px 12px; background:rgba(16,185,129,0.14); border:1px solid #34D399; border-radius:8px; font-weight:700;">✅ 區塊鏈搬家結果：舊網站 A 拔除插頭 ➔ 新媒體櫥窗 B 完整顯示 30,000 鐵粉（流失率 0%）</div>`;
+        this.setStatus('chain', '🔑 新媒體所有權革命：底層 P2P 互連帳本不滅，拔掉舊網站 A 插頭、插上新媒體櫥窗 B，30,000 鐵粉 100% 瞬間同步！', 'ok');
     }
 }
 
