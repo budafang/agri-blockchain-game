@@ -1,12 +1,13 @@
 import { getCache, metric } from '@vercel/functions';
 
-// Storage: Vercel Runtime Cache only (6 h per room). Vercel Blob was dropped on 2026-12-02 after
-// the store was suspended (BlobStoreSuspendedError); the teacher's list() poll every 1.8 s
-// is the likely cause of the quota use.
-// Room roster is split into shards so simultaneous joins rarely touch the same key, and every
-// student poll re-adds its own token, so a lost write heals within one poll cycle.
+// Storage: Vercel Runtime Cache only (6 h per room), same pattern as the brand course W12 lab.
+// Vercel Blob was dropped on 2026-12-02 after the store was suspended (BlobStoreSuspendedError).
+// Runtime Cache is not strongly consistent, so no key is read-modify-written by more than one
+// writer: each student owns one slot (hash of token, linear probing on collision), and the room
+// record (step, group map) is written only by the teacher. The teacher reads every slot per poll.
 const TTL = 21600; // 6 hours
-const SHARDS = 12;
+const CAPACITY = 512;
+const PROBES = 8;
 
 function hashStr(str) {
   let h = 2166136261;
@@ -155,68 +156,79 @@ export function evaluateStudent(st, seq) {
 
 async function getRoomMeta(cache, room) {
   const meta = await cache.get(`room_meta:${room}`);
-  return meta || { roomCode: room, step: 0, createdAt: Date.now() };
+  return meta || { roomCode: room, step: 0, createdAt: 0 };
 }
 
 async function saveRoomMeta(cache, room, meta) {
   await cache.set(`room_meta:${room}`, meta, { ttl: TTL });
 }
 
-async function getStudentRaw(cache, room, token) {
-  return (await cache.get(`stu:${room}:${token}`)) || null;
-}
+const slotKey = (room, i) => `slot:${room}:${i}`;
+const isCurrent = (rec, meta) => Boolean(rec && rec.token && (rec.joinedAt || 0) >= (meta.createdAt || 0));
 
-const shardKey = (room, token) => `room_tok:${room}:${hashStr(token) % SHARDS}`;
-
-// Idempotent: called on every write and every student poll, so a token lost to a concurrent
-// read-modify-write on the same shard is re-added within one poll cycle.
-async function ensureTokenIndexed(cache, room, token) {
-  const key = shardKey(room, token);
-  const tokens = (await cache.get(key)) || [];
-  if (!tokens.includes(token)) {
-    tokens.push(token);
-    await cache.set(key, tokens, { ttl: TTL });
+// Own slot if this token already joined; otherwise (forJoin) the first free slot on its probe path.
+async function findSlot(cache, room, token, meta, forJoin = false) {
+  const home = hashStr(token) % CAPACITY;
+  const recs = await Promise.all(Array.from({ length: PROBES }, (_, p) => cache.get(slotKey(room, (home + p) % CAPACITY))));
+  let free = null;
+  for (let p = 0; p < PROBES; p++) {
+    const rec = recs[p];
+    if (isCurrent(rec, meta) && rec.token === token) return { slot: (home + p) % CAPACITY, raw: rec };
+    if (free === null && !isCurrent(rec, meta)) free = (home + p) % CAPACITY;
   }
+  return forJoin && free !== null ? { slot: free, raw: null } : null;
 }
 
-async function saveStudentRaw(cache, room, token, stu) {
-  await cache.set(`stu:${room}:${token}`, stu, { ttl: TTL });
-  await ensureTokenIndexed(cache, room, token);
+// Group: locked in the student's own record at the first answer; until then the teacher's map wins.
+function withRoomGroup(raw, meta) {
+  const out = { ...raw };
+  if (!raw.groupLocked && meta.groups && meta.groups[raw.token]) out.group = meta.groups[raw.token];
+  if (meta.seqs && meta.seqs[raw.token]) out.seq = meta.seqs[raw.token];
+  return out;
 }
 
-async function loadRawStudents(cache, room) {
-  const shards = await Promise.all(Array.from({ length: SHARDS }, (_, i) => cache.get(`room_tok:${room}:${i}`)));
-  const tokens = Array.from(new Set(shards.flatMap(s => s || [])));
-  const rawList = (await Promise.all(tokens.map(t => getStudentRaw(cache, room, t)))).filter(Boolean);
-  rawList.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || String(a.token).localeCompare(String(b.token)));
-  return rawList;
+async function saveSlot(cache, room, slot, raw) {
+  await cache.set(slotKey(room, slot), raw, { ttl: TTL });
 }
 
-// Strict 50/50: when the teacher opens round 1, everyone who joined in the lobby is assigned
-// alternately in join order (teacher is the only writer here, so no race between students).
+async function loadRawStudents(cache, room, meta) {
+  const recs = await Promise.all(Array.from({ length: CAPACITY }, (_, i) => cache.get(slotKey(room, i))));
+  const list = [];
+  recs.forEach((rec, slot) => { if (isCurrent(rec, meta)) list.push({ slot, raw: rec }); });
+  list.sort((a, b) => (a.raw.joinedAt || 0) - (b.raw.joinedAt || 0) || String(a.raw.token).localeCompare(String(b.raw.token)));
+  return list;
+}
+
+// Strict 50/50 in join order when round 1 first opens; stored only in the room record.
 async function lockGroups(cache, room, meta) {
   if (meta.grouped) return;
-  const rawList = await loadRawStudents(cache, room);
+  const list = await loadRawStudents(cache, room, meta);
   const offset = hashStr(room) % 2;
-  await Promise.all(rawList.map((st, i) => {
-    st.group = (i + offset) % 2 === 0 ? 'trad' : 'chain';
-    st.seq = i + 1;
-    return cache.set(`stu:${room}:${st.token}`, st, { ttl: TTL });
-  }));
+  meta.groups = {};
+  meta.seqs = {};
+  list.forEach(({ raw }, i) => {
+    meta.groups[raw.token] = (i + offset) % 2 === 0 ? 'trad' : 'chain';
+    meta.seqs[raw.token] = i + 1;
+  });
   meta.grouped = true;
 }
 
-async function loadAllRoomStudents(cache, room) {
-  const rawList = await loadRawStudents(cache, room);
-  const evaluated = rawList.map((st, i) => evaluateStudent(st, i + 1));
+async function loadAllRoomStudents(cache, room, meta) {
+  const list = await loadRawStudents(cache, room, meta);
+  const evaluated = list.map(({ raw }, i) => evaluateStudent(withRoomGroup(raw, meta), i + 1));
 
   const trad = evaluated.filter(s => s.group === 'trad');
   const chain = evaluated.filter(s => s.group === 'chain');
   const avg = arr => arr.length ? Math.round(arr.reduce((acc, x) => acc + x.cash, 0) / arr.length) : 0;
   const summary = { tradAvg: avg(trad), chainAvg: avg(chain), count: evaluated.length };
-  await cache.set(`room_summary:${room}`, summary, { ttl: TTL });
+  if (meta.step === 6) await cache.set(`room_summary:${room}`, summary, { ttl: TTL });
 
   return { evaluated, summary };
+}
+
+async function revealSummary(cache, room, meta) {
+  if (meta.step !== 6) return null;
+  return (await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room, meta)).summary;
 }
 
 function buildStudentPayload(evalStu, step, summary) {
@@ -262,22 +274,18 @@ export async function GET(request) {
     const meta = await getRoomMeta(cache, room);
 
     if (action === 'teacher_state') {
-      const { evaluated } = await loadAllRoomStudents(cache, room);
+      const { evaluated } = await loadAllRoomStudents(cache, room, meta);
       return Response.json({ ok: true, room: meta.roomCode, step: meta.step, students: evaluated });
     }
 
     if (action === 'student_state') {
-      const token = (searchParams.get('token') || '').trim();
-      const raw = await getStudentRaw(cache, room, token);
-      if (!raw) {
+      const token = cleanToken(searchParams.get('token'));
+      const found = token ? await findSlot(cache, room, token, meta) : null;
+      if (!found) {
         return Response.json({ ok: false, error: '尚未加入房間' }, { status: 404 });
       }
-      await ensureTokenIndexed(cache, room, token);
-      const evalStu = evaluateStudent(raw, raw.seq || 1);
-      const summary = meta.step === 6
-        ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
-        : null;
-      return Response.json(buildStudentPayload(evalStu, meta.step, summary));
+      const stu = withRoomGroup(found.raw, meta);
+      return Response.json(buildStudentPayload(evaluateStudent(stu, stu.seq || 1), meta.step, await revealSummary(cache, room, meta)));
     }
 
     return Response.json({ ok: false, error: 'Unknown action' }, { status: 400 });
@@ -286,6 +294,9 @@ export async function GET(request) {
     return Response.json({ ok: false, error: '伺服器忙碌中，請重試' }, { status: 500 });
   }
 }
+
+const cleanToken = v => String(v || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+const BOT_TARGETS = ['台北公證', '東京節點', '倫敦節點', '柏林節點', '大學圖書館', '獨立媒體盟'];
 
 export async function POST(request) {
   try {
@@ -310,65 +321,69 @@ export async function POST(request) {
       meta.updatedAt = Date.now();
       if (meta.step >= 1) await lockGroups(cache, room, meta);
       await saveRoomMeta(cache, room, meta);
-      const { evaluated } = await loadAllRoomStudents(cache, room);
+      const { evaluated } = await loadAllRoomStudents(cache, room, meta);
       return Response.json({ ok: true, step: meta.step, students: evaluated });
     }
 
     if (action === 'join') {
-      const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const token = cleanToken(body.token);
       const studentId = String(body.studentId || '').trim().slice(0, 32);
       if (!token || !studentId) {
         return Response.json({ ok: false, error: '請輸入學號' }, { status: 400 });
       }
       const meta = await getRoomMeta(cache, room);
-      let stu = await getStudentRaw(cache, room, token);
+      const found = await findSlot(cache, room, token, meta, true);
+      if (!found) {
+        return Response.json({ ok: false, error: '教室座位已滿，請重新整理再試' }, { status: 409 });
+      }
+      let stu = found.raw;
       if (!stu) {
-        const existing = await loadRawStudents(cache, room);
-        const seq = existing.length + 1;
-        // Lobby: provisional group, re-assigned strictly 50/50 when round 1 opens (lockGroups).
-        // Late joiner after that: join whichever group is smaller.
-        let group;
+        const existing = (await loadRawStudents(cache, room, meta)).map(x => withRoomGroup(x.raw, meta));
+        // Lobby: provisional group, re-assigned 50/50 when round 1 opens.
+        // Late joiner after that: smaller group, locked in the record right away.
+        let group, groupLocked = false;
         if (meta.grouped) {
           const tradN = existing.filter(s => s.group === 'trad').length;
           group = tradN <= existing.length - tradN ? 'trad' : 'chain';
+          groupLocked = true;
         } else {
           group = (existing.length + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
         }
-        const defaultRoll = (hashStr(studentId + token) % 100) < 38;
         stu = {
           token,
-          seq,
+          seq: existing.length + 1,
           studentId,
           isBot: false,
           group,
-          defaultRoll,
+          groupLocked,
+          defaultRoll: (hashStr(studentId + token) % 100) < 38,
           joinedAt: Date.now(),
           answers: {}
         };
-        await saveStudentRaw(cache, room, token, stu);
+        await saveSlot(cache, room, found.slot, stu);
         metric('game.student_join', 1, { outcome: 'success' });
-      } else if (studentId && stu.studentId !== studentId) {
-        stu.studentId = studentId;
-        await saveStudentRaw(cache, room, token, stu);
+      } else if (stu.studentId !== studentId) {
+        stu = { ...stu, studentId };
+        await saveSlot(cache, room, found.slot, stu);
       }
-      const evalStu = evaluateStudent(stu, stu.seq || 1);
-      const summary = meta.step === 6
-        ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
-        : null;
-      return Response.json(buildStudentPayload(evalStu, meta.step, summary));
+      const view = withRoomGroup(stu, meta);
+      return Response.json(buildStudentPayload(evaluateStudent(view, view.seq || 1), meta.step, await revealSummary(cache, room, meta)));
     }
 
     if (action === 'r5_progress') {
-      const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const token = cleanToken(body.token);
       const stage = String(body.stage || '').trim().slice(0, 24);
       const target = String(body.target || '').trim().slice(0, 24);
       if (!token || !stage) {
         return Response.json({ ok: false, error: '無效參數' }, { status: 400 });
       }
-      const stu = await getStudentRaw(cache, room, token);
-      if (!stu) {
+      const meta = await getRoomMeta(cache, room);
+      const found = await findSlot(cache, room, token, meta);
+      if (!found) {
         return Response.json({ ok: false, error: '找不到小農紀錄' }, { status: 404 });
       }
+      const stu = withRoomGroup(found.raw, meta);
+      stu.groupLocked = true;
       stu.r5 = {
         ...(stu.r5 || {}),
         stage,
@@ -377,24 +392,26 @@ export async function POST(request) {
         target: target || (stu.r5 && stu.r5.target) || (stu.group === 'trad' ? '中央機房' : '東京節點'),
         ts: Date.now()
       };
-      await saveStudentRaw(cache, room, token, stu);
+      await saveSlot(cache, room, found.slot, stu);
       return Response.json({ ok: true });
     }
 
     if (action === 'answer') {
-      const token = String(body.token || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+      const token = cleanToken(body.token);
       const round = Number(body.round);
-      const choice = String(body.choice || '').trim();
-      if (!token || round < 1 || round > 5 || !choice) {
+      const choice = String(body.choice || '').trim().slice(0, 32);
+      if (!token || !(round >= 1 && round <= 5) || !choice) {
         return Response.json({ ok: false, error: '無效的作答參數' }, { status: 400 });
       }
       const meta = await getRoomMeta(cache, room);
-      const stu = await getStudentRaw(cache, room, token);
-      if (!stu) {
+      const found = await findSlot(cache, room, token, meta);
+      if (!found) {
         return Response.json({ ok: false, error: '找不到小農紀錄，請重新入場' }, { status: 404 });
       }
-      stu.answers = stu.answers || {};
-      stu.answers[round] = choice;
+      // The first answer locks the group the student is actually playing in.
+      const stu = withRoomGroup(found.raw, meta);
+      stu.groupLocked = true;
+      stu.answers = { ...(stu.answers || {}), [round]: choice };
       if (round === 5) {
         stu.r5 = {
           ...(stu.r5 || {}),
@@ -405,78 +422,66 @@ export async function POST(request) {
           ts: Date.now()
         };
       }
-      await saveStudentRaw(cache, room, token, stu);
+      await saveSlot(cache, room, found.slot, stu);
       metric('game.round_answer', 1, { round: String(round) });
-
-      const evalStu = evaluateStudent(stu, stu.seq || 1);
-      return Response.json(buildStudentPayload(evalStu, meta.step, null));
+      return Response.json(buildStudentPayload(evaluateStudent(stu, stu.seq || 1), meta.step, null));
     }
 
     if (action === 'add_bots') {
       const count = Math.min(40, Math.max(1, Number(body.count) || 20));
       const meta = await getRoomMeta(cache, room);
       const baseNow = Date.now();
-      const botTargets = ['台北公證', '東京節點', '倫敦節點', '柏林節點', '大學圖書館', '獨立媒體盟'];
       for (let i = 0; i < count; i++) {
         const token = `bot_${baseNow.toString(36)}_${i}`;
-        const sid = `SIM${String(101 + i)}`;
+        const found = await findSlot(cache, room, token, meta, true);
+        if (!found) continue;
         const group = i % 2 === 0 ? 'trad' : 'chain';
-        const defaultRoll = ((i * 37) % 100) < 38;
         const answers = {};
-        for (let r = 1; r <= Math.min(5, meta.step); r++) {
-          answers[r] = pickBotChoice(r);
-        }
+        for (let r = 1; r <= Math.min(5, meta.step); r++) answers[r] = pickBotChoice(r);
         const r5 = answers[5] ? {
-          stage: 'done',
-          uploaded: true,
-          tampered: true,
-          target: group === 'trad' ? '中央機房' : botTargets[i % botTargets.length],
+          stage: 'done', uploaded: true, tampered: true,
+          target: group === 'trad' ? '中央機房' : BOT_TARGETS[i % BOT_TARGETS.length],
           ts: baseNow + i * 50
         } : undefined;
-        await saveStudentRaw(cache, room, token, {
+        await saveSlot(cache, room, found.slot, {
           token,
-          studentId: sid,
+          studentId: `SIM${String(101 + i)}`,
           isBot: true,
           group,
-          defaultRoll,
+          groupLocked: Boolean(meta.grouped),
+          defaultRoll: ((i * 37) % 100) < 38,
           joinedAt: baseNow + i,
           answers,
           ...(r5 ? { r5 } : {})
         });
       }
-      const { evaluated } = await loadAllRoomStudents(cache, room);
+      const { evaluated } = await loadAllRoomStudents(cache, room, meta);
       return Response.json({ ok: true, students: evaluated });
     }
 
     if (action === 'auto_bot_answer') {
       const meta = await getRoomMeta(cache, room);
       const r = meta.step;
-      const botTargets = ['台北公證', '東京節點', '倫敦節點', '柏林節點', '大學圖書館', '獨立媒體盟'];
       if (r >= 1 && r <= 5) {
-        const { evaluated } = await loadAllRoomStudents(cache, room);
+        const list = await loadRawStudents(cache, room, meta);
         let idx = 0;
-        for (const s of evaluated) {
-          if (s.isBot && !s.answers[r]) {
-            const raw = await getStudentRaw(cache, room, s.token);
-            if (raw) {
-              raw.answers = raw.answers || {};
-              raw.answers[r] = pickBotChoice(r);
-              if (r === 5) {
-                raw.r5 = {
-                  stage: 'done',
-                  uploaded: true,
-                  tampered: true,
-                  target: raw.group === 'trad' ? '中央機房' : botTargets[idx % botTargets.length],
-                  ts: Date.now() + idx * 40
-                };
-              }
-              idx++;
-              await saveStudentRaw(cache, room, s.token, raw);
-            }
+        for (const { slot, raw } of list) {
+          if (!raw.isBot || (raw.answers && raw.answers[r])) continue;
+          const stu = withRoomGroup(raw, meta);
+          stu.groupLocked = true;
+          stu.answers = { ...(stu.answers || {}), [r]: pickBotChoice(r) };
+          if (r === 5) {
+            stu.r5 = {
+              stage: 'done', uploaded: true, tampered: true,
+              target: stu.group === 'trad' ? '中央機房' : BOT_TARGETS[idx % BOT_TARGETS.length],
+              ts: Date.now() + idx * 40
+            };
           }
+          idx++;
+          await saveSlot(cache, room, slot, stu);
         }
       }
-      const { evaluated } = await loadAllRoomStudents(cache, room);
+      const { evaluated } = await loadAllRoomStudents(cache, room, meta);
       return Response.json({ ok: true, students: evaluated });
     }
 
