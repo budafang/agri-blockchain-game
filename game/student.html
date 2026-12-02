@@ -56,7 +56,8 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
     font-size: 17px; font-weight: 700; line-height: 1.45; color: var(--ink); cursor: pointer;
     transition: all 0.15s ease; display: block;
 }
-.choice-btn:hover, .choice-btn:active { border-color: var(--leaf); background: var(--leaf-light); }
+@media (hover: hover) { .choice-btn:hover { border-color: var(--leaf); background: var(--leaf-light); } }
+.choice-btn:active { border-color: var(--leaf); background: var(--leaf-light); }
 .choice-btn:disabled { opacity: 0.5; cursor: wait; }
 .primary-btn { width: 100%; background: var(--leaf); color: #fff; border: none; border-radius: 999px; padding: 16px; font-size: 18px; font-weight: 900; cursor: pointer; }
 .primary-btn:disabled { opacity: 0.55; cursor: not-allowed; }
@@ -378,7 +379,7 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
 <script>
 const WARM_QS = [
     { q: '超市發現一批芒果可能有問題，用傳統紙本紀錄追查是哪個農場種的，大約要多久？',
-      opts: { a: '約 2 秒', b: '約 2 小時', c: '約 7 天' }, ans: 'c',
+      opts: { a: '約 2 秒', b: '約 1 天', c: '約 7 天' }, ans: 'c',
       why: '紙本與各家系統不互通，只能一層層打電話翻帳本。Walmart 實測要 6 天多，上鏈後 2.2 秒。' },
     { q: '你用智慧農機種了三年，土壤與產量資料都存在農機公司的雲端。你想下載給銀行看，會怎樣？',
       opts: { a: '隨時免費下載', b: '要公司同意或付費，甚至拿不到', c: '政府會主動幫你保管' }, ans: 'b',
