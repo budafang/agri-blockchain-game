@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>區塊鏈技術應用於農業_暖白攝影版</title>
+<title>從農田到媒體：區塊鏈的產業應用與未來想像</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -308,9 +308,305 @@ body { font-family: var(--font-display); color: var(--ink); }
 .edit-banner.show { display: flex; }
 [contenteditable="true"] { outline: 2px dashed var(--amber); outline-offset: 4px; border-radius: 6px; }
 
+
+/* === MEDIA SECTION EXTENSIONS (Integrated Style C) === */
+.cover-h1.title-wide { font-size: 88px; line-height: 1.18; }
+.cover-h1.title-wide .highlight { display: inline-block; margin-top: 10px; font-size: 55px; line-height: 1.24; white-space: nowrap; }
+.chips-wrap { display: flex; flex-wrap: wrap; gap: 10px; }
+.chips-wrap .chip { font-size: 18px; padding: 7px 15px; }
+.deck-controls { white-space: nowrap; max-width: calc(100vw - 24px); }
+.ctrl-btn { white-space: nowrap; }
+@media (max-width: 640px) {
+    .deck-controls { gap: 8px; padding: 6px 12px; font-size: 12px; }
+    .ctrl-btn { padding: 5px 10px; font-size: 12px; }
+    .ctrl-bar { width: 52px; }
+}
+
+/* Pillar Cards + Bottom Question Banner (PPTX 01 & 10) */
+.pillar-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: 14px 0 20px 0; }
+.pillar-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.pillar-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 38px 34px; box-shadow: 0 14px 36px rgba(23,26,22,0.06); display: flex; flex-direction: column; gap: 14px; }
+.pillar-idx { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--amber); letter-spacing: 0.08em; }
+.pillar-name { font-size: 40px; font-weight: 900; color: var(--leaf); line-height: 1.2; }
+.pillar-desc { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.45; margin: 0; }
+.question-banner { background: linear-gradient(135deg, #163B24 0%, #1F5132 100%); color: #FFFFFF; border-radius: 24px; padding: 42px 56px; text-align: center; box-shadow: 0 20px 50px rgba(31,81,50,0.22); }
+.question-banner-kicker { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 12px; font-weight: 700; }
+.question-banner-text { margin: 0; font-size: 50px; font-weight: 900; line-height: 1.3; color: #FFFFFF; }
+
+/* Dark Inverted Recap Variant (PPTX 10) */
+.slide-dark-recap { background: linear-gradient(135deg, #163B24 0%, #1D4B2E 55%, #122E1C 100%) !important; color: #F6F2EA; }
+.slide-dark-recap .slide-shell { background: transparent; }
+.slide-dark-recap .slide-chrome { border-bottom-color: rgba(246,242,234,0.2); color: rgba(246,242,234,0.68); }
+.slide-dark-recap .slide-chrome .chrome-num { color: var(--gold); }
+.slide-dark-recap .slide-foot { border-top-color: rgba(246,242,234,0.2); color: rgba(246,242,234,0.62); }
+.slide-dark-recap .kicker { background: rgba(246,242,234,0.14); color: var(--gold); }
+.slide-dark-recap .slide-h2 { color: #FFFFFF; }
+.slide-dark-recap .pillar-card { background: rgba(255,255,255,0.08); border-color: rgba(246,242,234,0.18); box-shadow: none; }
+.slide-dark-recap .pillar-idx { color: var(--gold); }
+.slide-dark-recap .pillar-name { color: #FFFFFF; }
+.slide-dark-recap .pillar-desc { color: rgba(246,242,234,0.88); }
+.slide-dark-recap .question-banner { background: var(--paper); color: var(--ink); box-shadow: 0 20px 50px rgba(0,0,0,0.25); }
+.slide-dark-recap .question-banner-kicker { color: var(--amber); }
+.slide-dark-recap .question-banner-text { color: var(--leaf); }
+
+/* Dark Dramatic Quote Split (PPTX 02) */
+.slide-dark-quote { background: #0C082B !important; color: #FFFFFF; }
+.dq-shell { position: relative; width: 1920px; height: 1080px; padding: 52px 84px 48px 84px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.dq-bg-img { position: absolute; right: 0; top: 0; width: 1380px; height: 1080px; object-fit: cover; object-position: right center; opacity: 0.92; }
+.dq-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, #0C082B 0%, #0C082B 38%, rgba(12,8,43,0.72) 56%, rgba(12,8,43,0.12) 82%, rgba(12,8,43,0.08) 100%); }
+.dq-top, .dq-body, .dq-foot { position: relative; z-index: 2; }
+.dq-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.22); font-family: var(--font-mono); font-size: 17px; color: rgba(255,255,255,0.72); }
+.dq-body { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 960px; gap: 44px; }
+.dq-pair { display: flex; flex-direction: column; gap: 12px; }
+.dq-line-1 { font-size: 62px; font-weight: 700; color: rgba(255,255,255,0.72); margin: 0; line-height: 1.25; }
+.dq-line-2 { font-size: 74px; font-weight: 900; color: var(--gold); margin: 0; line-height: 1.2; }
+.dq-divider { width: 88px; height: 5px; background: var(--amber); border-radius: 4px; }
+.dq-poem { display: flex; flex-direction: column; gap: 16px; }
+.dq-poem p { margin: 0; font-size: 44px; font-weight: 700; line-height: 1.38; color: rgba(255,255,255,0.92); }
+.dq-poem p.dq-punch { color: #FFFFFF; font-weight: 900; border-left: 6px solid var(--gold); padding-left: 24px; margin-top: 8px; }
+.dq-foot { display: flex; justify-content: space-between; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.2); font-family: var(--font-mono); font-size: 15px; color: rgba(255,255,255,0.62); }
+
+/* 2x2 Grid Cards (PPTX 03) */
+.grid2x2 { flex: 1; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 28px; padding: 12px 0 22px 0; }
+.g2-card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px 36px; box-shadow: 0 10px 28px rgba(23,26,22,0.06); display: flex; flex-direction: column; justify-content: center; }
+.g2-card.accent-card { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.g2-head { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.g2-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #fff; background: var(--amber); width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.g2-card.accent-card .g2-num { background: var(--gold); color: var(--ink); }
+.g2-title { font-size: 31px; font-weight: 900; color: var(--leaf); margin: 0; line-height: 1.25; }
+.g2-card.accent-card .g2-title { color: #FFFFFF; }
+.g2-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.g2-bullets li { position: relative; padding-left: 24px; font-size: 24px; font-weight: 500; line-height: 1.48; color: var(--muted); }
+.g2-bullets li::before { content: ""; position: absolute; left: 0; top: 13px; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+.g2-card.accent-card .g2-bullets li { color: rgba(246,242,234,0.92); }
+.g2-card.accent-card .g2-bullets li::before { background: var(--gold); }
+
+/* Editorial Screenshot / Document Showcase (PPTX 04, 05, 08, 16, 18, 23) */
+.showcase-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 36px; padding-top: 8px; }
+.showcase-head h2 { margin: 0; font-size: 50px; font-weight: 900; line-height: 1.18; color: var(--ink); }
+.showcase-sub { margin: 8px 0 0 0; font-size: 24px; font-weight: 500; color: var(--muted); }
+.doc-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 20px 0 16px 0; min-height: 0; }
+.doc-frame { background: #FFFFFF; border: 1px solid var(--line); border-radius: 24px; padding: 22px; box-shadow: 0 22px 56px rgba(23,26,22,0.11); height: 100%; max-height: 690px; width: 100%; max-width: 1520px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.doc-frame.dark-bezel { background: #1C201B; border-color: rgba(255,255,255,0.12); padding: 18px; }
+.doc-frame.mint-bezel { background: #F2FAF7; }
+.doc-frame.lime-bezel { background: #ECFDCC; padding: 14px; }
+.doc-frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 12px; display: block; }
+.browser-frame { background: #FFFFFF; border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 22px 56px rgba(23,26,22,0.12); height: 100%; max-height: 690px; width: 100%; max-width: 1500px; display: flex; flex-direction: column; overflow: hidden; }
+.browser-bar { height: 46px; background: #EFEAE0; border-bottom: 1px solid var(--line); padding: 0 20px; display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.b-dot { width: 12px; height: 12px; border-radius: 50%; background: rgba(23,26,22,0.22); }
+.b-dot.r { background: #D96B52; } .b-dot.y { background: #E3A845; } .b-dot.g { background: #4F8F64; }
+.b-url { margin-left: 14px; font-family: var(--font-mono); font-size: 15px; color: var(--muted); background: rgba(255,255,255,0.75); padding: 5px 16px; border-radius: 999px; }
+.browser-body { flex: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; background: #FFFFFF; padding: 10px; min-height: 0; }
+.browser-body.mint { background: #F2FAF7; }
+.browser-body.dark { background: #232925; }
+.browser-body.lime { background: #ECFDCC; padding: 0; }
+.browser-body img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+
+/* P2P Node Statement Layout (PPTX 07) */
+.p2p-split { flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 60px; align-items: center; padding: 16px 0; }
+.p2p-cards { display: flex; flex-direction: column; gap: 26px; margin-top: 28px; }
+.p2p-card { background: var(--card); border: 1px solid var(--line); border-left: 8px solid var(--leaf); border-radius: 20px; padding: 34px 36px; box-shadow: 0 12px 30px rgba(23,26,22,0.06); }
+.p2p-card:nth-child(2) { border-left-color: var(--amber); }
+.p2p-card-tag { font-family: var(--font-mono); font-size: 16px; font-weight: 700; color: var(--amber); margin-bottom: 10px; }
+.p2p-card-title { font-size: 40px; font-weight: 900; color: var(--ink); margin: 0; line-height: 1.3; }
+.p2p-visual { background: linear-gradient(145deg, #163B24 0%, #1F5132 100%); border-radius: 28px; height: 700px; display: flex; align-items: center; justify-content: center; position: relative; box-shadow: 0 24px 60px rgba(31,81,50,0.2); overflow: hidden; }
+
+/* Review Silos Collage (PPTX 09) */
+.silo-grid { flex: 1; display: grid; grid-template-columns: 1fr 0.78fr 1fr; gap: 28px; align-items: center; padding: 12px 0 18px 0; min-height: 0; }
+.silo-col { display: flex; flex-direction: column; gap: 20px; height: 100%; justify-content: center; }
+.silo-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: 0 12px 30px rgba(23,26,22,0.08); display: flex; flex-direction: column; gap: 8px; }
+.silo-label { font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--leaf); display: flex; justify-content: space-between; }
+.silo-img-wrap { height: 270px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.silo-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.silo-center { background: var(--leaf); border-radius: 26px; padding: 26px; box-shadow: 0 22px 54px rgba(31,81,50,0.22); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.silo-center img { max-height: 550px; width: auto; border-radius: 12px; box-shadow: 0 14px 32px rgba(0,0,0,0.28); }
+.silo-center-cap { color: var(--gold); font-size: 20px; font-weight: 700; text-align: center; }
+
+/* NFT & SBT Cards (PPTX 11, 12) */
+.def-callout { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-left: 7px solid var(--leaf); border-radius: 0 18px 18px 0; padding: 24px 28px; font-size: 25px; font-weight: 500; line-height: 1.58; color: var(--ink); box-shadow: 0 10px 26px rgba(23,26,22,0.05); }
+.collector-frame { background: linear-gradient(145deg, #212520 0%, #151814 100%); border-radius: 28px; padding: 36px; height: 700px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; box-shadow: 0 24px 60px rgba(23,26,22,0.2); }
+.collector-frame img { max-height: 560px; max-width: 100%; object-fit: contain; border-radius: 16px; box-shadow: 0 18px 44px rgba(0,0,0,0.45); }
+.collector-cap { color: var(--gold); font-family: var(--font-mono); font-size: 18px; font-weight: 700; letter-spacing: 0.06em; }
+
+.sbt-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 32px; padding: 10px 0 22px 0; }
+.sbt-badges { display: flex; gap: 16px; align-items: center; }
+.sbt-badge { font-size: 24px; font-weight: 900; padding: 12px 26px; border-radius: 999px; background: var(--leaf); color: #FFFFFF; }
+.sbt-badge.amber { background: rgba(198,106,21,0.14); color: var(--amber); border: 2px solid var(--amber); }
+.sbt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.sbt-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 44px 40px; box-shadow: 0 14px 36px rgba(23,26,22,0.06); }
+.sbt-card-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: var(--amber); margin-bottom: 14px; }
+.sbt-card h3 { margin: 0 0 18px 0; font-size: 38px; font-weight: 900; color: var(--leaf); }
+.sbt-card p { margin: 0; font-size: 27px; font-weight: 500; line-height: 1.62; color: var(--muted); }
+
+/* AI vs Blockchain Tech Split (PPTX 13) */
+.tech-quote-split { flex: 1; display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 56px; align-items: center; padding: 16px 0; }
+.tech-art-box { background: #001C34; border-radius: 28px; height: 680px; padding: 36px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0,28,52,0.24); overflow: hidden; }
+.tech-art-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.tech-quote-h2 { margin: 0; font-size: 76px; font-weight: 900; line-height: 1.24; color: var(--ink); }
+.tech-quote-h2 .accent { color: var(--leaf); }
+.tech-author-tag { margin-top: 32px; display: inline-flex; align-items: center; gap: 14px; font-size: 32px; font-weight: 700; color: var(--amber); padding: 12px 26px; background: rgba(198,106,21,0.1); border-radius: 999px; }
+
+/* Decentralized Blogging Slide (PPTX 15) */
+.blog-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 36px; padding: 10px 0 20px 0; }
+.blog-examples { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; }
+.blog-ex-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 38px 42px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 12px 32px rgba(23,26,22,0.06); }
+.blog-ex-card.featured { background: var(--leaf); border-color: var(--leaf); color: #fff; }
+.blog-ex-title { font-size: 46px; font-weight: 900; line-height: 1.25; }
+.blog-ex-card.featured .blog-ex-sub { color: var(--gold); font-size: 28px; font-weight: 700; margin-top: 8px; }
+.steemit-logo-box { background: #FFFFFF; border-radius: 16px; padding: 18px 30px; display: flex; align-items: center; justify-content: center; }
+.steemit-logo-box img { height: 64px; width: auto; object-fit: contain; }
+.inquiry-row { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.inquiry-card { background: rgba(198,106,21,0.09); border: 2px solid rgba(198,106,21,0.32); border-radius: 22px; padding: 36px 40px; }
+.inquiry-q { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--amber); margin-bottom: 12px; }
+.inquiry-text { margin: 0; font-size: 34px; font-weight: 900; color: var(--ink); line-height: 1.4; }
+
+/* Dark Media Authenticity Frame (PPTX 17) */
+.fake-split { flex: 1; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 56px; align-items: center; padding: 16px 0; }
+.fake-cinema { background: #0E100E; border-radius: 28px; padding: 36px; height: 660px; display: flex; align-items: center; justify-content: center; box-shadow: 0 24px 60px rgba(0,0,0,0.22); }
+.fake-cinema img { width: 100%; max-height: 560px; object-fit: contain; border-radius: 14px; }
+
+/* Web 3 Media 5 Traits + Potato Media (PPTX 19) */
+.traits-split { flex: 1; display: grid; grid-template-columns: 0.72fr 1.28fr; gap: 48px; align-items: center; padding: 14px 0; }
+.trait-list { display: flex; flex-direction: column; gap: 16px; }
+.trait-pill { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 20px 28px; display: flex; align-items: center; gap: 20px; box-shadow: 0 8px 22px rgba(23,26,22,0.05); }
+.trait-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #FFFFFF; background: var(--leaf); width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.trait-name { font-size: 32px; font-weight: 900; color: var(--ink); }
+
+/* FAB DAO Layout (PPTX 20) */
+.fabdao-top { display: flex; justify-content: space-between; align-items: center; gap: 32px; padding-top: 6px; }
+.fabdao-quote-bar { background: var(--leaf); color: #FFFFFF; border-radius: 20px; padding: 22px 34px; display: flex; align-items: center; gap: 26px; box-shadow: 0 14px 36px rgba(31,81,50,0.18); }
+.fabdao-eq { font-family: var(--font-mono); font-size: 34px; font-weight: 700; color: var(--gold); white-space: nowrap; padding-right: 24px; border-right: 2px solid rgba(246,242,234,0.25); }
+.fabdao-qtext { font-size: 28px; font-weight: 700; line-height: 1.4; color: #FFFFFF; }
+.fabdao-img-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 18px 0 14px 0; min-height: 0; }
+.fabdao-img-card { background: #F5F3EE; border: 1px solid var(--line); border-radius: 24px; padding: 18px; max-height: 620px; width: 100%; max-width: 1460px; height: 100%; display: flex; align-items: center; justify-content: center; box-shadow: 0 18px 48px rgba(23,26,22,0.09); }
+.fabdao-img-card img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; }
+
+/* Monumental DAO Slide (PPTX 21) */
+.slide-dao-mono { background: radial-gradient(circle at 80% 25%, rgba(240,180,90,0.14) 0%, transparent 45%), var(--paper) !important; }
+.dao-center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 28px; }
+.dao-big { margin: 0; font-size: 200px; font-weight: 900; letter-spacing: 0.08em; line-height: 1; color: var(--leaf); }
+.dao-rule { width: 120px; height: 6px; background: var(--amber); border-radius: 4px; }
+.dao-full { margin: 0; font-family: var(--font-mono); font-size: 52px; font-weight: 500; color: var(--ink); letter-spacing: 0.02em; }
+
+/* g0v Split Layout (PPTX 22) */
+.g0v-split { flex: 1; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 52px; align-items: center; padding: 10px 0; min-height: 0; }
+.tag-stack { display: flex; flex-direction: column; gap: 14px; margin: 24px 0; }
+.hash-pill { display: inline-block; width: fit-content; background: rgba(31,81,50,0.1); border: 2px solid rgba(31,81,50,0.28); color: var(--leaf); font-size: 28px; font-weight: 900; padding: 12px 24px; border-radius: 14px; }
+.g0v-post-frame { background: #F0F2F5; border: 1px solid var(--line); border-radius: 24px; padding: 16px; height: 730px; display: flex; align-items: center; justify-content: center; box-shadow: 0 20px 50px rgba(23,26,22,0.12); overflow: hidden; }
+.g0v-post-frame img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
+
+/* Community 1.0 -> 3.0 Orbit Diagram (PPTX 24) */
+.comm-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; align-items: stretch; padding: 14px 0 18px 0; }
+.comm-col { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 26px 24px 28px 24px; box-shadow: 0 14px 36px rgba(23,26,22,0.06); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.comm-col.v3 { border: 2px solid var(--leaf); box-shadow: 0 18px 44px rgba(31,81,50,0.12); }
+.comm-ver { font-size: 40px; font-weight: 900; color: var(--ink); margin: 0; }
+.comm-col.v3 .comm-ver { color: var(--leaf); }
+.comm-svg-wrap { width: 100%; display: flex; align-items: center; justify-content: center; flex: 1; }
+.comm-svg-wrap svg { width: 440px; height: 440px; }
+.comm-foot-pill { font-size: 26px; font-weight: 900; color: var(--muted); padding: 10px 24px; border-radius: 999px; background: rgba(23,26,22,0.06); }
+.comm-col.v2 .comm-foot-pill { background: rgba(198,106,21,0.13); color: var(--amber); }
+.comm-col.v3 .comm-foot-pill { background: var(--leaf); color: #FFFFFF; }
+
+/* Web 1.0 / 2.0 / 3.0 Evolution (PPTX 25) */
+.web-evo-grid { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; align-items: stretch; padding: 12px 0 22px 0; }
+.web-card { background: var(--card); border: 1px solid var(--line); border-radius: 26px; padding: 36px 36px; box-shadow: 0 14px 36px rgba(23,26,22,0.06); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.web-card.web3 { background: var(--leaf); border-color: var(--leaf); color: #FFFFFF; }
+.web-title { font-size: 52px; font-weight: 900; color: var(--ink); margin: 0; line-height: 1.15; }
+.web-card.web3 .web-title { color: #FFFFFF; }
+.web-rw { font-family: var(--font-mono); font-size: 24px; font-weight: 700; color: var(--amber); margin: 10px 0 14px 0; }
+.web-card.web3 .web-rw { color: var(--gold); }
+.web-econ { display: inline-block; font-size: 26px; font-weight: 900; padding: 8px 24px; border-radius: 999px; background: rgba(31,81,50,0.1); color: var(--leaf); margin-bottom: 24px; }
+.web-card.web3 .web-econ { background: rgba(246,242,234,0.16); color: var(--gold); }
+.web-icon-box { width: 146px; height: 146px; border-radius: 28px; background: var(--paper); display: flex; align-items: center; justify-content: center; margin-bottom: 26px; padding: 16px; }
+.web-card.web3 .web-icon-box { background: rgba(255,255,255,0.95); }
+.web-icon-box img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.web-list { list-style: none; margin: 0; padding: 0; width: 100%; text-align: left; display: flex; flex-direction: column; gap: 12px; }
+.web-list li { position: relative; padding-left: 26px; font-size: 26px; font-weight: 700; line-height: 1.42; color: var(--ink); }
+.web-list li::before { content: ""; position: absolute; left: 0; top: 13px; width: 11px; height: 11px; border-radius: 50%; background: var(--amber); }
+.web-card.web3 .web-list li { color: #F6F2EA; }
+.web-card.web3 .web-list li::before { background: var(--gold); }
+.web-list li strong { color: var(--gold); }
+
+/* 3-Axis Web2/Web3 Social Spectrum Map (PPTX 26) */
+.spectrum-stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 10px 0 12px 0; }
+.spectrum-board { position: relative; width: 1680px; height: 730px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 18px 48px rgba(23,26,22,0.08); overflow: hidden; }
+.sp-quad-tr { position: absolute; right: 0; top: 0; width: 50%; height: 50%; background: rgba(31,81,50,0.06); }
+.sp-quad-bl { position: absolute; left: 0; bottom: 0; width: 50%; height: 50%; background: rgba(23,26,22,0.025); }
+.sp-axis-svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sp-label { position: absolute; font-family: var(--font-mono); font-size: 22px; font-weight: 700; color: var(--ink); background: rgba(255,255,255,0.92); padding: 4px 12px; border-radius: 8px; }
+.sp-axis-name { position: absolute; font-size: 26px; font-weight: 900; color: var(--leaf); background: rgba(31,81,50,0.1); padding: 6px 18px; border-radius: 999px; }
+.sp-node { position: absolute; transform: translate(-50%, -50%); background: #FFFFFF; border-radius: 18px; padding: 10px 14px; box-shadow: 0 10px 26px rgba(23,26,22,0.12); border: 1px solid rgba(23,26,22,0.1); display: flex; align-items: center; justify-content: center; }
+.sp-node.clean { padding: 6px; border-radius: 20px; }
+.sp-node.center-hub { z-index: 4; padding: 10px; border: 3px solid var(--ink); box-shadow: 0 14px 36px rgba(23,26,22,0.22); }
+.sp-node img { display: block; object-fit: contain; border-radius: 10px; }
+.sp-red-x { position: absolute; left: 61%; top: 75%; transform: translate(-50%, -50%); font-size: 112px; font-weight: 900; color: #D93829; line-height: 1; user-select: none; }
+
+/* ActivityPub Ecosystem (PPTX 27) */
+.ap-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 28px; padding: 12px 0 16px 0; }
+.ap-apps-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 26px; }
+.ap-app-card { background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; padding: 24px 20px; box-shadow: 0 12px 30px rgba(23,26,22,0.06); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 230px; }
+.ap-app-card img { max-height: 132px; max-width: 190px; object-fit: contain; }
+.ap-app-name { font-family: var(--font-mono); font-size: 18px; font-weight: 700; color: var(--muted); }
+.ap-connector { display: flex; align-items: center; justify-content: center; gap: 16px; color: var(--leaf); font-family: var(--font-mono); font-size: 18px; font-weight: 700; }
+.ap-connector-line { height: 2px; width: 220px; background: linear-gradient(90deg, transparent, var(--leaf), transparent); }
+.ap-banner { position: relative; height: 340px; border-radius: 26px; overflow: hidden; box-shadow: 0 20px 50px rgba(23,26,22,0.14); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+.ap-banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ap-banner-logo { position: relative; z-index: 2; max-height: 185px; max-width: 78%; object-fit: contain; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.12)); }
+
+/* Hands-on Tasks Checklist (PPTX 28) */
+.try-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 28px; padding: 12px 0 18px 0; align-content: center; }
+.try-item { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 26px; display: flex; align-items: center; gap: 20px; box-shadow: 0 8px 22px rgba(23,26,22,0.05); }
+.try-num { font-family: var(--font-mono); font-size: 20px; font-weight: 700; color: #FFFFFF; background: var(--leaf); width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.try-item:nth-child(even) .try-num { background: var(--amber); }
+.try-text { font-size: 26px; font-weight: 700; color: var(--ink); line-height: 1.38; margin: 0; }
+
+
+/* === CLICK-TO-REVEAL STEP BUILD MODE === */
+body.step-mode .slide.visible .step-item {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    pointer-events: none;
+    transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    transition-delay: 0s !important;
+}
+body.step-mode .slide.visible .step-item.step-shown {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+body.editing-active .step-item {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+}
+@media print {
+    .step-item {
+        opacity: 1 !important;
+        transform: none !important;
+        pointer-events: auto !important;
+    }
+}
+.ctrl-step-badge {
+    display: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(198, 106, 21, 0.14);
+    color: var(--amber);
+    border: 1px solid rgba(198, 106, 21, 0.35);
+    white-space: nowrap;
+}
+.ctrl-step-badge.show { display: inline-block; }
+.ctrl-btn.step-on {
+    background: var(--leaf);
+    color: #fff;
+    border-color: var(--leaf);
+}
+
 </style>
 </head>
-<body>
+<body class="step-mode">
     <div class="edit-hotzone" title="編輯模式 (按 E)"></div>
     <button class="edit-toggle" id="editToggle" title="編輯文字 (E)">✏️ 編輯</button>
     <div class="edit-banner" id="editBanner">
@@ -324,14 +620,14 @@ body { font-family: var(--font-display); color: var(--ink); }
         <section class="slide slide-cover active visible">
             <div class="cover-split">
                 <div class="cover-left">
-                    <div class="top-pill reveal"><span class="dot"></span>2026 專題講座 ・ 2 小時白話實戰</div>
+                    <div class="top-pill reveal"><span class="dot"></span>2026 專題講座 ・ 產業應用與未來想像</div>
                     <div class="cover-main">
-                        <h1 class="cover-h1 reveal">區塊鏈 × 農業<br><span class="highlight">四大應用與未來方向</span></h1>
-                        <p class="cover-sub reveal">不講密碼學，用一杯咖啡、一碗池上米與一頭牛，看懂農業的數位微革命</p>
+                        <h1 class="cover-h1 title-wide reveal">從農田到媒體<br><span class="highlight">區塊鏈的產業應用與未來想像</span></h1>
+                        <p class="cover-sub reveal">從一杯咖啡、一碗池上米到 Web 3 社群媒體與 DAO，看懂區塊鏈如何重塑信任與生產關係</p>
                     </div>
                     <div class="cover-bottom reveal">
-                        <div class="chips"><span class="chip active">食安溯源</span><span class="chip ">公平貿易</span><span class="chip ">農業金融</span><span class="chip ">EUDR 合規</span></div>
-                        <span class="page-mark">01 / 32</span>
+                        <div class="chips chips-wrap"><span class="chip active">食安溯源</span><span class="chip">公平貿易</span><span class="chip">農業金融 &amp; EUDR</span><span class="chip">Web 3 媒體 &amp; DAO</span></div>
+                        <span class="page-mark">01 / 52</span>
                     </div>
                 </div>
                 <div class="cover-right">
@@ -342,11 +638,11 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
             </div>
         </section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">02 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/02-coffee-cup.jpg" alt="從每天喝的咖啡開始，認識農業供應鏈的信任缺口"><div class="caption">從每天喝的咖啡開始，認識農業供應鏈的信任缺口</div></div></div><div class="text-col"><div class="kicker reveal">EVERYDAY QUESTION</div><h2 class="slide-h2 reveal">你手上這杯咖啡<br>真的來自它說的地方嗎？</h2><p class="lead reveal">當你買下「有機、產地直送、公平貿易」的商品，心裡有沒有閃過一秒懷疑？</p><ul class="bullet-list reveal"><li>這是真正的台東池上米，還是混了進口米？</li><li>一杯 150 元的咖啡，種豆農民真的拿到合理利潤嗎？</li><li>今天不講程式碼，只講「信任」怎麼被科技重新建立</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">03 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WHY AGRICULTURE IS HARD</div><h2 class="slide-h2 reveal">農業是一場<br>拿著融化冰淇淋跑的接力賽</h2><p class="lead reveal">手機放倉庫三個月不會壞；但生鮮農產每多轉一手，風險就倍增</p><ul class="bullet-list reveal"><li>極度易腐：溫濕度一失控，整批貨直接報廢</li><li>層層轉手：農夫 → 集貨 → 加工 → 物流 → 超市</li><li>2018 美國生菜污染案：查不出源頭，全美被迫整架下架</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/03-fresh-produce-market.jpg" alt="生鮮農產的高風險與複雜多層通路"><div class="caption">生鮮農產的高風險與複雜多層通路</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
-<section class="slide slide-grid4"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">04 / 32</span></header><div class="g4-head"><div class="kicker reveal">FOUR PAIN POINTS</div><h2 class="slide-h2 reveal">傳統農業供應鏈的 4 大痛點</h2></div><div class="g4-grid"><div class="g4-card reveal"><div class="g4-num">01</div><div class="card-title">資訊斷裂</div><p class="card-desc">紙本與各家系統不互通，食安出事找不到源頭</p></div><div class="g4-card reveal"><div class="g4-num">02</div><div class="card-title">資料被壟斷</div><p class="card-desc">農民像「去體檢抽血，想看自己報告還要花錢買」</p></div><div class="g4-card reveal"><div class="g4-num">03</div><div class="card-title">利潤分配不均</div><p class="card-desc">跨國中間層層抽成，產地小農分得不到終端售價 3%</p></div><div class="g4-card reveal"><div class="g4-num">04</div><div class="card-title">融資與保險難</div><p class="card-desc">看天吃飯又沒銀行信用紀錄，遇災只能借高利貸</p></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">05 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/05-ledger-notebook.jpg" alt="從單一中心紙本帳簿，升級為跨組織共享的防偽帳本"><div class="caption">從單一中心紙本帳簿，升級為跨組織共享的防偽帳本</div></div></div><div class="text-col"><div class="kicker reveal">BLOCKCHAIN IN PLAIN WORDS</div><h2 class="slide-h2 reveal">區塊鏈 ＝<br>全村共用的防偽大帳本</h2><p class="lead reveal">忘掉比特幣！它本質上只是一種「大家一起記帳、誰都改不了」的方法</p><ul class="bullet-list reveal"><li>去中心化：不只班長記帳，全村每人手裡都有一份影本</li><li>不可竄改：不能用立可白塗掉，只能在下一行紅筆更正</li><li>透明溯源：每頁扣著上一頁的數位指紋，時間地點全留痕</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
-<section class="slide slide-steps"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">06 / 32</span></header><div class="steps-head"><div class="kicker reveal">SMART CONTRACT</div><h2 class="slide-h2 reveal">智能合約 ＝<br>農業裡的「無人自動販賣機」</h2><p class="lead reveal">把交易規則寫進程式：條件一達成，系統自動執行撥款，不用等會計、不怕賴帳</p></div><div class="steps-row"><div class="step-card reveal"><div class="step-tag">STEP 01</div><div class="card-title">事前約定條件</div><p class="card-desc">例如：鮮奶全程低於 4°C 並準時送達超商倉庫</p></div><div class="step-card reveal"><div class="step-tag">STEP 02</div><div class="card-title">感測器自動驗證</div><p class="card-desc">溫度與交貨時間自動寫入區塊鏈帳本</p></div><div class="step-card reveal"><div class="step-tag">STEP 03</div><div class="card-title">瞬間自動撥款</div><p class="card-desc">貨款立刻轉給酪農，徹底消除帳期與違約風險</p></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">02 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/02-coffee-cup.jpg" alt="從每天喝的咖啡開始，認識農業供應鏈的信任缺口"><div class="caption">從每天喝的咖啡開始，認識農業供應鏈的信任缺口</div></div></div><div class="text-col"><div class="kicker reveal">EVERYDAY QUESTION</div><h2 class="slide-h2 reveal">你手上這杯咖啡<br>真的來自它說的地方嗎？</h2><p class="lead reveal">當你買下「有機、產地直送、公平貿易」的商品，心裡有沒有閃過一秒懷疑？</p><ul class="bullet-list reveal"><li>這是真正的台東池上米，還是混了進口米？</li><li>一杯 150 元的咖啡，種豆農民真的拿到合理利潤嗎？</li><li>今天不講程式碼，只講「信任」怎麼被科技重新建立</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">03 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WHY AGRICULTURE IS HARD</div><h2 class="slide-h2 reveal">農業是一場<br>拿著融化冰淇淋跑的接力賽</h2><p class="lead reveal">手機放倉庫三個月不會壞；但生鮮農產每多轉一手，風險就倍增</p><ul class="bullet-list reveal"><li>極度易腐：溫濕度一失控，整批貨直接報廢</li><li>層層轉手：農夫 → 集貨 → 加工 → 物流 → 超市</li><li>2018 美國生菜污染案：查不出源頭，全美被迫整架下架</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/03-fresh-produce-market.jpg" alt="生鮮農產的高風險與複雜多層通路"><div class="caption">生鮮農產的高風險與複雜多層通路</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-grid4"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">04 / 52</span></header><div class="g4-head"><div class="kicker reveal">FOUR PAIN POINTS</div><h2 class="slide-h2 reveal">傳統農業供應鏈的 4 大痛點</h2></div><div class="g4-grid"><div class="g4-card reveal step-item"><div class="g4-num">01</div><div class="card-title">資訊斷裂</div><p class="card-desc">紙本與各家系統不互通，食安出事找不到源頭</p></div><div class="g4-card reveal step-item"><div class="g4-num">02</div><div class="card-title">資料被壟斷</div><p class="card-desc">農民像「去體檢抽血，想看自己報告還要花錢買」</p></div><div class="g4-card reveal step-item"><div class="g4-num">03</div><div class="card-title">利潤分配不均</div><p class="card-desc">跨國中間層層抽成，產地小農分得不到終端售價 3%</p></div><div class="g4-card reveal step-item"><div class="g4-num">04</div><div class="card-title">融資與保險難</div><p class="card-desc">看天吃飯又沒銀行信用紀錄，遇災只能借高利貸</p></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">05 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/05-ledger-notebook.jpg" alt="從單一中心紙本帳簿，升級為跨組織共享的防偽帳本"><div class="caption">從單一中心紙本帳簿，升級為跨組織共享的防偽帳本</div></div></div><div class="text-col"><div class="kicker reveal">BLOCKCHAIN IN PLAIN WORDS</div><h2 class="slide-h2 reveal">區塊鏈 ＝<br>全村共用的防偽大帳本</h2><p class="lead reveal">忘掉比特幣！它本質上只是一種「大家一起記帳、誰都改不了」的方法</p><ul class="bullet-list reveal"><li>去中心化：不只班長記帳，全村每人手裡都有一份影本</li><li>不可竄改：不能用立可白塗掉，只能在下一行紅筆更正</li><li>透明溯源：每頁扣著上一頁的數位指紋，時間地點全留痕</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-steps"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 1 ・ 開場破題</span><span class="chrome-num">06 / 52</span></header><div class="steps-head"><div class="kicker reveal">SMART CONTRACT</div><h2 class="slide-h2 reveal">智能合約 ＝<br>農業裡的「無人自動販賣機」</h2><p class="lead reveal">把交易規則寫進程式：條件一達成，系統自動執行撥款，不用等會計、不怕賴帳</p></div><div class="steps-row"><div class="step-card reveal step-item"><div class="step-tag">STEP 01</div><div class="card-title">事前約定條件</div><p class="card-desc">例如：鮮奶全程低於 4°C 並準時送達超商倉庫</p></div><div class="step-card reveal step-item"><div class="step-tag">STEP 02</div><div class="card-title">感測器自動驗證</div><p class="card-desc">溫度與交貨時間自動寫入區塊鏈帳本</p></div><div class="step-card reveal step-item"><div class="step-tag">STEP 03</div><div class="card-title">瞬間自動撥款</div><p class="card-desc">貨款立刻轉給酪農，徹底消除帳期與違約風險</p></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-chapter">
             <div class="chapter-inner">
@@ -359,11 +655,11 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
             </div>
         </section>
-<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">08 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">IBM FOOD TRUST × WALMART</div><div class="stat-big reveal">7 天 → 2.2 秒</div><h2 class="slide-h2-sm reveal">一顆墨西哥芒果的溯源革命</h2><p class="lead reveal">以前找問題貨像在無目錄倉庫翻紙本；上鏈後刷條碼秒查批次，精準下架不傷無辜農民</p><ul class="bullet-list reveal"><li>跨國零售巨頭 Walmart 實測：查證產地從近一週縮短至 2.2 秒</li><li>中國電商京東「智臻鏈」同樣導入生鮮與高端防偽溯源</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/08-mango-supermarket.jpg" alt="生鮮水果從產地到貨架的秒級精準追溯"><div class="caption">生鮮水果從產地到貨架的秒級精準追溯</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">08 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">IBM FOOD TRUST × WALMART</div><div class="stat-big reveal">7 天 → 2.2 秒</div><h2 class="slide-h2-sm reveal">一顆墨西哥芒果的溯源革命</h2><p class="lead reveal">以前找問題貨像在無目錄倉庫翻紙本；上鏈後刷條碼秒查批次，精準下架不傷無辜農民</p><ul class="bullet-list reveal"><li>跨國零售巨頭 Walmart 實測：查證產地從近一週縮短至 2.2 秒</li><li>中國電商京東「智臻鏈」同樣導入生鮮與高端防偽溯源</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/08-mango-supermarket.jpg" alt="生鮮水果從產地到貨架的秒級精準追溯"><div class="caption">生鮮水果從產地到貨架的秒級精準追溯</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">09 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">09 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 01 ・ IBM FOOD TRUST</div>
@@ -375,14 +671,14 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="VQe_YQ58NK8" data-video-url="https://www.youtube.com/watch?v=VQe_YQ58NK8"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">10 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">SOLVING GIGO ・ BEEFCHAIN</div><h2 class="slide-h2 reveal">怕農民一開始說謊？<br>幫每頭牛戴上「悠遊卡」</h2><p class="lead reveal">區塊鏈像超級保險箱——放進假鈔只會把假鈔鎖得很安全！解法是「讓機器自動上鏈」</p><ul class="bullet-list reveal"><li>BeefChain：首家獲美國農業部（USDA）認證的區塊鏈牛肉</li><li>RFID 耳標 ＋ GPS ＋ 牧場閘門，自動記錄放牧與醫療履歷</li><li>大幅減少人工手動輸入，打造高信任草飼牛肉溢價</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/09-cattle-pasture.jpg" alt="美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性"><div class="caption">美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">10 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">SOLVING GIGO ・ BEEFCHAIN</div><h2 class="slide-h2 reveal">怕農民一開始說謊？<br>幫每頭牛戴上「悠遊卡」</h2><p class="lead reveal">區塊鏈像超級保險箱——放進假鈔只會把假鈔鎖得很安全！解法是「讓機器自動上鏈」</p><ul class="bullet-list reveal"><li>BeefChain：首家獲美國農業部（USDA）認證的區塊鏈牛肉</li><li>RFID 耳標 ＋ GPS ＋ 牧場閘門，自動記錄放牧與醫療履歷</li><li>大幅減少人工手動輸入，打造高信任草飼牛肉溢價</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/09-cattle-pasture.jpg" alt="美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性"><div class="caption">美國懷俄明州牧場模式：IoT 與 RFID 守住第一哩路真實性</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">11 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">11 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 02 ・ FOOD SUPPLY CHAIN</div>
@@ -394,14 +690,14 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="eEVl4NQa8wU" data-video-url="https://youtu.be/eEVl4NQa8wU"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">12 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/10-coffee-cherries.jpg" alt="咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改"><div class="caption">咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改</div></div></div><div class="text-col"><div class="kicker reveal">AIOT × BLOCKCHAIN ・ BEXT360</div><h2 class="slide-h2 reveal">咖啡豆的<br>AI 自動健康檢查機</h2><p class="lead reveal">哈佛商學院經典案例：在非洲咖啡收購站，用 AI 相機取代黑箱人工評級</p><ul class="bullet-list reveal"><li>倒入咖啡櫻桃 → AI 視覺自動掃描分級與定價</li><li>品質分數與收購價即時寫入區塊鏈，無法事後偷改</li><li>既防源頭造假，也防止收購商惡意壓低農民價格</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 食安溯源</span><span class="chrome-num">12 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/10-coffee-cherries.jpg" alt="咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改"><div class="caption">咖啡洗滌分選站：AIoT 自動分級讓第一哩路數據不可篡改</div></div></div><div class="text-col"><div class="kicker reveal">AIOT × BLOCKCHAIN ・ BEXT360</div><h2 class="slide-h2 reveal">咖啡豆的<br>AI 自動健康檢查機</h2><p class="lead reveal">哈佛商學院經典案例：在非洲咖啡收購站，用 AI 相機取代黑箱人工評級</p><ul class="bullet-list reveal"><li>倒入咖啡櫻桃 → AI 視覺自動掃描分級與定價</li><li>品質分數與收購價即時寫入區塊鏈，無法事後偷改</li><li>既防源頭造假，也防止收購商惡意壓低農民價格</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">13 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">13 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 03 ・ BEXT360</div>
@@ -413,7 +709,7 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="Z4SwLD4frlo" data-video-url="https://www.youtube.com/watch?v=Z4SwLD4frlo"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
 
@@ -421,7 +717,7 @@ body { font-family: var(--font-display); color: var(--ink); }
             <img class="full-bg" src="slides-assets/11-taiwan-paddy.jpg" alt="台灣台東池上稻田實景｜透明履歷讓小農擺脫低價競爭">
             <div class="overlay-scrim"></div>
             <div class="overlay-shell">
-                <header class="overlay-top"><span>PART 2 ・ 台灣在地實戰</span><span>14 / 32</span></header>
+                <header class="overlay-top"><span>PART 2 ・ 台灣在地實戰</span><span>14 / 52</span></header>
                 <div class="overlay-bottom">
                     <div class="kicker reveal">TAIWAN SUCCESS STORY</div>
                     <h2 class="overlay-h2 reveal">台東池上米<br>靠區塊鏈賣進梵諦岡</h2>
@@ -433,7 +729,7 @@ body { font-family: var(--font-display); color: var(--ink); }
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">15 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 補充影片</span><span class="chrome-num">15 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 04 ・ TAIWAN CHISHANG</div>
@@ -445,10 +741,10 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="m2JPiwVaXgg" data-video-url="https://www.youtube.com/watch?v=m2JPiwVaXgg"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 經濟實證</span><span class="chrome-num">16 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WILLINGNESS TO PAY</div><h2 class="slide-h2 reveal">靈魂拷問<br>消費者真的願意多付錢嗎？</h2><p class="lead reveal">美國牛肉區塊鏈實驗（AEPP 2021）與台灣牡蠣／茶葉產地標示研究給了明確答案</p><ul class="bullet-list reveal"><li>願意！但消費者買單的不是「區塊鏈」三個字</li><li>他們買的是「不會吃到黑心貨、不會買到混充茶」的安心感</li><li>前提：資訊呈現必須直覺好懂，且具備第三方公信力</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/12-taiwan-tea.jpg" alt="台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價"><div class="caption">台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 2 ・ 經濟實證</span><span class="chrome-num">16 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">WILLINGNESS TO PAY</div><h2 class="slide-h2 reveal">靈魂拷問<br>消費者真的願意多付錢嗎？</h2><p class="lead reveal">美國牛肉區塊鏈實驗（AEPP 2021）與台灣牡蠣／茶葉產地標示研究給了明確答案</p><ul class="bullet-list reveal"><li>願意！但消費者買單的不是「區塊鏈」三個字</li><li>他們買的是「不會吃到黑心貨、不會買到混充茶」的安心感</li><li>前提：資訊呈現必須直覺好懂，且具備第三方公信力</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/12-taiwan-tea.jpg" alt="台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價"><div class="caption">台灣阿里山茶園｜高單價農產最能透過產地防偽創造溢價</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-chapter">
             <div class="chapter-inner">
@@ -461,11 +757,11 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
             </div>
         </section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 公平貿易</span><span class="chrome-num">18 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/14-coffee-roasting.jpg" alt="將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配"><div class="caption">將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配</div></div></div><div class="text-col"><div class="kicker reveal">FAIRFOOD × FAIRCHAIN</div><h2 class="slide-h2 reveal">不只賣原木<br>直接在山裡蓋精品家具廠</h2><p class="lead reveal">咖啡最賺錢的「烘焙與品牌」過去全在歐美；新模式把高附加價值直接留在產地</p><ul class="bullet-list reveal"><li>Fairfood：掃條碼看印尼椰農實收貨款，手機直接傳訊打賞小費</li><li>FairChain / Moyee Coffee：推動「原產地烘焙」，把 50% 價值留衣索比亞</li><li>每一筆交易與利潤流向全部上鏈，讓公平貿易不再只是口號</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 公平貿易</span><span class="chrome-num">18 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/14-coffee-roasting.jpg" alt="將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配"><div class="caption">將高利潤的咖啡烘焙環節移回產地，並以區塊鏈驗證利潤分配</div></div></div><div class="text-col"><div class="kicker reveal">FAIRFOOD × FAIRCHAIN</div><h2 class="slide-h2 reveal">不只賣原木<br>直接在山裡蓋精品家具廠</h2><p class="lead reveal">咖啡最賺錢的「烘焙與品牌」過去全在歐美；新模式把高附加價值直接留在產地</p><ul class="bullet-list reveal"><li>Fairfood：掃條碼看印尼椰農實收貨款，手機直接傳訊打賞小費</li><li>FairChain / Moyee Coffee：推動「原產地烘焙」，把 50% 價值留衣索比亞</li><li>每一筆交易與利潤流向全部上鏈，讓公平貿易不再只是口號</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 補充影片</span><span class="chrome-num">19 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 補充影片</span><span class="chrome-num">19 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 05 ・ FAIRFOOD TRACE</div>
@@ -477,10 +773,10 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="jtaAfIVKtL8" data-video-url="https://www.youtube.com/watch?v=jtaAfIVKtL8"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 批判思考</span><span class="chrome-num">20 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CRITICAL THINKING ・ CLEAN CLAIMS & FRONTIERS 2025</div><h2 class="slide-h2 reveal">小心「區塊鏈漂綠」<br>不能只有老闆自己填成績單</h2><p class="lead reveal">用了區塊鏈 ≠ 真的公平！若只有品牌端掌握數據寫入權，防偽紙依然可以印出假滿分</p><ul class="bullet-list reveal"><li>Clean Claims 與 Frontiers (2025) 警示：透明度需要獨立查核</li><li>誰有權力寫入資料？農民有沒有管道確認自己的收益？</li><li>真正的公平貿易 ＝ 區塊鏈技術 ＋ 多方參與治理</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/15-coffee-farmer.jpg" alt="唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝"><div class="caption">唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 3 ・ 批判思考</span><span class="chrome-num">20 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CRITICAL THINKING ・ CLEAN CLAIMS & FRONTIERS 2025</div><h2 class="slide-h2 reveal">小心「區塊鏈漂綠」<br>不能只有老闆自己填成績單</h2><p class="lead reveal">用了區塊鏈 ≠ 真的公平！若只有品牌端掌握數據寫入權，防偽紙依然可以印出假滿分</p><ul class="bullet-list reveal"><li>Clean Claims 與 Frontiers (2025) 警示：透明度需要獨立查核</li><li>誰有權力寫入資料？農民有沒有管道確認自己的收益？</li><li>真正的公平貿易 ＝ 區塊鏈技術 ＋ 多方參與治理</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/15-coffee-farmer.jpg" alt="唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝"><div class="caption">唯有農民與獨立第三方共同驗證，才能避免科技成為行銷包裝</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-chapter">
             <div class="chapter-inner">
@@ -493,29 +789,29 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
             </div>
         </section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 農業金融</span><span class="chrome-num">22 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/17-wheat-harvest.jpg" alt="大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險"><div class="caption">大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險</div></div></div><div class="text-col"><div class="kicker reveal">INSTANT SETTLEMENT ・ AGRIDIGITAL</div><h2 class="slide-h2 reveal">卡車卸貨那一秒<br>貨款立刻入帳</h2><p class="lead reveal">傳統農民交貨後要等數週、怕買家倒閉；智能合約變成農產界的「第三方支付」</p><ul class="bullet-list reveal"><li>澳洲 AgriDigital ＋ Geora：貨權移轉即自動付款（DvP）</li><li>台灣陽明交大「契約生產平台」：契作條件寫進智能合約</li><li>降低雙方臨時毀約風險，緩和台灣高麗菜等作物產銷失衡</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 農業金融</span><span class="chrome-num">22 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/17-wheat-harvest.jpg" alt="大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險"><div class="caption">大宗穀物交貨過磅瞬間自動結算，徹底消除農民收款風險</div></div></div><div class="text-col"><div class="kicker reveal">INSTANT SETTLEMENT ・ AGRIDIGITAL</div><h2 class="slide-h2 reveal">卡車卸貨那一秒<br>貨款立刻入帳</h2><p class="lead reveal">傳統農民交貨後要等數週、怕買家倒閉；智能合約變成農產界的「第三方支付」</p><ul class="bullet-list reveal"><li>澳洲 AgriDigital ＋ Geora：貨權移轉即自動付款（DvP）</li><li>台灣陽明交大「契約生產平台」：契作條件寫進智能合約</li><li>降低雙方臨時毀約風險，緩和台灣高麗菜等作物產銷失衡</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-compare">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 普惠金融</span><span class="chrome-num">23 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 普惠金融</span><span class="chrome-num">23 / 52</span></header>
                 <div class="cmp-layout">
                     <div class="cmp-left-stack">
                         <div class="kicker reveal">INCLUSIVE AGRI-FINANCE</div>
                         <h2 class="slide-h2-sm reveal">幫沒銀行帳戶的小農借錢<br>百年合作社 vs. 跨國數位標會</h2>
                         <div class="cmp-panels">
-                            <div class="cmp-box cmp-a reveal"><div class="cmp-label">傳統典範｜荷蘭合作銀行 Rabobank</div><p class="card-desc">百年農民互助會起家，靠地區合作社互信與價值鏈整合融資（台灣農業金庫仿效對象）</p></div>
-                            <div class="cmp-box cmp-b reveal"><div class="cmp-label">區塊鏈創新｜EthicHub（DeFi）</div><p class="card-desc">連結全球投資人與墨西哥無銀行帳戶咖啡小農；在地把關＋鏈上信用紀錄，還款率逾 99%</p></div>
+                            <div class="cmp-box cmp-a reveal step-item"><div class="cmp-label">傳統典範｜荷蘭合作銀行 Rabobank</div><p class="card-desc">百年農民互助會起家，靠地區合作社互信與價值鏈整合融資（台灣農業金庫仿效對象）</p></div>
+                            <div class="cmp-box cmp-b reveal step-item"><div class="cmp-label">區塊鏈創新｜EthicHub（DeFi）</div><p class="card-desc">連結全球投資人與墨西哥無銀行帳戶咖啡小農；在地把關＋鏈上信用紀錄，還款率逾 99%</p></div>
                         </div>
                     </div>
                     <div class="media-col reveal"><div class="photo-box"><img src="slides-assets/18-smallholder-farmer.jpg" alt="把小農看不見的誠實，轉化成借得到低利貸款的數位信用資產"><div class="caption">把小農看不見的誠實，轉化成借得到低利貸款的數位信用資產</div></div></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 補充影片</span><span class="chrome-num">24 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 補充影片</span><span class="chrome-num">24 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 06 ・ ETHICHUB</div>
@@ -527,11 +823,11 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="ihH1vawpqCs" data-video-url="https://www.youtube.com/watch?v=ihH1vawpqCs"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 氣候韌性</span><span class="chrome-num">25 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">ORACLES × PARAMETRIC INSURANCE</div><h2 class="slide-h2 reveal">衛星看到沒下雨<br>手機自動收到理賠金</h2><p class="lead reveal">傳統農業保險勘災慢又貴；預言機（Chainlink）就像智能合約的「氣象播報員」</p><ul class="bullet-list reveal"><li>荷蘭瓦赫寧恩大學（WUR）肯亞小農氣候韌性研究</li><li>衛星偵測連續乾旱達標 → 不必填表、不必派員勘災</li><li>智能合約自動撥款至農民手機錢包，即時買種子度過災年</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/19-drought-field.jpg" alt="極端氣候常態化下，參數型保險成為小農最快的金融防護網"><div class="caption">極端氣候常態化下，參數型保險成為小農最快的金融防護網</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
-<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 資產代幣化</span><span class="chrome-num">26 / 32</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/20-cattle-ear-tag.jpg" alt="美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產"><div class="caption">美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產</div></div></div><div class="text-col"><div class="kicker reveal">RWA & TOKENIZATION ・ CATTLEPASS</div><h2 class="slide-h2 reveal">把一頭活生生的牛<br>變成可以抵押融資的 NFT</h2><p class="lead reveal">NFT 不是炒作猴子圖片，而是「獨一無二的數位權狀」，讓動彈不得的活體資產變現金流</p><ul class="bullet-list reveal"><li>BeefChain CattlePass & 美國 Wilson Ranch 首創「牛隻追蹤 NFT」</li><li>牛還在草地吃草，牧場主就能憑數位權狀抵押週轉或預售</li><li>漁業 Fishcoin：上傳溯源數據即獲代幣獎勵，激勵真實登錄</li></ul></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 氣候韌性</span><span class="chrome-num">25 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">ORACLES × PARAMETRIC INSURANCE</div><h2 class="slide-h2 reveal">衛星看到沒下雨<br>手機自動收到理賠金</h2><p class="lead reveal">傳統農業保險勘災慢又貴；預言機（Chainlink）就像智能合約的「氣象播報員」</p><ul class="bullet-list reveal"><li>荷蘭瓦赫寧恩大學（WUR）肯亞小農氣候韌性研究</li><li>衛星偵測連續乾旱達標 → 不必填表、不必派員勘災</li><li>智能合約自動撥款至農民手機錢包，即時買種子度過災年</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/19-drought-field.jpg" alt="極端氣候常態化下，參數型保險成為小農最快的金融防護網"><div class="caption">極端氣候常態化下，參數型保險成為小農最快的金融防護網</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-left"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 4 ・ 資產代幣化</span><span class="chrome-num">26 / 52</span></header><div class="split-body"><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/20-cattle-ear-tag.jpg" alt="美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產"><div class="caption">美國農業部實景牧牛｜從生物耳標到可交易融資的數位資產</div></div></div><div class="text-col"><div class="kicker reveal">RWA & TOKENIZATION ・ CATTLEPASS</div><h2 class="slide-h2 reveal">把一頭活生生的牛<br>變成可以抵押融資的 NFT</h2><p class="lead reveal">NFT 不是炒作猴子圖片，而是「獨一無二的數位權狀」，讓動彈不得的活體資產變現金流</p><ul class="bullet-list reveal"><li>BeefChain CattlePass & 美國 Wilson Ranch 首創「牛隻追蹤 NFT」</li><li>牛還在草地吃草，牧場主就能憑數位權狀抵押週轉或預售</li><li>漁業 Fishcoin：上傳溯源數據即獲代幣獎勵，激勵真實登錄</li></ul></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-chapter">
             <div class="chapter-inner">
@@ -544,11 +840,11 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
             </div>
         </section>
-<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 強制法規</span><span class="chrome-num">28 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">EU DEFORESTATION REGULATION</div><div class="stat-big reveal">2026 / 12 / 30</div><h2 class="slide-h2-sm reveal">歐盟零毀林法案（EUDR）倒數啟動</h2><p class="lead reveal">咖啡、可可、牛肉、大豆、棕櫚油、橡膠、木材出口歐盟，必須交出「農地精準 GPS 座標」證明 2020 年底後零毀林</p><ul class="bullet-list reveal"><li>兩度延後並簡化後：中大型企業 2026/12/30 強制執行（小企 2027/6/30）</li><li>違規最高可罰歐盟境內年營業額 4% —— 紙本作業已徹底出局</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/22-rainforest-aerial.jpg" alt="亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形"><div class="caption">亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-stat-photo"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 強制法規</span><span class="chrome-num">28 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">EU DEFORESTATION REGULATION</div><div class="stat-big reveal">2026 / 12 / 30</div><h2 class="slide-h2-sm reveal">歐盟零毀林法案（EUDR）倒數啟動</h2><p class="lead reveal">咖啡、可可、牛肉、大豆、棕櫚油、橡膠、木材出口歐盟，必須交出「農地精準 GPS 座標」證明 2020 年底後零毀林</p><ul class="bullet-list reveal"><li>兩度延後並簡化後：中大型企業 2026/12/30 強制執行（小企 2027/6/30）</li><li>違規最高可罰歐盟境內年營業額 4% —— 紙本作業已徹底出局</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/22-rainforest-aerial.jpg" alt="亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形"><div class="caption">亞馬遜雨林實景｜衛星圖資直接比對農地座標，無所遁形</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-video">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 補充影片</span><span class="chrome-num">29 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 補充影片</span><span class="chrome-num">29 / 52</span></header>
                 <div class="video-head-row reveal">
                     <div>
                         <div class="kicker">VIDEO CASE 07 ・ EUDR COMPLIANCE</div>
@@ -560,24 +856,664 @@ body { font-family: var(--font-display); color: var(--ink); }
                 <div class="video-stage-wrap reveal">
                     <div class="video-theater" data-video-id="Ct-cX5suhvs" data-video-url="https://www.youtube.com/watch?v=Ct-cX5suhvs"></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
-<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 核心思辨</span><span class="chrome-num">30 / 32</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CAN BLOCKCHAIN BE FAKED?</div><h2 class="slide-h2 reveal">只附 GPS 容易作假？<br>那區塊鏈難道就不會假？</h2><p class="lead reveal">GPS 只是地址，寫在 Excel 裡容易「一屋十賣」；區塊鏈把合法產量變成有上限的數位額度</p><ul class="bullet-list reveal"><li>防洗產地：1 公頃合法園最多產 2 噸，額度扣光座標直接鎖死</li><li>坦白說：半夜實體調包麻布袋，單靠區塊鏈還是抓不到</li><li>解法靠四道團隊防線：天上衛星 ＋ 鏈上配額 ＋ 現場秤重封條 ＋ 簽章重罰</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/23-shipping-containers.jpg" alt="國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰"><div class="caption">國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰</div></div></div></div><footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer></div></section>
+<section class="slide slide-split photo-right"><div class="slide-shell"><header class="slide-chrome"><span class="chrome-sec">PART 5 ・ 核心思辨</span><span class="chrome-num">30 / 52</span></header><div class="split-body"><div class="text-col"><div class="kicker reveal">CAN BLOCKCHAIN BE FAKED?</div><h2 class="slide-h2 reveal">只附 GPS 容易作假？<br>那區塊鏈難道就不會假？</h2><p class="lead reveal">GPS 只是地址，寫在 Excel 裡容易「一屋十賣」；區塊鏈把合法產量變成有上限的數位額度</p><ul class="bullet-list reveal"><li>防洗產地：1 公頃合法園最多產 2 噸，額度扣光座標直接鎖死</li><li>坦白說：半夜實體調包麻布袋，單靠區塊鏈還是抓不到</li><li>解法靠四道團隊防線：天上衛星 ＋ 鏈上配額 ＋ 現場秤重封條 ＋ 簽章重罰</li></ul></div><div class="media-col reveal"><div class="photo-box"><img src="slides-assets/23-shipping-containers.jpg" alt="國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰"><div class="caption">國際貨櫃貿易（WTO / CoO）｜把作假成本與風險拉高到沒人敢碰</div></div></div></div><footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer></div></section>
 
         <section class="slide slide-closing">
             <div class="slide-shell">
-                <header class="slide-chrome"><span class="chrome-sec">PART 6 ・ 台灣借鏡與行動</span><span class="chrome-num">31 / 32</span></header>
+                <header class="slide-chrome"><span class="chrome-sec">PART 6 ・ 台灣借鏡與行動</span><span class="chrome-num">31 / 52</span></header>
                 <div class="closing-layout">
                     <div class="closing-left">
                         <div class="kicker reveal">TAKEAWAY CHECKLIST</div>
                         <h2 class="slide-h2-sm reveal">買跑車去犁田不划算<br>導入農業區塊鏈 4 問檢核表</h2>
-                        <div class="check-grid"><div class="check-item reveal"><div class="check-title">01 信任缺口</div><div class="check-desc">是否牽涉多方且互不信任？單一農場直銷不需上鏈</div></div><div class="check-item reveal"><div class="check-title">02 第一哩路</div><div class="check-desc">誰確保上鏈前數據真實？IoT、AI 還是合作社稽核？</div></div><div class="check-item reveal"><div class="check-title">03 誰出錢誰受益</div><div class="check-desc">農民能多賺、早收款或降息嗎？（賽局誘因相容）</div></div><div class="check-item reveal"><div class="check-title">04 剛性場景</div><div class="check-desc">是否對接 EUDR 合規、高價防偽或即時融資？</div></div></div>
-                        <div class="closing-quote reveal">「區塊鏈不會讓稻子長得更好吃，但它能把農民看不見的用心，變成全世界都信得過的數位信任」</div>
+                        <div class="check-grid"><div class="check-item reveal step-item"><div class="check-title">01 信任缺口</div><div class="check-desc">是否牽涉多方且互不信任？單一農場直銷不需上鏈</div></div><div class="check-item reveal step-item"><div class="check-title">02 第一哩路</div><div class="check-desc">誰確保上鏈前數據真實？IoT、AI 還是合作社稽核？</div></div><div class="check-item reveal step-item"><div class="check-title">03 誰出錢誰受益</div><div class="check-desc">農民能多賺、早收款或降息嗎？（賽局誘因相容）</div></div><div class="check-item reveal step-item"><div class="check-title">04 剛性場景</div><div class="check-desc">是否對接 EUDR 合規、高價防偽或即時融資？</div></div></div>
+                        <div class="closing-quote reveal step-item">「區塊鏈不會讓稻子長得更好吃，但它能把農民看不見的用心，變成全世界都信得過的數位信任」</div>
                     </div>
                     <div class="closing-right reveal"><div class="photo-box"><img src="slides-assets/24-agri-drone.jpg" alt="農業科技空拍"><div class="caption">台灣農業數位轉型的務實檢核</div></div></div>
                 </div>
-                <footer class="slide-foot"><span>區塊鏈技術應用於農業之主要應用領域與重點方向</span><span>2026 專題講座</span></footer>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        
+        <!-- === PART 7: CHAPTER BRIDGE (AGRICULTURE -> MEDIA) === -->
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">32</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 7 ・ APPLICATION DOMAIN 02</div>
+                    <h1 class="chapter-h1 reveal">從農田到媒體<br>區塊鏈與社群的未來想像</h1>
+                    <p class="chapter-sub reveal">當信任的戰場從「土地與貨架」延伸到「演算法、數據主權、創作平台與公共治理」</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 01 -> Slide 33 -->
+        <section class="slide slide-media-pillars">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 去中心化基礎</span><span class="chrome-num">33 / 52</span></header>
+                <div class="pillar-stage">
+                    <div>
+                        <div class="kicker reveal">DECENTRALIZED STACK</div>
+                        <h2 class="slide-h2 reveal" style="margin-bottom:0;">逐漸成熟的去中心化技術</h2>
+                    </div>
+                    <div class="pillar-row">
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 01 ・ DATABASE</div>
+                            <div class="pillar-name">區塊鏈</div>
+                            <p class="pillar-desc">資料庫的去中心化</p>
+                        </div>
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 02 ・ ALGORITHM</div>
+                            <div class="pillar-name">智能合約與 dApp</div>
+                            <p class="pillar-desc">演算法的去中心化</p>
+                        </div>
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 03 ・ CURRENCY</div>
+                            <div class="pillar-name">加密貨幣</div>
+                            <p class="pillar-desc">貨幣的去中心化</p>
+                        </div>
+                    </div>
+                    <div class="question-banner reveal step-item">
+                        <div class="question-banner-kicker">CORE QUESTION</div>
+                        <p class="question-banner-text">你比較相信機構，還是比較相信演算法？</p>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 02 -> Slide 34 -->
+        <section class="slide slide-dark-quote">
+            <div class="dq-shell">
+                <img class="dq-bg-img" src="slides-assets/media-pptx/image1.jpeg" alt="因為相信，所以看見">
+                <div class="dq-scrim"></div>
+                <header class="dq-top"><span>PART 7 ・ 典範轉移的信念</span><span>34 / 52</span></header>
+                <div class="dq-body">
+                    <div class="dq-pair reveal">
+                        <p class="dq-line-1">因為看見，所以相信</p>
+                        <p class="dq-line-2">因為相信，所以看見</p>
+                    </div>
+                    <div class="dq-divider reveal"></div>
+                    <div class="dq-poem reveal">
+                        <p>今天很殘酷</p>
+                        <p>明天更殘酷</p>
+                        <p>後天很美好</p>
+                        <p class="dq-punch">但大部分人死在明天的晚上</p>
+                    </div>
+                </div>
+                <footer class="dq-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 03 -> Slide 35 -->
+        <section class="slide slide-media-grid">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 中心化的反思</span><span class="chrome-num">35 / 52</span></header>
+                <div class="g4-head">
+                    <div class="kicker reveal">WHY DECENTRALIZE MEDIA?</div>
+                    <h2 class="slide-h2 reveal" style="margin-bottom:10px;">中心化是一個問題嗎？</h2>
+                </div>
+                <div class="grid2x2">
+                    <div class="g2-card reveal step-item">
+                        <div class="g2-head"><span class="g2-num">01</span><h3 class="g2-title">社群媒體的言論管理以商業為考量</h3></div>
+                        <ul class="g2-bullets">
+                            <li>Apple 下架何韻詩的全部音樂作品</li>
+                            <li>香港反送中運動時，大家改用 Telegram</li>
+                        </ul>
+                    </div>
+                    <div class="g2-card reveal step-item">
+                        <div class="g2-head"><span class="g2-num">02</span><h3 class="g2-title">社群媒體的監管問題</h3></div>
+                        <ul class="g2-bullets">
+                            <li>社群禁忌數字：426、64、潤</li>
+                        </ul>
+                    </div>
+                    <div class="g2-card reveal step-item">
+                        <div class="g2-head"><span class="g2-num">03</span><h3 class="g2-title">內容真實與權屬危機</h3></div>
+                        <ul class="g2-bullets">
+                            <li>假新聞、假訊息、內容盜用？</li>
+                        </ul>
+                    </div>
+                    <div class="g2-card accent-card reveal step-item">
+                        <div class="g2-head"><span class="g2-num">04</span><h3 class="g2-title">數據即勞務的概念興起（Data as Labour）</h3></div>
+                        <ul class="g2-bullets">
+                            <li>URL = Usage, revenues later（先衝用戶，再談營收）</li>
+                            <li>數據生產者的勞務是數位經濟最重要的成長動力</li>
+                        </ul>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 04 -> Slide 36 -->
+        <section class="slide slide-media-doc">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 中心化風險案例</span><span class="chrome-num">36 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">PLATFORM RISK ・ CASE 01</div>
+                        <h2>一覺醒來全變天！臉書社團突然大量消失</h2>
+                    </div>
+                </div>
+                <div class="doc-stage reveal">
+                    <div class="doc-frame">
+                        <img src="slides-assets/media-pptx/image2.png" alt="一覺醒來全變天！臉書社團突然大量消失新聞截圖">
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 05 -> Slide 37 -->
+        <section class="slide slide-media-doc">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 中心化風險案例</span><span class="chrome-num">37 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">ACCOUNT OWNERSHIP ・ CASE 02</div>
+                        <h2>帳號真的是你的嗎？「@X」被直接收回事件</h2>
+                    </div>
+                </div>
+                <div class="doc-stage reveal">
+                    <div class="doc-frame">
+                        <img src="slides-assets/media-pptx/image3.png" alt="Twitter 更名 X 並收回 @X 用戶帳號新聞截圖">
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 06 -> Slide 38 -->
+        <section class="slide slide-grid4">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 數據經濟思辨</span><span class="chrome-num">38 / 52</span></header>
+                <div class="g4-head">
+                    <div class="kicker reveal">DATA AS LABOUR</div>
+                    <h2 class="slide-h2 reveal">數據即勞務</h2>
+                </div>
+                <div class="g4-grid">
+                    <div class="g4-card reveal step-item">
+                        <div class="g4-num">01</div>
+                        <div class="card-title">個人資料的邊際效用 = 0</div>
+                        <p class="card-desc">單一使用者的零碎資料價值極低，但匯聚於平台後卻成為龐大的數位資產</p>
+                    </div>
+                    <div class="g4-card reveal step-item">
+                        <div class="g4-num">02</div>
+                        <div class="card-title">Data 的所有權與使用權</div>
+                        <p class="card-desc">誰真正擁有你產出的貼文、互動紀錄與數位足跡？誰有權決定如何使用？</p>
+                    </div>
+                    <div class="g4-card reveal step-item">
+                        <div class="g4-num">03</div>
+                        <div class="card-title">資料可溯源</div>
+                        <p class="card-desc">讓每一筆創作與數據貢獻都能追溯源頭，確認最初的生產者身份</p>
+                    </div>
+                    <div class="g4-card reveal step-item">
+                        <div class="g4-num">04</div>
+                        <div class="card-title">Reward 的設計？</div>
+                        <p class="card-desc">如何建立公平的回饋與分潤機制，讓數據勞動者共享成長果實？</p>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 07 -> Slide 39 -->
+        <section class="slide slide-media-p2p">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 去中心化轉型</span><span class="chrome-num">39 / 52</span></header>
+                <div class="p2p-split">
+                    <div>
+                        <div class="kicker reveal">DECENTRALIZED MEDIA</div>
+                        <h2 class="slide-h2 reveal">媒體的去中心化<br>數位轉型</h2>
+                        <div class="p2p-cards">
+                            <div class="p2p-card reveal step-item">
+                                <div class="p2p-card-tag">PRINCIPLE 01</div>
+                                <p class="p2p-card-title">讓每一個節點做決定</p>
+                            </div>
+                            <div class="p2p-card reveal step-item">
+                                <div class="p2p-card-tag">PRINCIPLE 02</div>
+                                <p class="p2p-card-title">每一個節點都是自由連結體</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p2p-visual reveal">
+                        <svg viewBox="0 0 640 580" width="580" height="520" aria-label="去中心化節點網絡示意圖">
+                            <g stroke="rgba(240,180,90,0.45)" stroke-width="2.5">
+                                <line x1="160" y1="140" x2="320" y2="110"/><line x1="320" y1="110" x2="490" y2="165"/>
+                                <line x1="160" y1="140" x2="120" y2="310"/><line x1="160" y1="140" x2="310" y2="285"/>
+                                <line x1="320" y1="110" x2="310" y2="285"/><line x1="490" y1="165" x2="310" y2="285"/>
+                                <line x1="490" y1="165" x2="520" y2="345"/><line x1="120" y1="310" x2="310" y2="285"/>
+                                <line x1="310" y1="285" x2="520" y2="345"/><line x1="120" y1="310" x2="215" y2="465"/>
+                                <line x1="310" y1="285" x2="215" y2="465"/><line x1="310" y1="285" x2="425" y2="470"/>
+                                <line x1="520" y1="345" x2="425" y2="470"/><line x1="215" y1="465" x2="425" y2="470"/>
+                            </g>
+                            <g>
+                                <circle cx="160" cy="140" r="24" fill="#F0B45A"/><circle cx="320" cy="110" r="22" fill="#F6F2EA"/>
+                                <circle cx="490" cy="165" r="26" fill="#F0B45A"/><circle cx="120" cy="310" r="20" fill="#F6F2EA"/>
+                                <circle cx="310" cy="285" r="32" fill="#C66A15" stroke="#F0B45A" stroke-width="5"/>
+                                <circle cx="520" cy="345" r="22" fill="#F6F2EA"/><circle cx="215" cy="465" r="25" fill="#F0B45A"/>
+                                <circle cx="425" cy="470" r="24" fill="#F6F2EA"/>
+                            </g>
+                            <text x="320" y="548" text-anchor="middle" fill="rgba(246,242,234,0.82)" font-family="DM Mono, sans-serif" font-size="18" letter-spacing="2">PEER-TO-PEER FREE NODES</text>
+                        </svg>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 08 -> Slide 40 -->
+        <section class="slide slide-media-doc">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 可互通社交圖譜</span><span class="chrome-num">40 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">INTEROPERABLE SOCIAL GRAPH</div>
+                        <h2>LensProtocol 可以互通的社交網路</h2>
+                    </div>
+                </div>
+                <div class="doc-stage reveal">
+                    <div class="browser-frame">
+                        <div class="browser-bar">
+                            <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
+                            <span class="b-url">lens.xyz ・ Decentralized Social Graph</span>
+                        </div>
+                        <div class="browser-body dark">
+                            <img src="slides-assets/media-pptx/image4.png" alt="Lens Protocol 可以互通的社交網路介面">
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 09 -> Slide 41 -->
+        <section class="slide slide-media-silos">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 平台孤島現象</span><span class="chrome-num">41 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">PLATFORM SILOS</div>
+                        <h2>評論的結界</h2>
+                    </div>
+                    <p class="showcase-sub" style="margin:0;">同一本書的讀者評論與評分，卻被鎖在各自無法互通的電商平台裡</p>
+                </div>
+                <div class="silo-grid">
+                    <div class="silo-col reveal">
+                        <div class="silo-card step-item">
+                            <div class="silo-label"><span>電子書平台書評</span><span>SILO A</span></div>
+                            <div class="silo-img-wrap"><img src="slides-assets/media-pptx/image6.png" alt="平台讀者書評截圖"></div>
+                        </div>
+                        <div class="silo-card step-item">
+                            <div class="silo-label"><span>博客來書評</span><span>SILO B</span></div>
+                            <div class="silo-img-wrap"><img src="slides-assets/media-pptx/image7.png" alt="博客來讀者書評截圖"></div>
+                        </div>
+                    </div>
+                    <div class="silo-center reveal">
+                        <img src="slides-assets/media-pptx/image5.jpeg" alt="打造第二大腦書籍封面">
+                        <div class="silo-center-cap">同一本書 × 彼此隔絕的評論系統</div>
+                    </div>
+                    <div class="silo-col reveal">
+                        <div class="silo-card step-item">
+                            <div class="silo-label"><span>Amazon Customer Reviews</span><span>SILO C</span></div>
+                            <div class="silo-img-wrap"><img src="slides-assets/media-pptx/image9.png" alt="Amazon 商品評分截圖"></div>
+                        </div>
+                        <div class="silo-card step-item">
+                            <div class="silo-label"><span>電商平台商品評價</span><span>SILO D</span></div>
+                            <div class="silo-img-wrap"><img src="slides-assets/media-pptx/image8.png" alt="電商平台商品評價截圖"></div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 10 -> Slide 42 (Exact PPTX Recap Callback) -->
+        <section class="slide slide-dark-recap">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 核心架構回顧</span><span class="chrome-num">42 / 52</span></header>
+                <div class="pillar-stage">
+                    <div>
+                        <div class="kicker reveal">RECAP ・ DECENTRALIZED TRUST</div>
+                        <h2 class="slide-h2 reveal" style="margin-bottom:0;">逐漸成熟的去中心化技術</h2>
+                    </div>
+                    <div class="pillar-row">
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 01 ・ DATABASE</div>
+                            <div class="pillar-name">區塊鏈</div>
+                            <p class="pillar-desc">資料庫的去中心化</p>
+                        </div>
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 02 ・ ALGORITHM</div>
+                            <div class="pillar-name">智能合約與 dApp</div>
+                            <p class="pillar-desc">演算法的去中心化</p>
+                        </div>
+                        <div class="pillar-card reveal step-item">
+                            <div class="pillar-idx">LAYER 03 ・ CURRENCY</div>
+                            <div class="pillar-name">加密貨幣</div>
+                            <p class="pillar-desc">貨幣的去中心化</p>
+                        </div>
+                    </div>
+                    <div class="question-banner reveal step-item">
+                        <div class="question-banner-kicker">PAUSE & REFLECT</div>
+                        <p class="question-banner-text">你比較相信機構，還是比較相信演算法？</p>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 11 -> Slide 43 -->
+        <section class="slide slide-split photo-right">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 數位資產與身份</span><span class="chrome-num">43 / 52</span></header>
+                <div class="split-body">
+                    <div class="text-col">
+                        <div class="kicker reveal">DIGITAL OWNERSHIP</div>
+                        <h2 class="slide-h2 reveal">NFT：非同質化代幣</h2>
+                        <ul class="bullet-list reveal">
+                            <li>Non-Fungible Token</li>
+                            <li>數位的 Pokémon 卡</li>
+                            <li>所有權證明</li>
+                        </ul>
+                        <div class="def-callout reveal">
+                            NFT 是一種將數位藝術品和其他數位資產代幣化的技術，它讓這些資產能夠在區塊鏈上被證明所有權、買賣和交易。
+                        </div>
+                    </div>
+                    <div class="media-col reveal">
+                        <div class="collector-frame">
+                            <img src="slides-assets/media-pptx/image10.png" alt="限量寶可夢皮卡丘實體卡片示意">
+                            <div class="collector-cap">UNIQUE COLLECTIBLE ・ NON-FUNGIBLE ASSET</div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 12 -> Slide 44 -->
+        <section class="slide slide-media-sbt">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 數位身份與信譽</span><span class="chrome-num">44 / 52</span></header>
+                <div class="sbt-stage">
+                    <div>
+                        <div class="kicker reveal">NON-TRANSFERABLE IDENTITY</div>
+                        <h2 class="slide-h2 reveal" style="margin-bottom:20px;">靈魂綁定代幣（SBT）</h2>
+                        <div class="sbt-badges reveal">
+                            <span class="sbt-badge">Soulbound Token</span>
+                            <span class="sbt-badge amber">不可轉讓性</span>
+                        </div>
+                    </div>
+                    <div class="sbt-grid">
+                        <div class="sbt-card reveal step-item">
+                            <div class="sbt-card-num">FEATURE 01</div>
+                            <h3>個人身份和信譽的表達</h3>
+                            <p>例如，它可以用來證明某人的學歷、工作經驗，或者是參加特定活動的證明。</p>
+                        </div>
+                        <div class="sbt-card reveal step-item">
+                            <div class="sbt-card-num">FEATURE 02</div>
+                            <h3>增加信任和責任</h3>
+                            <p>由於 SBT 無法轉讓，它們可以幫助建立更可信的數字身份系統，更可能真實反映一個人的信譽和經歷。</p>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 13 -> Slide 45 -->
+        <section class="slide slide-media-techquote">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 核心洞見</span><span class="chrome-num">45 / 52</span></header>
+                <div class="tech-quote-split">
+                    <div>
+                        <div class="kicker reveal">KEY INSIGHT</div>
+                        <h2 class="tech-quote-h2 reveal">AI 改變生產效率、<br><span class="accent">區塊鏈改變生產關係</span></h2>
+                        <div class="tech-author-tag reveal">By 高重建</div>
+                    </div>
+                    <div class="tech-art-box reveal">
+                        <img src="slides-assets/media-pptx/image11.png" alt="AI 與區塊鏈概念插圖">
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 14 -> Slide 46 -->
+        <section class="slide slide-chapter">
+            <div class="chapter-inner">
+                <div class="chapter-num reveal">46</div>
+                <div class="chapter-body">
+                    <div class="chapter-rule reveal"></div>
+                    <div class="kicker reveal">PART 7 ・ SECTION FOCUS</div>
+                    <h1 class="chapter-h1 reveal">Web 3<br>社群媒體平台</h1>
+                    <p class="chapter-sub reveal">從抗審查寫作空間、影像存證到代幣激勵與社群自治的新型態媒體實驗</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 15 -> Slide 47 -->
+        <section class="slide slide-media-blog">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ Web 3 創作平台</span><span class="chrome-num">47 / 52</span></header>
+                <div class="blog-stage">
+                    <div>
+                        <div class="kicker reveal">DECENTRALIZED PUBLISHING</div>
+                        <h2 class="slide-h2 reveal" style="margin-bottom:0;">沒有中心化的社群媒體平台</h2>
+                    </div>
+                    <div class="blog-examples">
+                        <div class="blog-ex-card featured reveal step-item">
+                            <div>
+                                <div class="blog-ex-title">Matters</div>
+                                <div class="blog-ex-sub">→ 不會消失的文章</div>
+                            </div>
+                        </div>
+                        <div class="blog-ex-card reveal step-item">
+                            <div class="steemit-logo-box">
+                                <img src="slides-assets/media-pptx/image12.png" alt="Steemit Logo">
+                            </div>
+                            <div style="font-family:var(--font-mono);font-size:18px;color:var(--muted);font-weight:700;">BLOCKCHAIN BLOGGING</div>
+                        </div>
+                    </div>
+                    <div class="inquiry-row">
+                        <div class="inquiry-card reveal step-item">
+                            <div class="inquiry-q">DISCUSSION 01</div>
+                            <p class="inquiry-text">區塊鏈 blogging 平台與傳統平台有什麼差別？</p>
+                        </div>
+                        <div class="inquiry-card reveal step-item">
+                            <div class="inquiry-q">DISCUSSION 02</div>
+                            <p class="inquiry-text">為什麼要區塊鏈？</p>
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 16 -> Slide 48 -->
+        <section class="slide slide-media-doc">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ Web 3 創作平台案例</span><span class="chrome-num">48 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">WEB 3 PUBLISHING ・ MATTERS</div>
+                        <h2>Matters：一個自主、永續、有價的創作與公共討論空間</h2>
+                    </div>
+                    <a class="yt-ext-btn" href="https://matters.news/about" target="_blank" rel="noopener">前往 Matters ↗</a>
+                </div>
+                <div class="doc-stage reveal">
+                    <div class="browser-frame">
+                        <div class="browser-bar">
+                            <span class="b-dot r"></span><span class="b-dot y"></span><span class="b-dot g"></span>
+                            <span class="b-url">https://matters.news/about</span>
+                        </div>
+                        <div class="browser-body mint">
+                            <img src="slides-assets/media-pptx/image13.png" alt="Matters 平台介紹頁截圖">
+                        </div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <!-- PPTX Slide 26 -> Slide 58 -->
+        <section class="slide slide-media-spectrum">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 社群平台光譜定位</span><span class="chrome-num">49 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">THREE-AXIS SPECTRUM ・ CONTENT × PAYMENT × GOVERNANCE</div>
+                        <h2>社群平台光譜：內容 × 金流 × 管理</h2>
+                    </div>
+                </div>
+                <div class="spectrum-stage reveal">
+                    <div class="spectrum-board">
+                        <div class="sp-quad-tr"></div>
+                        <div class="sp-quad-bl"></div>
+                        <svg class="sp-axis-svg" viewBox="0 0 1680 730">
+                            <!-- Horizontal Axis (Content) -->
+                            <line x1="120" y1="365" x2="1520" y2="365" stroke="#171A16" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Vertical Axis (Payment) -->
+                            <line x1="840" y1="48" x2="840" y2="682" stroke="#171A16" stroke-width="5" stroke-linecap="round"/>
+                            <!-- Diagonal Dashed Axis (Governance) -->
+                            <line x1="480" y1="90" x2="1190" y2="635" stroke="#1F5132" stroke-width="5" stroke-dasharray="18 14" stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- Axis Labels -->
+                        <div class="sp-label" style="left:66px; top:385px;">Web 2</div>
+                        <div class="sp-label" style="right:112px; top:385px;">Web 3</div>
+                        <div class="sp-axis-name" style="right:28px; top:340px;">內容</div>
+
+                        <div class="sp-label" style="left:860px; top:32px; color:var(--leaf);">Web 3</div>
+                        <div class="sp-label" style="left:730px; bottom:24px;">Web 2</div>
+                        <div class="sp-axis-name" style="left:860px; bottom:20px;">金流</div>
+
+                        <div class="sp-axis-name" style="left:1205px; bottom:52px; background:rgba(198,106,21,0.14); color:var(--amber);">管理</div>
+
+                        <!-- Top-Left: Web 2 Content x Web 3 Payment -->
+                        <div class="sp-node" style="left:21%; top:18%;"><img src="slides-assets/media-pptx/image25.jpeg" alt="Telegram" style="height:82px;"></div>
+                        <div class="sp-node" style="left:21%; top:34%;"><img src="slides-assets/media-pptx/image29.png" alt="Potato Media" style="height:84px;"></div>
+
+                        <!-- Center-Left on Horizontal Axis: X -->
+                        <div class="sp-node clean" style="left:31%; top:50%; background:#000;"><img src="slides-assets/media-pptx/image33.png" alt="X" style="height:88px;"></div>
+
+                        <!-- Bottom-Left: Web 2 Content x Web 2 Payment -->
+                        <div class="sp-node clean" style="left:13%; top:71%;"><img src="slides-assets/media-pptx/image26.png" alt="Instagram" style="height:74px;"></div>
+                        <div class="sp-node clean" style="left:22%; top:71%;"><img src="slides-assets/media-pptx/image27.png" alt="Facebook" style="height:74px;"></div>
+                        <div class="sp-node clean" style="left:32%; top:71%;"><img src="slides-assets/media-pptx/image28.png" alt="YouTube" style="height:74px;"></div>
+
+                        <!-- Center Hub: Threads -->
+                        <div class="sp-node center-hub" style="left:50%; top:50%;"><img src="slides-assets/media-pptx/image32.png" alt="Threads" style="height:106px;"></div>
+
+                        <!-- Top-Right: Web 3 Content x Web 3 Payment -->
+                        <div class="sp-node clean" style="left:58.5%; top:23%; background:#F1FAF7;"><img src="slides-assets/media-pptx/image24.jpeg" alt="Matters" style="height:126px;"></div>
+                        <div class="sp-node" style="left:81%; top:15%;"><img src="slides-assets/media-pptx/image23.jpeg" alt="Steemit" style="height:64px;"></div>
+                        <div class="sp-node clean" style="left:77%; top:34%; background:#8A63D2;"><img src="slides-assets/media-pptx/image30.png" alt="Farcaster" style="height:84px;"></div>
+
+                        <!-- Right-Center on Horizontal Axis: Bluesky -->
+                        <div class="sp-node clean" style="left:70%; top:52%; background:#0A7AFF;"><img src="slides-assets/media-pptx/image31.png" alt="Bluesky" style="height:98px;"></div>
+
+                        <!-- Bottom-Right: Red X -->
+                        <div class="sp-red-x" aria-label="空白象限">✕</div>
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 27 -> Slide 59 -->
+        <section class="slide slide-media-ap">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 開放社交協定</span><span class="chrome-num">50 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">OPEN SOCIAL PROTOCOL ・ FEDIVERSE</div>
+                        <h2>開放社交協定：ActivityPub 生態系</h2>
+                    </div>
+                </div>
+                <div class="ap-stage">
+                    <div class="ap-apps-row reveal">
+                        <div class="ap-app-card">
+                            <img src="slides-assets/media-pptx/image35.png" alt="Threads">
+                            <span class="ap-app-name">Threads</span>
+                        </div>
+                        <div class="ap-app-card">
+                            <img src="slides-assets/media-pptx/image38.png" alt="Pixelfed">
+                            <span class="ap-app-name">Pixelfed</span>
+                        </div>
+                        <div class="ap-app-card">
+                            <img src="slides-assets/media-pptx/image39.png" alt="Mastodon">
+                            <span class="ap-app-name">Mastodon</span>
+                        </div>
+                        <div class="ap-app-card">
+                            <img src="slides-assets/media-pptx/image41.png" alt="WordPress">
+                            <span class="ap-app-name">WordPress</span>
+                        </div>
+                        <div class="ap-app-card">
+                            <img src="slides-assets/media-pptx/image40.jpeg" alt="PeerTube">
+                            <span class="ap-app-name">PeerTube</span>
+                        </div>
+                    </div>
+                    <div class="ap-connector reveal">
+                        <span class="ap-connector-line"></span>
+                        <span>INTEROPERABLE VIA OPEN PROTOCOL</span>
+                        <span class="ap-connector-line"></span>
+                    </div>
+                    <div class="ap-banner reveal">
+                        <img class="ap-banner-bg" src="slides-assets/media-pptx/image34.png" alt="ActivityPub 背景紋理">
+                        <img class="ap-banner-logo" src="slides-assets/media-pptx/image36.png" alt="ActivityPub Logo">
+                    </div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
+            </div>
+        </section>
+
+        <!-- PPTX Slide 28 -> Slide 60 -->
+        <section class="slide slide-media-try">
+            <div class="slide-shell">
+                <header class="slide-chrome"><span class="chrome-sec">PART 7 ・ 課後探索任務</span><span class="chrome-num">51 / 52</span></header>
+                <div class="showcase-head reveal">
+                    <div>
+                        <div class="kicker">HANDS-ON EXPLORATION</div>
+                        <h2>請同學試試</h2>
+                    </div>
+                    <p class="showcase-sub" style="margin:0;">挑 2～3 項實際動手體驗，感受 Web 3 與去中心化社群的操作邏輯</p>
+                </div>
+                <div class="try-grid">
+                    <div class="try-item reveal step-item"><span class="try-num">01</span><p class="try-text">申請 MetaMask 或 Coinbase 錢包</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">02</span><p class="try-text">訂閱區塊勢 → 文章 or Podcast</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">03</span><p class="try-text">上網查詢 DAO 或 g0v，試著參加他們的討論</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">04</span><p class="try-text">查詢百岳計畫</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">05</span><p class="try-text">下載 Brave 瀏覽器，試試新型態的瀏覽器</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">06</span><p class="try-text">試試 Mastodon、Bluesky</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">07</span><p class="try-text">查詢一下 SBT 與 NFT 的差別</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">08</span><p class="try-text">在 Matters 上發表文章</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">09</span><p class="try-text">上傳一則影片到 Odysee</p></div>
+                    <div class="try-item reveal step-item"><span class="try-num">10</span><p class="try-text">申請 LikeCoin，成為讚賞公民</p></div>
+                </div>
+                <footer class="slide-foot"><span>從農田到媒體：區塊鏈的產業應用與未來想像</span><span>2026 專題講座</span></footer>
             </div>
         </section>
 
@@ -585,7 +1521,7 @@ body { font-family: var(--font-display); color: var(--ink); }
             <div class="fq-inner">
                 <div class="fq-top">
                     <span>CLOSING THOUGHT</span>
-                    <span>32 / 32</span>
+                    <span>52 / 52</span>
                 </div>
                 <div class="fq-center">
                     <div class="fq-mark reveal"></div>
@@ -599,7 +1535,7 @@ body { font-family: var(--font-display); color: var(--ink); }
                 </div>
                 <div class="fq-bottom reveal">
                     <span>謝謝聆聽 ・ 歡迎提問 Q&A</span>
-                    <span>區塊鏈技術應用於農業 ・ 2026</span>
+                    <span>從農田到媒體：區塊鏈的產業應用與未來想像 ・ 2026</span>
                 </div>
             </div>
         </section>
@@ -609,7 +1545,8 @@ body { font-family: var(--font-display); color: var(--ink); }
     <nav class="deck-controls" aria-label="簡報控制列">
         <button class="ctrl-btn" id="btnPrev">← 上一頁</button>
         <div class="ctrl-bar"><div class="ctrl-fill" id="ctrlProgress"></div></div>
-        <span id="ctrlCounter">01 / 32</span>
+        <span id="ctrlCounter">01 / 52</span>
+        <span class="ctrl-step-badge" id="ctrlStep" title="目前頁面的逐點顯示進度"></span>
         <button class="ctrl-btn" id="btnNext">下一頁 →</button>
         <button class="ctrl-btn" id="btnFs">全螢幕</button>
     </nav>
@@ -623,6 +1560,9 @@ class SlidePresentation {
         this.stage = document.getElementById('deckStage');
         this.counterEl = document.getElementById('ctrlCounter');
         this.progressEl = document.getElementById('ctrlProgress');
+        this.stepBadgeEl = document.getElementById('ctrlStep');
+        this.stepBtnEl = document.getElementById('btnStepMode');
+        this.stepMode = true;
         this.wheelLock = false;
         this.isFileProtocol = window.location.protocol === 'file:';
         this.setupStageScale();
@@ -630,7 +1570,8 @@ class SlidePresentation {
         this.setupTouchNav();
         this.setupWheelNav();
         this.setupButtons();
-        this.showSlide(0);
+        const urlSlide = parseInt(new URLSearchParams(window.location.search).get('slide') || '1', 10) - 1;
+        this.showSlide(Number.isFinite(urlSlide) ? urlSlide : 0, false);
     }
 
     setupStageScale() {
@@ -647,19 +1588,70 @@ class SlidePresentation {
     setupButtons() {
         document.getElementById('btnPrev').addEventListener('click', () => this.prev());
         document.getElementById('btnNext').addEventListener('click', () => this.next());
+        this.stepBtnEl?.addEventListener('click', () => this.toggleStepMode());
         document.getElementById('btnFs').addEventListener('click', () => {
             if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
             else document.exitFullscreen?.();
         });
     }
 
+    toggleStepMode() {
+        this.stepMode = !this.stepMode;
+        document.body.classList.toggle('step-mode', this.stepMode);
+        if (this.stepBtnEl) {
+            this.stepBtnEl.textContent = this.stepMode ? '逐點：開' : '逐點：關';
+            this.stepBtnEl.classList.toggle('step-on', this.stepMode);
+        }
+        if (this.stepMode) {
+            // Re-sync current slide cleanly with all items shown or reset? Keep current slide visible state consistent
+            this.updateStepBadge();
+        } else {
+            this.slides.forEach((sl) => {
+                sl.querySelectorAll('.step-item').forEach((el) => el.classList.add('step-shown'));
+            });
+            this.updateStepBadge();
+        }
+    }
+
+    getSteps(slide) {
+        return Array.from(slide.querySelectorAll('.step-item'));
+    }
+
+    updateStepBadge() {
+        if (!this.stepBadgeEl) return;
+        const steps = this.getSteps(this.slides[this.currentSlide]);
+        if (!this.stepMode || steps.length === 0) {
+            this.stepBadgeEl.classList.remove('show');
+            return;
+        }
+        const shown = steps.filter((el) => el.classList.contains('step-shown')).length;
+        this.stepBadgeEl.textContent = `步驟 ${shown}/${steps.length}`;
+        this.stepBadgeEl.classList.add('show');
+    }
+
     setupKeyboardNav() {
         document.addEventListener('keydown', (e) => {
             if (e.target.isContentEditable) return;
-            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); this.next(); }
-            else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); this.prev(); }
-            else if (e.key === 'Home') this.showSlide(0);
-            else if (e.key === 'End') this.showSlide(this.slides.length - 1);
+            if (e.key === 's' || e.key === 'S') {
+                if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+                    e.preventDefault();
+                    this.toggleStepMode();
+                    return;
+                }
+            }
+            if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) {
+                e.preventDefault();
+                if (e.shiftKey) this.showSlide(this.currentSlide + 1, false);
+                else this.next();
+            } else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) {
+                e.preventDefault();
+                if (e.shiftKey) this.showSlide(this.currentSlide - 1, true);
+                else this.prev();
+            } else if (e.key === 'Home') {
+                this.showSlide(0, false);
+            } else if (e.key === 'End') {
+                this.showSlide(this.slides.length - 1, true);
+            }
         });
     }
 
@@ -690,14 +1682,12 @@ class SlidePresentation {
             const active = i === this.currentSlide;
 
             if (!active) {
-                // Stop playback when leaving the video slide
                 const existing = theater.querySelector('iframe');
                 if (existing) existing.remove();
                 return;
             }
 
             if (this.isFileProtocol) {
-                // Graceful poster card on file:// (avoids YouTube Error 153)
                 if (!theater.querySelector('.video-fallback')) {
                     theater.innerHTML = `
                         <div class="video-fallback" style="background-image:url('https://img.youtube.com/vi/${vid}/hqdefault.jpg')">
@@ -708,7 +1698,6 @@ class SlidePresentation {
                         </div>`;
                 }
             } else {
-                // Served via http://localhost or https:// -> live YouTube embed with strict Referer policy
                 if (!theater.querySelector('iframe')) {
                     theater.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?rel=0&modestbranding=1" title="YouTube video player" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
                 }
@@ -716,20 +1705,46 @@ class SlidePresentation {
         });
     }
 
-    next() { this.showSlide(this.currentSlide + 1); }
-    prev() { this.showSlide(this.currentSlide - 1); }
+    next() {
+        if (this.stepMode && !document.body.classList.contains('editing-active')) {
+            const hidden = this.getSteps(this.slides[this.currentSlide]).find((el) => !el.classList.contains('step-shown'));
+            if (hidden) {
+                hidden.classList.add('step-shown');
+                this.updateStepBadge();
+                return;
+            }
+        }
+        this.showSlide(this.currentSlide + 1, false);
+    }
 
-    showSlide(index) {
+    prev() {
+        if (this.stepMode && !document.body.classList.contains('editing-active')) {
+            const shown = this.getSteps(this.slides[this.currentSlide]).filter((el) => el.classList.contains('step-shown'));
+            if (shown.length > 0) {
+                shown[shown.length - 1].classList.remove('step-shown');
+                this.updateStepBadge();
+                return;
+            }
+        }
+        this.showSlide(this.currentSlide - 1, true);
+    }
+
+    showSlide(index, revealAll = false) {
         this.currentSlide = Math.max(0, Math.min(index, this.slides.length - 1));
         this.slides.forEach((slide, i) => {
             const active = i === this.currentSlide;
             slide.classList.toggle('active', active);
             slide.classList.toggle('visible', active);
         });
+        const steps = this.getSteps(this.slides[this.currentSlide]);
+        steps.forEach((el) => {
+            el.classList.toggle('step-shown', !this.stepMode || revealAll);
+        });
         const num = String(this.currentSlide + 1).padStart(2, '0');
         const total = String(this.slides.length).padStart(2, '0');
         this.counterEl.textContent = `${num} / ${total}`;
         this.progressEl.style.width = `${((this.currentSlide + 1) / this.slides.length) * 100}%`;
+        this.updateStepBadge();
         this.syncVideos();
     }
 }
@@ -740,7 +1755,7 @@ class InlineEditor {
         this.isActive = false;
         this.toggleBtn = document.getElementById('editToggle');
         this.banner = document.getElementById('editBanner');
-        this.editableSelector = 'h1, h2, h3, p, li, .caption, .stat-big, .card-title, .card-desc, .check-title, .check-desc, .closing-quote, .fq-quote, .fq-author';
+        this.editableSelector = 'h1, h2, h3, p, li, .caption, .stat-big, .card-title, .card-desc, .check-title, .check-desc, .closing-quote, .fq-quote, .fq-author, .pillar-name, .trait-name, .hash-pill, .fabdao-qtext, .question-banner-text';
         this.restoreSaved();
         this.bindEvents();
     }
@@ -763,6 +1778,7 @@ class InlineEditor {
 
     toggleEditMode() {
         this.isActive = !this.isActive;
+        document.body.classList.toggle('editing-active', this.isActive);
         this.toggleBtn.classList.toggle('active', this.isActive);
         this.toggleBtn.classList.toggle('show', this.isActive);
         this.banner.classList.toggle('show', this.isActive);
@@ -801,7 +1817,7 @@ class InlineEditor {
 
 window.addEventListener('DOMContentLoaded', () => {
     new SlidePresentation();
-    new InlineEditor('agri-blockchain-style-c-v3');
+    new InlineEditor('agri-media-blockchain-v5');
 });
 
     </script>

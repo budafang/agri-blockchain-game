@@ -10,3 +10,9 @@ source/
 *.docx
 課程規劃_*.md
 口說講稿_*.md
+
+# Drive handoff files (not for public repo)
+AGENTS.md
+PROJECT.md
+README.md
+專案紀錄.md
