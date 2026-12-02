@@ -268,6 +268,12 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
 .history-list li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; line-height: 1.55; }
 .history-list li:last-child { border-bottom: none; }
 .hidden { display: none !important; }
+.warm-done { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; font-size: 15px; line-height: 1.5; }
+.warm-done.ok { background: var(--leaf-light); border: 1.5px solid var(--leaf); }
+.warm-done.ng { background: var(--amber-light); border: 1.5px solid var(--amber); }
+.warm-done .ic { font-size: 22px; line-height: 1.2; }
+.warm-done b { display: block; margin-bottom: 2px; }
+.warm-progress { font-family: var(--font-mono); font-size: 13px; color: var(--muted); margin: 4px 0 12px; }
 </style>
 </head>
 <body>
@@ -309,6 +315,15 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
         <h2 id="welcomeAnonTitle">入場成功</h2>
         <p>請看著前方大螢幕，等待老師宣布開始第 1 回合</p>
         <div class="wait-pill">🟢 已連線至雲端教室，等待任務派發中...</div>
+    </section>
+
+    <!-- WARM-UP QUIZ (STEP 7) -->
+    <section id="screenWarm" class="card hidden">
+        <span class="tag">WARM-UP ・ 暖身關</span>
+        <h2>猜猜看：一顆農產品的旅程</h2>
+        <p>4 題快問快答，憑直覺選，答完馬上揭曉。不影響你的資金。</p>
+        <div id="warmDoneList"></div>
+        <div id="warmAsk"></div>
     </section>
 
     <!-- ACTIVE ROUND (1..5) -->
@@ -361,6 +376,20 @@ p { margin: 0 0 16px 0; font-size: 16px; line-height: 1.6; color: var(--muted); 
 </div>
 
 <script>
+const WARM_QS = [
+    { q: '超市發現一批芒果可能有問題，用傳統紙本紀錄追查是哪個農場種的，大約要多久？',
+      opts: { a: '約 2 秒', b: '約 2 小時', c: '約 7 天' }, ans: 'c',
+      why: '紙本與各家系統不互通，只能一層層打電話翻帳本。Walmart 實測要 6 天多，上鏈後 2.2 秒。' },
+    { q: '你用智慧農機種了三年，土壤與產量資料都存在農機公司的雲端。你想下載給銀行看，會怎樣？',
+      opts: { a: '隨時免費下載', b: '要公司同意或付費，甚至拿不到', c: '政府會主動幫你保管' }, ans: 'b',
+      why: '資料是你產生的，卻被平台握在手上：像去體檢抽血，想看自己的報告還要花錢買。' },
+    { q: '一杯 NT$150 的咖啡，種咖啡豆的小農大約分到多少？',
+      opts: { a: '約 NT$45（30%）', b: '約 NT$15（10%）', c: '不到 NT$5（3%）' }, ans: 'c',
+      why: '跨國中間商層層抽成，產地小農分得不到終端售價的 3%。' },
+    { q: '沒有薪資單、沒有房產的偏鄉小農，遇到天災急需 $5,000，最可能從哪裡借到？',
+      opts: { a: '銀行低利貸款', b: '保險公司當週理賠', c: '地方放款人的高利貸' }, ans: 'c',
+      why: '沒有銀行信用紀錄就借不到錢，勘災理賠又慢，只能找高利貸。' }
+];
 const STU_SESSION_KEY = 'agri_coffee_stu_session_v3';
 
 class StudentClient {
@@ -459,7 +488,7 @@ class StudentClient {
     }
 
     applyServerState(st) {
-        const stateKey = JSON.stringify([st.step, st.cash, st.answers, st.reveal]);
+        const stateKey = JSON.stringify([st.step, st.cash, st.answers, st.reveal, st.warm]);
         if (stateKey === this.lastRenderedKey) return;
         this.lastRenderedKey = stateKey;
 
@@ -475,9 +504,14 @@ class StudentClient {
         document.getElementById('screenLobbyWait').classList.toggle('hidden', step !== 0);
         document.getElementById('screenRound').classList.toggle('hidden', !(step >= 1 && step <= 5));
         document.getElementById('screenReveal').classList.toggle('hidden', step !== 6);
+        document.getElementById('screenWarm').classList.toggle('hidden', step !== 7);
 
         if (step === 0) {
             document.getElementById('welcomeAnonTitle').textContent = `歡迎入場，${st.anonName}`;
+            return;
+        }
+        if (step === 7) {
+            this.renderWarm(st.warm || {});
             return;
         }
         if (step >= 1 && step <= 5) {
@@ -487,6 +521,42 @@ class StudentClient {
         if (step === 6 && st.reveal) {
             this.renderReveal(st);
         }
+    }
+
+    renderWarm(warm) {
+        const done = document.getElementById('warmDoneList');
+        const ask = document.getElementById('warmAsk');
+        const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+        done.innerHTML = WARM_QS.map((w, i) => {
+            const mine = warm[i + 1] || warm[String(i + 1)];
+            if (!mine) return '';
+            const ok = mine === w.ans;
+            return `<div class="warm-done ${ok ? 'ok' : 'ng'}"><span class="ic">${ok ? '✅' : '😮'}</span><div><b>第 ${i + 1} 題答案：${esc(w.opts[w.ans])}</b>${esc(w.why)}</div></div>`;
+        }).join('');
+        const next = WARM_QS.findIndex((w, i) => !(warm[i + 1] || warm[String(i + 1)]));
+        if (next < 0) {
+            ask.innerHTML = '<div class="wait-pill">🎉 4 題都答完了！請看大螢幕，老師要揭曉全班結果</div>';
+            return;
+        }
+        const w = WARM_QS[next];
+        ask.innerHTML = `<div class="warm-progress">第 ${next + 1} / 4 題</div><h3 style="margin:0 0 14px; font-size:19px; line-height:1.5;">${esc(w.q)}</h3>` +
+            Object.entries(w.opts).map(([k, v]) => `<button type="button" class="choice-btn" data-val="${k}">${k.toUpperCase()}. ${esc(v)}</button>`).join('');
+        ask.querySelectorAll('.choice-btn').forEach(btn => btn.addEventListener('click', () => this.sendWarm(next + 1, btn.dataset.val, btn)));
+    }
+
+    async sendWarm(q, choice, btnEl) {
+        document.querySelectorAll('#warmAsk .choice-btn').forEach(b => b.disabled = true);
+        if (btnEl) btnEl.textContent = '⏳ 記錄中...';
+        try {
+            const res = await fetch('/api/game', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'warm_answer', room: this.room, token: this.token, q, choice })
+            });
+            const data = await res.json();
+            if (data && data.ok) { this.lastRenderedKey = ''; this.applyServerState(data); return; }
+        } catch (_) {}
+        document.querySelectorAll('#warmAsk .choice-btn').forEach(b => b.disabled = false);
     }
 
     renderRound(round, st) {

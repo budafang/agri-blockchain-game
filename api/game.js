@@ -239,6 +239,7 @@ function buildStudentPayload(evalStu, step, summary) {
     studentId: evalStu.studentId,
     cash: evalStu.cash,
     answers: evalStu.answers,
+    warm: evalStu.warm || {},
     logs: evalStu.logs,
     // For Round 5 interactive visual lab, send visual mode ('central_db' vs 'multi_node') without using group words!
     r5Mode: evalStu.group === 'trad' ? 'central_db' : 'multi_node',
@@ -317,9 +318,9 @@ export async function POST(request) {
 
     if (action === 'set_step') {
       const meta = await getRoomMeta(cache, room);
-      meta.step = Math.max(0, Math.min(6, Number(body.step) || 0));
+      meta.step = Math.max(0, Math.min(7, Number(body.step) || 0)); // 7 = warm-up quiz
       meta.updatedAt = Date.now();
-      if (meta.step >= 1) await lockGroups(cache, room, meta);
+      if (meta.step >= 1 && meta.step <= 6) await lockGroups(cache, room, meta);
       await saveRoomMeta(cache, room, meta);
       const { evaluated } = await loadAllRoomStudents(cache, room, meta);
       return Response.json({ ok: true, step: meta.step, students: evaluated });
@@ -396,6 +397,25 @@ export async function POST(request) {
       return Response.json({ ok: true });
     }
 
+    if (action === 'warm_answer') {
+      // Warm-up quiz (step 7): 4 guess questions, no effect on cash or groups.
+      const token = cleanToken(body.token);
+      const q = Number(body.q);
+      const choice = String(body.choice || '');
+      if (!token || !(q >= 1 && q <= 4) || !/^[abc]$/.test(choice)) {
+        return Response.json({ ok: false, error: '無效的作答參數' }, { status: 400 });
+      }
+      const meta = await getRoomMeta(cache, room);
+      const found = await findSlot(cache, room, token, meta);
+      if (!found) {
+        return Response.json({ ok: false, error: '找不到小農紀錄，請重新入場' }, { status: 404 });
+      }
+      const stu = { ...found.raw, warm: { ...(found.raw.warm || {}), [q]: choice } };
+      await saveSlot(cache, room, found.slot, stu);
+      const view = withRoomGroup(stu, meta);
+      return Response.json(buildStudentPayload(evaluateStudent(view, view.seq || 1), meta.step, null));
+    }
+
     if (action === 'answer') {
       const token = cleanToken(body.token);
       const round = Number(body.round);
@@ -437,7 +457,7 @@ export async function POST(request) {
         if (!found) continue;
         const group = i % 2 === 0 ? 'trad' : 'chain';
         const answers = {};
-        for (let r = 1; r <= Math.min(5, meta.step); r++) answers[r] = pickBotChoice(r);
+        for (let r = 1; r <= (meta.step === 7 ? 0 : Math.min(5, meta.step)); r++) answers[r] = pickBotChoice(r);
         const r5 = answers[5] ? {
           stage: 'done', uploaded: true, tampered: true,
           target: group === 'trad' ? '中央機房' : BOT_TARGETS[i % BOT_TARGETS.length],
@@ -462,6 +482,15 @@ export async function POST(request) {
     if (action === 'auto_bot_answer') {
       const meta = await getRoomMeta(cache, room);
       const r = meta.step;
+      if (r === 7) {
+        const list = await loadRawStudents(cache, room, meta);
+        for (const { slot, raw } of list) {
+          if (!raw.isBot || Object.keys(raw.warm || {}).length >= 4) continue;
+          const warm = {};
+          for (let q = 1; q <= 4; q++) warm[q] = 'abc'[(hashStr(raw.token + q) % 100) < 45 ? 2 : hashStr(raw.token + q) % 2];
+          await saveSlot(cache, room, slot, { ...raw, warm });
+        }
+      }
       if (r >= 1 && r <= 5) {
         const list = await loadRawStudents(cache, room, meta);
         let idx = 0;
