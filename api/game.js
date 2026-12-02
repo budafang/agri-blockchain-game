@@ -1,7 +1,12 @@
-import { put, get, list } from '@vercel/blob';
 import { getCache, metric } from '@vercel/functions';
 
+// Storage: Vercel Runtime Cache only (6 h per room). Vercel Blob was dropped on 2026-12-02 after
+// the store was suspended (BlobStoreSuspendedError); the teacher's list() poll every 1.8 s
+// is the likely cause of the quota use.
+// Room roster is split into shards so simultaneous joins rarely touch the same key, and every
+// student poll re-adds its own token, so a lost write heals within one poll cycle.
 const TTL = 21600; // 6 hours
+const SHARDS = 12;
 
 function hashStr(str) {
   let h = 2166136261;
@@ -148,82 +153,61 @@ export function evaluateStudent(st, seq) {
   };
 }
 
-async function saveBlobJson(pathname, obj) {
-  try {
-    await put(pathname, JSON.stringify(obj), {
-      access: 'private',
-      contentType: 'application/json',
-      addRandomSuffix: false,
-      allowOverwrite: true
-    });
-  } catch (err) {
-    console.error('Blob put warning:', pathname, err);
-  }
-}
-
-async function readBlobJson(pathname) {
-  try {
-    const res = await get(pathname, { access: 'private', useCache: false });
-    if (!res || res.statusCode !== 200 || !res.stream) return null;
-    const text = await new Response(res.stream).text();
-    return JSON.parse(text);
-  } catch (_) {
-    return null;
-  }
-}
-
 async function getRoomMeta(cache, room) {
-  let meta = await cache.get(`room_meta:${room}`);
-  if (!meta) {
-    meta = await readBlobJson(`rooms/${room}/meta.json`);
-    if (meta) await cache.set(`room_meta:${room}`, meta, { ttl: TTL });
-  }
+  const meta = await cache.get(`room_meta:${room}`);
   return meta || { roomCode: room, step: 0, createdAt: Date.now() };
 }
 
 async function saveRoomMeta(cache, room, meta) {
   await cache.set(`room_meta:${room}`, meta, { ttl: TTL });
-  await saveBlobJson(`rooms/${room}/meta.json`, meta);
 }
 
 async function getStudentRaw(cache, room, token) {
-  let stu = await cache.get(`stu:${room}:${token}`);
-  if (!stu) {
-    stu = await readBlobJson(`rooms/${room}/stu_${token}.json`);
-    if (stu) await cache.set(`stu:${room}:${token}`, stu, { ttl: TTL });
+  return (await cache.get(`stu:${room}:${token}`)) || null;
+}
+
+const shardKey = (room, token) => `room_tok:${room}:${hashStr(token) % SHARDS}`;
+
+// Idempotent: called on every write and every student poll, so a token lost to a concurrent
+// read-modify-write on the same shard is re-added within one poll cycle.
+async function ensureTokenIndexed(cache, room, token) {
+  const key = shardKey(room, token);
+  const tokens = (await cache.get(key)) || [];
+  if (!tokens.includes(token)) {
+    tokens.push(token);
+    await cache.set(key, tokens, { ttl: TTL });
   }
-  return stu;
 }
 
 async function saveStudentRaw(cache, room, token, stu) {
   await cache.set(`stu:${room}:${token}`, stu, { ttl: TTL });
-  const idxKey = `room_tokens:${room}`;
-  const tokens = (await cache.get(idxKey)) || [];
-  if (!tokens.includes(token)) {
-    tokens.push(token);
-    await cache.set(idxKey, tokens, { ttl: TTL });
-  }
-  await saveBlobJson(`rooms/${room}/stu_${token}.json`, stu);
+  await ensureTokenIndexed(cache, room, token);
+}
+
+async function loadRawStudents(cache, room) {
+  const shards = await Promise.all(Array.from({ length: SHARDS }, (_, i) => cache.get(`room_tok:${room}:${i}`)));
+  const tokens = Array.from(new Set(shards.flatMap(s => s || [])));
+  const rawList = (await Promise.all(tokens.map(t => getStudentRaw(cache, room, t)))).filter(Boolean);
+  rawList.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || String(a.token).localeCompare(String(b.token)));
+  return rawList;
+}
+
+// Strict 50/50: when the teacher opens round 1, everyone who joined in the lobby is assigned
+// alternately in join order (teacher is the only writer here, so no race between students).
+async function lockGroups(cache, room, meta) {
+  if (meta.grouped) return;
+  const rawList = await loadRawStudents(cache, room);
+  const offset = hashStr(room) % 2;
+  await Promise.all(rawList.map((st, i) => {
+    st.group = (i + offset) % 2 === 0 ? 'trad' : 'chain';
+    st.seq = i + 1;
+    return cache.set(`stu:${room}:${st.token}`, st, { ttl: TTL });
+  }));
+  meta.grouped = true;
 }
 
 async function loadAllRoomStudents(cache, room) {
-  const tokenSet = new Set((await cache.get(`room_tokens:${room}`)) || []);
-  try {
-    const { blobs } = await list({ prefix: `rooms/${room}/stu_` });
-    for (const b of blobs) {
-      const m = b.pathname.match(/stu_([^.]+)\.json$/);
-      if (m && m[1]) tokenSet.add(m[1]);
-    }
-  } catch (err) {
-    console.error('Blob list warning:', err);
-  }
-
-  const allTokens = Array.from(tokenSet);
-  await cache.set(`room_tokens:${room}`, allTokens, { ttl: TTL });
-
-  const rawList = (await Promise.all(allTokens.map(t => getStudentRaw(cache, room, t)))).filter(Boolean);
-  rawList.sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0));
-
+  const rawList = await loadRawStudents(cache, room);
   const evaluated = rawList.map((st, i) => evaluateStudent(st, i + 1));
 
   const trad = evaluated.filter(s => s.group === 'trad');
@@ -288,6 +272,7 @@ export async function GET(request) {
       if (!raw) {
         return Response.json({ ok: false, error: '尚未加入房間' }, { status: 404 });
       }
+      await ensureTokenIndexed(cache, room, token);
       const evalStu = evaluateStudent(raw, raw.seq || 1);
       const summary = meta.step === 6
         ? ((await cache.get(`room_summary:${room}`)) || (await loadAllRoomStudents(cache, room)).summary)
@@ -323,6 +308,7 @@ export async function POST(request) {
       const meta = await getRoomMeta(cache, room);
       meta.step = Math.max(0, Math.min(6, Number(body.step) || 0));
       meta.updatedAt = Date.now();
+      if (meta.step >= 1) await lockGroups(cache, room, meta);
       await saveRoomMeta(cache, room, meta);
       const { evaluated } = await loadAllRoomStudents(cache, room);
       return Response.json({ ok: true, step: meta.step, students: evaluated });
@@ -337,13 +323,17 @@ export async function POST(request) {
       const meta = await getRoomMeta(cache, room);
       let stu = await getStudentRaw(cache, room, token);
       if (!stu) {
-        let existingCount = 0;
-        try {
-          const { blobs } = await list({ prefix: `rooms/${room}/stu_` });
-          existingCount = blobs.length;
-        } catch (_) {}
-        const seq = existingCount + 1;
-        const group = (existingCount + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
+        const existing = await loadRawStudents(cache, room);
+        const seq = existing.length + 1;
+        // Lobby: provisional group, re-assigned strictly 50/50 when round 1 opens (lockGroups).
+        // Late joiner after that: join whichever group is smaller.
+        let group;
+        if (meta.grouped) {
+          const tradN = existing.filter(s => s.group === 'trad').length;
+          group = tradN <= existing.length - tradN ? 'trad' : 'chain';
+        } else {
+          group = (existing.length + (hashStr(room) % 2)) % 2 === 0 ? 'trad' : 'chain';
+        }
         const defaultRoll = (hashStr(studentId + token) % 100) < 38;
         stu = {
           token,
